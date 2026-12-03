@@ -1,0 +1,3419 @@
+{
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M5",
+  "preparedVersion": "2aed39626d19534e",
+  "preparedFingerprint": "e341ddf36e85c4f2",
+  "preparedSha256": "7d64823db374e243858e15aee5bb34b31b02abdbf6581ceb92374945b7e14d76",
+  "trialsPerScenario": 10000,
+  "auditSeedMask": 2147483648,
+  "elapsedMs": 26169.966792000003,
+  "actualTournaments": [
+    {
+      "user": {
+        "power": 82,
+        "units": 163996,
+        "mean": 81.998,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:8877:20144",
+            "playerId": "20144",
+            "handle": "LewN",
+            "year": 2026,
+            "rating": 82.06
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2025:12010:4774",
+            "playerId": "4774",
+            "handle": "Knight",
+            "year": 2025,
+            "rating": 81.86
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2025:1001:1144",
+            "playerId": "1144",
+            "handle": "Boo",
+            "year": 2025,
+            "rating": 82
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2021:198:771",
+            "playerId": "771",
+            "handle": "k1Ng",
+            "year": 2021,
+            "rating": 81.79
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2593:458",
+            "playerId": "458",
+            "handle": "Chronicle",
+            "year": 2023,
+            "rating": 82.28
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1000000,
+      "lastSeed": 1009999,
+      "interrupted": 0,
+      "champions": 222,
+      "groupPaths": {
+        "WW": 4121,
+        "WLW": 1499,
+        "LWW": 1534,
+        "LL": 1235,
+        "WLL": 759,
+        "LWL": 852
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 164,
+      "lowerPowerExample": {
+        "seed": 1000095,
+        "winner": "champions-2025:1001:1144",
+        "rating": 82,
+        "highestRating": 82.28,
+        "units": 214
+      },
+      "failures": [],
+      "elapsedMs": 2504.839708,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 211369,
+          "impactPoints": 298037.75,
+          "mvp": 52
+        },
+        {
+          "slot": "initiator",
+          "rounds": 207978,
+          "impactPoints": 293133,
+          "mvp": 35
+        },
+        {
+          "slot": "controller",
+          "rounds": 210455,
+          "impactPoints": 296865.5,
+          "mvp": 41
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 206769,
+          "impactPoints": 291559.25,
+          "mvp": 36
+        },
+        {
+          "slot": "flex",
+          "rounds": 215156,
+          "impactPoints": 303503.5,
+          "mvp": 58
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 7154,
+          "series": 24644,
+          "seriesWins": 15919,
+          "maps": 60970,
+          "mapWins": 36456,
+          "scoredUserRounds": 712670,
+          "generation": {
+            "actual": 24644,
+            "audit": 5356,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 30000,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 5729,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 15,
+              "p99": 22,
+              "max": 49
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.01212500000019645,
+              "p95": 0.021999999999934516,
+              "p99": 0.030750000000011823,
+              "max": 0.9547910000001139
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 7154,
+          "passed": 3511,
+          "series": 7154,
+          "seriesWins": 3511,
+          "maps": 17898,
+          "mapWins": 8845,
+          "scoredUserRounds": 199114,
+          "generation": {
+            "actual": 7154,
+            "audit": 2846,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 5583,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 11
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010375000000067303,
+              "p95": 0.01516700000001947,
+              "p99": 0.019249999999999545,
+              "max": 2.4865410000000168
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 3511,
+          "passed": 1223,
+          "series": 3511,
+          "seriesWins": 1223,
+          "maps": 8734,
+          "mapWins": 3465,
+          "scoredUserRounds": 92443,
+          "generation": {
+            "actual": 3511,
+            "audit": 6489,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 2133,
+            "attemptPercentiles": {
+              "p50": 3,
+              "p95": 13,
+              "p99": 20,
+              "max": 38
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.011874999999918145,
+              "p95": 0.021082999999862295,
+              "p99": 0.02945800000009058,
+              "max": 0.1965419999999085
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 1223,
+          "passed": 222,
+          "series": 1223,
+          "seriesWins": 222,
+          "maps": 4779,
+          "mapWins": 1483,
+          "scoredUserRounds": 47500,
+          "generation": {
+            "actual": 1223,
+            "audit": 8777,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 9999,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 142,
+            "attemptPercentiles": {
+              "p50": 52,
+              "p95": 223,
+              "p99": 341,
+              "max": 765
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0441249999998945,
+              "p95": 0.16224999999985812,
+              "p99": 0.250458999999978,
+              "max": 0.4774169999998321
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 86,
+        "units": 171996,
+        "mean": 85.998,
+        "penalty": 0,
+        "flexQualified": 5,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2022:8185:804",
+            "playerId": "804",
+            "handle": "BuZz",
+            "year": 2022,
+            "rating": 85.97
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2021:682:458",
+            "playerId": "458",
+            "handle": "Chronicle",
+            "year": 2021,
+            "rating": 85.76
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2021:474:14669",
+            "playerId": "14669",
+            "handle": "Nivera",
+            "year": 2021,
+            "rating": 86.11
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:11058:2170",
+            "playerId": "2170",
+            "handle": "BABYBAY",
+            "year": 2026,
+            "rating": 85.97
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2021:2406:1575",
+            "playerId": "1575",
+            "handle": "qck",
+            "year": 2021,
+            "rating": 86.18
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1100000,
+      "lastSeed": 1109999,
+      "interrupted": 0,
+      "champions": 1138,
+      "groupPaths": {
+        "WW": 6547,
+        "WLW": 1203,
+        "LWW": 1284,
+        "LL": 389,
+        "WLL": 289,
+        "LWL": 288
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 897,
+      "lowerPowerExample": {
+        "seed": 1100006,
+        "winner": "champions-2022:8185:804",
+        "rating": 85.97,
+        "highestRating": 86.18,
+        "units": 254
+      },
+      "failures": [],
+      "elapsedMs": 2112.8182079999997,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 250526,
+          "impactPoints": 369167.5,
+          "mvp": 214
+        },
+        {
+          "slot": "initiator",
+          "rounds": 246323,
+          "impactPoints": 362512.75,
+          "mvp": 207
+        },
+        {
+          "slot": "controller",
+          "rounds": 253003,
+          "impactPoints": 373062.5,
+          "mvp": 247
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 250090,
+          "impactPoints": 368696.5,
+          "mvp": 229
+        },
+        {
+          "slot": "flex",
+          "rounds": 254526,
+          "impactPoints": 374541,
+          "mvp": 241
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9034,
+          "series": 23064,
+          "seriesWins": 18645,
+          "maps": 55320,
+          "mapWins": 39835,
+          "scoredUserRounds": 675388,
+          "generation": {
+            "actual": 23064,
+            "audit": 6936,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 29997,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 5963,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 22,
+              "max": 59
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010750000000371074,
+              "p95": 0.018624999999701686,
+              "p99": 0.024957999999969616,
+              "max": 0.23358399999960966
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9034,
+          "passed": 6160,
+          "series": 9034,
+          "seriesWins": 6160,
+          "maps": 22258,
+          "mapWins": 13886,
+          "scoredUserRounds": 262725,
+          "generation": {
+            "actual": 9034,
+            "audit": 966,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 5590,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 12
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.009374999999636202,
+              "p95": 0.012958999999682419,
+              "p99": 0.015917000000172266,
+              "max": 0.19208400000024994
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 6160,
+          "passed": 3300,
+          "series": 6160,
+          "seriesWins": 3300,
+          "maps": 15292,
+          "mapWins": 8012,
+          "scoredUserRounds": 173096,
+          "generation": {
+            "actual": 6160,
+            "audit": 3840,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 2020,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 13,
+              "p99": 20,
+              "max": 54
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.01054100000010294,
+              "p95": 0.017917000000124972,
+              "p99": 0.023541999999906693,
+              "max": 0.26766700000007404
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 3300,
+          "passed": 1138,
+          "series": 3300,
+          "seriesWins": 1138,
+          "maps": 13443,
+          "mapWins": 5566,
+          "scoredUserRounds": 143259,
+          "generation": {
+            "actual": 3300,
+            "audit": 6700,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 9998,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 119,
+            "attemptPercentiles": {
+              "p50": 52,
+              "p95": 221,
+              "p99": 345,
+              "max": 613
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.038708000000042375,
+              "p95": 0.13962500000025102,
+              "p99": 0.21462500000006912,
+              "max": 0.6104169999998703
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 88,
+        "units": 176004,
+        "mean": 88.002,
+        "penalty": 0,
+        "flexQualified": 3,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2025:8185:35013",
+            "playerId": "35013",
+            "handle": "Flashback",
+            "year": 2025,
+            "rating": 88.03
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2022:2355:2462",
+            "playerId": "2462",
+            "handle": "keznit",
+            "year": 2022,
+            "rating": 88.08
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2023:1184:6510",
+            "playerId": "6510",
+            "handle": "AtaKaptan",
+            "year": 2023,
+            "rating": 88.09
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:1034:11494",
+            "playerId": "11494",
+            "handle": "keiko",
+            "year": 2026,
+            "rating": 88.12
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2024:1120:15559",
+            "playerId": "15559",
+            "handle": "CHICHOO",
+            "year": 2024,
+            "rating": 87.69
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1200000,
+      "lastSeed": 1209999,
+      "interrupted": 0,
+      "champions": 2154,
+      "groupPaths": {
+        "WW": 7442,
+        "WLW": 1049,
+        "LWW": 1046,
+        "LL": 178,
+        "WLL": 127,
+        "LWL": 158
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 1687,
+      "lowerPowerExample": {
+        "seed": 1200005,
+        "winner": "champions-2023:1184:6510",
+        "rating": 88.09,
+        "highestRating": 88.12,
+        "units": 305
+      },
+      "failures": [],
+      "elapsedMs": 2121.669333,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 271477,
+          "impactPoints": 408908,
+          "mvp": 406
+        },
+        {
+          "slot": "initiator",
+          "rounds": 272516,
+          "impactPoints": 410843.75,
+          "mvp": 464
+        },
+        {
+          "slot": "controller",
+          "rounds": 272856,
+          "impactPoints": 411149,
+          "mvp": 453
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 274033,
+          "impactPoints": 413429.5,
+          "mvp": 467
+        },
+        {
+          "slot": "flex",
+          "rounds": 263986,
+          "impactPoints": 398411,
+          "mvp": 364
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9537,
+          "series": 22380,
+          "seriesWins": 19359,
+          "maps": 52797,
+          "mapWins": 40575,
+          "scoredUserRounds": 653712,
+          "generation": {
+            "actual": 22380,
+            "audit": 7620,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 29999,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 5795,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 22,
+              "max": 56
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010790999999699125,
+              "p95": 0.018500000000130967,
+              "p99": 0.024416999999630207,
+              "max": 0.17816700000003038
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9537,
+          "passed": 7307,
+          "series": 9537,
+          "seriesWins": 7307,
+          "maps": 23152,
+          "mapWins": 15911,
+          "scoredUserRounds": 279406,
+          "generation": {
+            "actual": 9537,
+            "audit": 463,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 5611,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 11
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.009332999999969616,
+              "p95": 0.012458000000151515,
+              "p99": 0.015583000000333413,
+              "max": 0.3048749999998108
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 7307,
+          "passed": 4619,
+          "series": 7307,
+          "seriesWins": 4619,
+          "maps": 18098,
+          "mapWins": 10628,
+          "scoredUserRounds": 210637,
+          "generation": {
+            "actual": 7307,
+            "audit": 2693,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 9999,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 2045,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 13,
+              "p99": 20,
+              "max": 63
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010541000000557688,
+              "p95": 0.018124999999599822,
+              "p99": 0.023749999999381544,
+              "max": 0.21845800000028248
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 4619,
+          "passed": 2154,
+          "series": 4619,
+          "seriesWins": 2154,
+          "maps": 19059,
+          "mapWins": 9113,
+          "scoredUserRounds": 211113,
+          "generation": {
+            "actual": 4619,
+            "audit": 5381,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 9999,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 117,
+            "attemptPercentiles": {
+              "p50": 53,
+              "p95": 229,
+              "p99": 360,
+              "max": 696
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.039082999999664025,
+              "p95": 0.14408300000013696,
+              "p99": 0.21900000000005093,
+              "max": 0.5492500000000291
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 90,
+        "units": 180000,
+        "mean": 90,
+        "penalty": 0,
+        "flexQualified": 2,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2025:624:17086",
+            "playerId": "17086",
+            "handle": "something",
+            "year": 2025,
+            "rating": 89.57
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2021:2:46",
+            "playerId": "46",
+            "handle": "ShahZaM",
+            "year": 2021,
+            "rating": 89.83
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:474:11134",
+            "playerId": "11134",
+            "handle": "Kicks",
+            "year": 2026,
+            "rating": 90.16
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2021:2112:3342",
+            "playerId": "3342",
+            "handle": "Sushiboys",
+            "year": 2021,
+            "rating": 90.08
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2304:2690",
+            "playerId": "2690",
+            "handle": "hoody",
+            "year": 2023,
+            "rating": 90.36
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1300000,
+      "lastSeed": 1309999,
+      "interrupted": 0,
+      "champions": 3276,
+      "groupPaths": {
+        "WW": 8193,
+        "WLW": 798,
+        "LWW": 761,
+        "LL": 84,
+        "WLL": 81,
+        "LWL": 83
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 2462,
+      "lowerPowerExample": {
+        "seed": 1300001,
+        "winner": "champions-2021:2:46",
+        "rating": 89.83,
+        "highestRating": 90.36,
+        "units": 320
+      },
+      "failures": [],
+      "elapsedMs": 4110.781334,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 272885,
+          "impactPoints": 418338.25,
+          "mvp": 482
+        },
+        {
+          "slot": "initiator",
+          "rounds": 279004,
+          "impactPoints": 428732.5,
+          "mvp": 559
+        },
+        {
+          "slot": "controller",
+          "rounds": 286912,
+          "impactPoints": 440463,
+          "mvp": 711
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 286466,
+          "impactPoints": 439815.75,
+          "mvp": 710
+        },
+        {
+          "slot": "flex",
+          "rounds": 292030,
+          "impactPoints": 447746.25,
+          "mvp": 814
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9752,
+          "series": 21723,
+          "seriesWins": 19668,
+          "maps": 50064,
+          "mapWins": 40639,
+          "scoredUserRounds": 627482,
+          "generation": {
+            "actual": 21723,
+            "audit": 8277,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 29998,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 5708,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 22,
+              "max": 52
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.01904100000137987,
+              "p95": 0.04162499999983993,
+              "p99": 0.08091699999931734,
+              "max": 20.834458999999697
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9752,
+          "passed": 8074,
+          "series": 9752,
+          "seriesWins": 8074,
+          "maps": 23231,
+          "mapWins": 17104,
+          "scoredUserRounds": 284952,
+          "generation": {
+            "actual": 9752,
+            "audit": 248,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 5657,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 12
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.016624999999294232,
+              "p95": 0.02970900000036636,
+              "p99": 0.06654100000014296,
+              "max": 4.265124999999898
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 8074,
+          "passed": 5746,
+          "series": 8074,
+          "seriesWins": 5746,
+          "maps": 19794,
+          "mapWins": 12791,
+          "scoredUserRounds": 235661,
+          "generation": {
+            "actual": 8074,
+            "audit": 1926,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 2037,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 21,
+              "max": 41
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.018582999999125605,
+              "p95": 0.039042000000335975,
+              "p99": 0.078125,
+              "max": 5.1941670000005615
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 5746,
+          "passed": 3276,
+          "series": 5746,
+          "seriesWins": 3276,
+          "maps": 23640,
+          "mapWins": 12756,
+          "scoredUserRounds": 269202,
+          "generation": {
+            "actual": 5746,
+            "audit": 4254,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 9996,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 106,
+            "attemptPercentiles": {
+              "p50": 57,
+              "p95": 240,
+              "p99": 358,
+              "max": 727
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0694999999996071,
+              "p95": 0.27758299999914016,
+              "p99": 0.4647499999991851,
+              "max": 16.043249999999716
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 92,
+        "units": 183996,
+        "mean": 91.998,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2024:2:4004",
+            "playerId": "4004",
+            "handle": "zekken",
+            "year": 2024,
+            "rating": 91.82
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2025:1034:2172",
+            "playerId": "2172",
+            "handle": "brawk",
+            "year": 2025,
+            "rating": 93.31
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2021:198:4462",
+            "playerId": "4462",
+            "handle": "MaKo",
+            "year": 2021,
+            "rating": 92.58
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2022:2593:5022",
+            "playerId": "5022",
+            "handle": "Derke",
+            "year": 2022,
+            "rating": 91.92
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2304:2690",
+            "playerId": "2690",
+            "handle": "hoody",
+            "year": 2023,
+            "rating": 90.36
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1400000,
+      "lastSeed": 1409999,
+      "interrupted": 0,
+      "champions": 4757,
+      "groupPaths": {
+        "WW": 8817,
+        "WLW": 513,
+        "LWW": 563,
+        "LL": 43,
+        "WLL": 39,
+        "LWL": 25
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 3087,
+      "lowerPowerExample": {
+        "seed": 1400000,
+        "winner": "champions-2023:2304:2690",
+        "rating": 90.36,
+        "highestRating": 93.31,
+        "units": 215
+      },
+      "failures": [],
+      "elapsedMs": 2424.469332999999,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 291498,
+          "impactPoints": 454346.75,
+          "mvp": 785
+        },
+        {
+          "slot": "initiator",
+          "rounds": 327077,
+          "impactPoints": 510316.75,
+          "mvp": 1670
+        },
+        {
+          "slot": "controller",
+          "rounds": 308647,
+          "impactPoints": 481175.5,
+          "mvp": 1147
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 292319,
+          "impactPoints": 455747.5,
+          "mvp": 824
+        },
+        {
+          "slot": "flex",
+          "rounds": 257922,
+          "impactPoints": 402455.75,
+          "mvp": 331
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9893,
+          "series": 21140,
+          "seriesWins": 19850,
+          "maps": 47565,
+          "mapWins": 40531,
+          "scoredUserRounds": 602172,
+          "generation": {
+            "actual": 21140,
+            "audit": 8860,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 30000,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 6104,
+            "attemptPercentiles": {
+              "p50": 3,
+              "p95": 13,
+              "p99": 20,
+              "max": 42
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.011833000000478933,
+              "p95": 0.02033300000039162,
+              "p99": 0.02637500000128057,
+              "max": 0.3644590000003518
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9893,
+          "passed": 8756,
+          "series": 9893,
+          "seriesWins": 8756,
+          "maps": 23112,
+          "mapWins": 18204,
+          "scoredUserRounds": 287928,
+          "generation": {
+            "actual": 9893,
+            "audit": 107,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 5743,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 10
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.009917000001223641,
+              "p95": 0.013624999999592546,
+              "p99": 0.018000000000029104,
+              "max": 0.20812500000101863
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 8756,
+          "passed": 6964,
+          "series": 8756,
+          "seriesWins": 6964,
+          "maps": 21054,
+          "mapWins": 14933,
+          "scoredUserRounds": 255627,
+          "generation": {
+            "actual": 8756,
+            "audit": 1244,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 1914,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 22,
+              "max": 46
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.011749999999665306,
+              "p95": 0.02041599999938626,
+              "p99": 0.026708000001235632,
+              "max": 0.28641699999934644
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 6964,
+          "passed": 4757,
+          "series": 6964,
+          "seriesWins": 4757,
+          "maps": 28339,
+          "mapWins": 16996,
+          "scoredUserRounds": 331736,
+          "generation": {
+            "actual": 6964,
+            "audit": 3036,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 9996,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 113,
+            "attemptPercentiles": {
+              "p50": 68,
+              "p95": 290,
+              "p99": 445,
+              "max": 767
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.052041999999346444,
+              "p95": 0.19754100000136532,
+              "p99": 0.3065420000002632,
+              "max": 0.8037079999994603
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 95,
+        "units": 189996,
+        "mean": 94.998,
+        "penalty": 0,
+        "flexQualified": 2,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:474:14681",
+            "playerId": "14681",
+            "handle": "kamo",
+            "year": 2026,
+            "rating": 94.81
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:11058:15500",
+            "playerId": "15500",
+            "handle": "trent",
+            "year": 2026,
+            "rating": 92
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2022:8185:4462",
+            "playerId": "4462",
+            "handle": "MaKo",
+            "year": 2022,
+            "rating": 95.06
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:6961:29242",
+            "playerId": "29242",
+            "handle": "erde",
+            "year": 2026,
+            "rating": 95.37
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2022:2359:8549",
+            "playerId": "8549",
+            "handle": "kiNgg",
+            "year": 2022,
+            "rating": 97.75
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 1500000,
+      "lastSeed": 1509999,
+      "interrupted": 0,
+      "champions": 6781,
+      "groupPaths": {
+        "WW": 9452,
+        "WLW": 271,
+        "LWW": 249,
+        "LL": 11,
+        "WLL": 9,
+        "LWL": 8
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 3049,
+      "lowerPowerExample": {
+        "seed": 1500015,
+        "winner": "champions-2026:474:14681",
+        "rating": 94.81,
+        "highestRating": 97.75,
+        "units": 221
+      },
+      "failures": [],
+      "elapsedMs": 2210.912625000001,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 296152,
+          "impactPoints": 468793,
+          "mvp": 790
+        },
+        {
+          "slot": "initiator",
+          "rounds": 235394,
+          "impactPoints": 373172.25,
+          "mvp": 150
+        },
+        {
+          "slot": "controller",
+          "rounds": 301508,
+          "impactPoints": 477268.25,
+          "mvp": 949
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 310041,
+          "impactPoints": 490599.75,
+          "mvp": 1160
+        },
+        {
+          "slot": "flex",
+          "rounds": 374695,
+          "impactPoints": 592918.25,
+          "mvp": 3732
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9972,
+          "series": 20537,
+          "seriesWins": 19961,
+          "maps": 44703,
+          "mapWins": 40312,
+          "scoredUserRounds": 572510,
+          "generation": {
+            "actual": 20537,
+            "audit": 9463,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 30000,
+            "underlyingPower": [
+              76.002,
+              80
+            ],
+            "firstAttempt": 6069,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 21,
+              "max": 46
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010416999999506515,
+              "p95": 0.01804199999969569,
+              "p99": 0.023457999999664025,
+              "max": 0.2937499999989086
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9972,
+          "passed": 9330,
+          "series": 9972,
+          "seriesWins": 9330,
+          "maps": 22542,
+          "mapWins": 19064,
+          "scoredUserRounds": 284985,
+          "generation": {
+            "actual": 9972,
+            "audit": 28,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              80,
+              83.999
+            ],
+            "firstAttempt": 5664,
+            "attemptPercentiles": {
+              "p50": 1,
+              "p95": 4,
+              "p99": 6,
+              "max": 12
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.009041999999681138,
+              "p95": 0.012416999999913969,
+              "p99": 0.015166999999564723,
+              "max": 0.48891700000058336
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 9330,
+          "passed": 8217,
+          "series": 9330,
+          "seriesWins": 8217,
+          "maps": 21795,
+          "mapWins": 17099,
+          "scoredUserRounds": 271719,
+          "generation": {
+            "actual": 9330,
+            "audit": 670,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 1943,
+            "attemptPercentiles": {
+              "p50": 4,
+              "p95": 14,
+              "p99": 22,
+              "max": 45
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010333000000173342,
+              "p95": 0.017792000000554253,
+              "p99": 0.023332999999183812,
+              "max": 0.30912499999976717
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 8217,
+          "passed": 6781,
+          "series": 8217,
+          "seriesWins": 6781,
+          "maps": 32134,
+          "mapWins": 22267,
+          "scoredUserRounds": 388576,
+          "generation": {
+            "actual": 8217,
+            "audit": 1783,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 10000,
+            "underlyingPower": [
+              88,
+              89.998
+            ],
+            "firstAttempt": 95,
+            "attemptPercentiles": {
+              "p50": 72,
+              "p95": 315,
+              "p99": 487,
+              "max": 960
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.04949999999917054,
+              "p95": 0.18637500000113505,
+              "p99": 0.29083300000093004,
+              "max": 0.5609999999996944
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "syntheticTournaments": [
+    {
+      "user": {
+        "power": 82,
+        "units": 164000,
+        "mean": 82,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 79
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 85
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 82
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 81
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 83
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2000000,
+      "lastSeed": 2009999,
+      "interrupted": 0,
+      "champions": 181,
+      "groupPaths": {
+        "WW": 4015,
+        "WLW": 1500,
+        "LWW": 1493,
+        "LL": 1318,
+        "WLL": 830,
+        "LWL": 844
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 81,
+      "lowerPowerExample": {
+        "seed": 2000166,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-2",
+        "rating": 82,
+        "highestRating": 85,
+        "units": 298
+      },
+      "failures": [],
+      "elapsedMs": 1453.2006249999977,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 160790,
+          "impactPoints": 226244,
+          "mvp": 2
+        },
+        {
+          "slot": "initiator",
+          "rounds": 261704,
+          "impactPoints": 368030.25,
+          "mvp": 100
+        },
+        {
+          "slot": "controller",
+          "rounds": 205640,
+          "impactPoints": 289414.25,
+          "mvp": 22
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 189039,
+          "impactPoints": 266469.25,
+          "mvp": 15
+        },
+        {
+          "slot": "flex",
+          "rounds": 223088,
+          "impactPoints": 313441,
+          "mvp": 42
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 7008,
+          "series": 24667,
+          "seriesWins": 15690,
+          "maps": 61297,
+          "mapWins": 36294,
+          "scoredUserRounds": 714601,
+          "generation": {
+            "actual": 24667,
+            "audit": 5333,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2120,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 41,
+              "p99": 64,
+              "max": 141
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.007790999999997439,
+              "p95": 0.02233400000113761,
+              "p99": 0.03279199999997218,
+              "max": 0.35216700000091805
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 7008,
+          "passed": 3389,
+          "series": 7008,
+          "seriesWins": 3389,
+          "maps": 17465,
+          "mapWins": 8543,
+          "scoredUserRounds": 193827,
+          "generation": {
+            "actual": 7008,
+            "audit": 2992,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4065,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4439,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 9,
+              "max": 16
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.003916000001481734,
+              "p95": 0.0059999999994033715,
+              "p99": 0.007666000001336215,
+              "max": 0.23787500000253203
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 3389,
+          "passed": 1154,
+          "series": 3389,
+          "seriesWins": 1154,
+          "maps": 8373,
+          "mapWins": 3261,
+          "scoredUserRounds": 88115,
+          "generation": {
+            "actual": 3389,
+            "audit": 6611,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3854,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 4037,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 10,
+              "max": 16
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.004000000000814907,
+              "p95": 0.006375000000844011,
+              "p99": 0.008249999998952262,
+              "max": 0.3519169999999576
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 1154,
+          "passed": 181,
+          "series": 1154,
+          "seriesWins": 181,
+          "maps": 4456,
+          "mapWins": 1297,
+          "scoredUserRounds": 43718,
+          "generation": {
+            "actual": 1154,
+            "audit": 8846,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 553,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 53,
+              "p99": 80,
+              "max": 199
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.009375000001455192,
+              "p95": 0.028333000002021436,
+              "p99": 0.04099999999743886,
+              "max": 0.4485420000000886
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 86,
+        "units": 172000,
+        "mean": 86,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 83
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 89
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 86
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 85
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 87
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2100000,
+      "lastSeed": 2109999,
+      "interrupted": 0,
+      "champions": 1097,
+      "groupPaths": {
+        "WW": 6375,
+        "WLW": 1271,
+        "LWW": 1309,
+        "LL": 415,
+        "WLL": 295,
+        "LWL": 335
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 432,
+      "lowerPowerExample": {
+        "seed": 2100012,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-2",
+        "rating": 86,
+        "highestRating": 89,
+        "units": 335
+      },
+      "failures": [],
+      "elapsedMs": 1397.1484580000033,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 194146,
+          "impactPoints": 285813.75,
+          "mvp": 14
+        },
+        {
+          "slot": "initiator",
+          "rounds": 316560,
+          "impactPoints": 466623.5,
+          "mvp": 665
+        },
+        {
+          "slot": "controller",
+          "rounds": 247624,
+          "impactPoints": 364514.5,
+          "mvp": 124
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 228753,
+          "impactPoints": 336643.5,
+          "mvp": 58
+        },
+        {
+          "slot": "flex",
+          "rounds": 268736,
+          "impactPoints": 395191,
+          "mvp": 236
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 8955,
+          "series": 23210,
+          "seriesWins": 18540,
+          "maps": 55940,
+          "mapWins": 39824,
+          "scoredUserRounds": 681809,
+          "generation": {
+            "actual": 23210,
+            "audit": 6790,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2128,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 41,
+              "p99": 62,
+              "max": 129
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.007458000000042375,
+              "p95": 0.02104200000030687,
+              "p99": 0.030624999999417923,
+              "max": 0.3529579999994894
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 8955,
+          "passed": 6048,
+          "series": 8955,
+          "seriesWins": 6048,
+          "maps": 22139,
+          "mapWins": 13698,
+          "scoredUserRounds": 260490,
+          "generation": {
+            "actual": 8955,
+            "audit": 1045,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4111,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4390,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 22
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0037909999991825316,
+              "p95": 0.005625000001600711,
+              "p99": 0.007083000000420725,
+              "max": 0.1424169999991136
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 6048,
+          "passed": 3275,
+          "series": 6048,
+          "seriesWins": 3275,
+          "maps": 15071,
+          "mapWins": 7944,
+          "scoredUserRounds": 171179,
+          "generation": {
+            "actual": 6048,
+            "audit": 3952,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3840,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 3985,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 9,
+              "max": 18
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0038749999985157046,
+              "p95": 0.005999999997584382,
+              "p99": 0.007583000002341578,
+              "max": 0.2349579999972775
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 3275,
+          "passed": 1097,
+          "series": 3275,
+          "seriesWins": 1097,
+          "maps": 13361,
+          "mapWins": 5487,
+          "scoredUserRounds": 142341,
+          "generation": {
+            "actual": 3275,
+            "audit": 6725,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 542,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 53,
+              "p99": 80,
+              "max": 164
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.008832999999867752,
+              "p95": 0.026499999999941792,
+              "p99": 0.039250000001629815,
+              "max": 0.24250000000029104
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 88,
+        "units": 176000,
+        "mean": 88,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 85
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 91
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 88
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 87
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 89
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2200000,
+      "lastSeed": 2209999,
+      "interrupted": 0,
+      "champions": 1998,
+      "groupPaths": {
+        "WW": 7345,
+        "WLW": 1056,
+        "LWW": 1012,
+        "LL": 216,
+        "WLL": 189,
+        "LWL": 182
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 864,
+      "lowerPowerExample": {
+        "seed": 2200001,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-2",
+        "rating": 88,
+        "highestRating": 91,
+        "units": 299
+      },
+      "failures": [],
+      "elapsedMs": 1934.4341249999998,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 206828,
+          "impactPoints": 310586,
+          "mvp": 34
+        },
+        {
+          "slot": "initiator",
+          "rounds": 335475,
+          "impactPoints": 503998.25,
+          "mvp": 1134
+        },
+        {
+          "slot": "controller",
+          "rounds": 264767,
+          "impactPoints": 397818.25,
+          "mvp": 263
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 242793,
+          "impactPoints": 364804,
+          "mvp": 119
+        },
+        {
+          "slot": "flex",
+          "rounds": 286105,
+          "impactPoints": 430344.25,
+          "mvp": 448
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9413,
+          "series": 22439,
+          "seriesWins": 19197,
+          "maps": 52962,
+          "mapWins": 40298,
+          "scoredUserRounds": 654484,
+          "generation": {
+            "actual": 22439,
+            "audit": 7561,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2131,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 41,
+              "p99": 62,
+              "max": 152
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.008916999999200925,
+              "p95": 0.026792000000568805,
+              "p99": 0.04341700000077253,
+              "max": 19.262958999999682
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9413,
+          "passed": 7037,
+          "series": 9413,
+          "seriesWins": 7037,
+          "maps": 23010,
+          "mapWins": 15456,
+          "scoredUserRounds": 276570,
+          "generation": {
+            "actual": 9413,
+            "audit": 587,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4082,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4454,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 9,
+              "max": 18
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.004417000000103144,
+              "p95": 0.007707999997364823,
+              "p99": 0.012666999999055406,
+              "max": 0.945625000000291
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 7037,
+          "passed": 4414,
+          "series": 7037,
+          "seriesWins": 4414,
+          "maps": 17474,
+          "mapWins": 10268,
+          "scoredUserRounds": 203468,
+          "generation": {
+            "actual": 7037,
+            "audit": 2963,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3847,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 4096,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 9,
+              "max": 17
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.004583000001730397,
+              "p95": 0.008083000000624452,
+              "p99": 0.012582999999722233,
+              "max": 1.9375839999993332
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 4414,
+          "passed": 1998,
+          "series": 4414,
+          "seriesWins": 1998,
+          "maps": 18220,
+          "mapWins": 8648,
+          "scoredUserRounds": 201446,
+          "generation": {
+            "actual": 4414,
+            "audit": 5586,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 546,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 52,
+              "p99": 79,
+              "max": 157
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.010625000002619345,
+              "p95": 0.03295799999978044,
+              "p99": 0.05516700000225683,
+              "max": 2.145458000002691
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 90,
+        "units": 180000,
+        "mean": 90,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 87
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 93
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 90
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 89
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 91
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2300000,
+      "lastSeed": 2309999,
+      "interrupted": 0,
+      "champions": 3231,
+      "groupPaths": {
+        "WW": 8133,
+        "WLW": 776,
+        "LWW": 824,
+        "LL": 104,
+        "WLL": 82,
+        "LWL": 81
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 1350,
+      "lowerPowerExample": {
+        "seed": 2300007,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-2",
+        "rating": 90,
+        "highestRating": 93,
+        "units": 305
+      },
+      "failures": [],
+      "elapsedMs": 1406.3149169999997,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 219130,
+          "impactPoints": 336001,
+          "mvp": 58
+        },
+        {
+          "slot": "initiator",
+          "rounds": 356630,
+          "impactPoints": 546652.25,
+          "mvp": 1881
+        },
+        {
+          "slot": "controller",
+          "rounds": 278099,
+          "impactPoints": 426580,
+          "mvp": 376
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 259707,
+          "impactPoints": 398339.75,
+          "mvp": 217
+        },
+        {
+          "slot": "flex",
+          "rounds": 303237,
+          "impactPoints": 464105,
+          "mvp": 699
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9733,
+          "series": 21763,
+          "seriesWins": 19629,
+          "maps": 50306,
+          "mapWins": 40574,
+          "scoredUserRounds": 629863,
+          "generation": {
+            "actual": 21763,
+            "audit": 8237,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2137,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 41,
+              "p99": 62,
+              "max": 148
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.007458000000042375,
+              "p95": 0.02108299999963492,
+              "p99": 0.03033299999879091,
+              "max": 0.254625000001397
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9733,
+          "passed": 8028,
+          "series": 9733,
+          "seriesWins": 8028,
+          "maps": 23253,
+          "mapWins": 17036,
+          "scoredUserRounds": 285013,
+          "generation": {
+            "actual": 9733,
+            "audit": 267,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4101,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4452,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 19
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.003749999999854481,
+              "p95": 0.005582999998296145,
+              "p99": 0.006958000001759501,
+              "max": 0.1577499999984866
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 8028,
+          "passed": 5730,
+          "series": 8028,
+          "seriesWins": 5730,
+          "maps": 19780,
+          "mapWins": 12765,
+          "scoredUserRounds": 235149,
+          "generation": {
+            "actual": 8028,
+            "audit": 1972,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3857,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 4004,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 10,
+              "max": 20
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0038749999985157046,
+              "p95": 0.005999999997584382,
+              "p99": 0.007666999998036772,
+              "max": 0.02304099999673781
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 5730,
+          "passed": 3231,
+          "series": 5730,
+          "seriesWins": 3231,
+          "maps": 23492,
+          "mapWins": 12599,
+          "scoredUserRounds": 266778,
+          "generation": {
+            "actual": 5730,
+            "audit": 4270,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 553,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 51,
+              "p99": 79,
+              "max": 160
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.008874999999534339,
+              "p95": 0.026249999998981366,
+              "p99": 0.038874999998370185,
+              "max": 0.23962500000197906
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 92,
+        "units": 184000,
+        "mean": 92,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 89
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 95
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 92
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 91
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 93
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2400000,
+      "lastSeed": 2409999,
+      "interrupted": 0,
+      "champions": 4572,
+      "groupPaths": {
+        "WW": 8775,
+        "WLW": 561,
+        "LWW": 575,
+        "LL": 27,
+        "WLL": 33,
+        "LWL": 29
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 1880,
+      "lowerPowerExample": {
+        "seed": 2400000,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-4",
+        "rating": 93,
+        "highestRating": 95,
+        "units": 280
+      },
+      "failures": [],
+      "elapsedMs": 1389.3316660000019,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 228141,
+          "impactPoints": 355170.5,
+          "mvp": 74
+        },
+        {
+          "slot": "initiator",
+          "rounds": 369353,
+          "impactPoints": 574908,
+          "mvp": 2692
+        },
+        {
+          "slot": "controller",
+          "rounds": 289572,
+          "impactPoints": 450115.25,
+          "mvp": 526
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 267566,
+          "impactPoints": 416167,
+          "mvp": 294
+        },
+        {
+          "slot": "flex",
+          "rounds": 314059,
+          "impactPoints": 488123.5,
+          "mvp": 986
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9911,
+          "series": 21198,
+          "seriesWins": 19884,
+          "maps": 47769,
+          "mapWins": 40612,
+          "scoredUserRounds": 604953,
+          "generation": {
+            "actual": 21198,
+            "audit": 8802,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2084,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 41,
+              "p99": 62,
+              "max": 135
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.007417000000714324,
+              "p95": 0.02087499999834108,
+              "p99": 0.03049999999711872,
+              "max": 0.3164580000011483
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9911,
+          "passed": 8661,
+          "series": 9911,
+          "seriesWins": 8661,
+          "maps": 23264,
+          "mapWins": 18068,
+          "scoredUserRounds": 288792,
+          "generation": {
+            "actual": 9911,
+            "audit": 89,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4099,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4425,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 18
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.00370900000052643,
+              "p95": 0.005583000001934124,
+              "p99": 0.007042000001092674,
+              "max": 0.024582999998528976
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 8661,
+          "passed": 6777,
+          "series": 8661,
+          "seriesWins": 6777,
+          "maps": 20889,
+          "mapWins": 14618,
+          "scoredUserRounds": 253255,
+          "generation": {
+            "actual": 8661,
+            "audit": 1339,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3866,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 4101,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 10,
+              "max": 17
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0037919999995210674,
+              "p95": 0.005916000001889188,
+              "p99": 0.007625000002008164,
+              "max": 0.12083300000085728
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 6777,
+          "passed": 4572,
+          "series": 6777,
+          "seriesWins": 4572,
+          "maps": 27522,
+          "mapWins": 16439,
+          "scoredUserRounds": 321691,
+          "generation": {
+            "actual": 6777,
+            "audit": 3223,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 586,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 53,
+              "p99": 80,
+              "max": 176
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.008792000000539701,
+              "p95": 0.026291999998647952,
+              "p99": 0.03824999999778811,
+              "max": 0.20137500000055297
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user": {
+        "power": 95,
+        "units": 190000,
+        "mean": 95,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-0",
+            "playerId": "2026-synthetic-user-0",
+            "handle": "Synthetic 2026-synthetic-user-0",
+            "year": 2026,
+            "rating": 92
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-1",
+            "playerId": "2026-synthetic-user-1",
+            "handle": "Synthetic 2026-synthetic-user-1",
+            "year": 2026,
+            "rating": 98
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-2",
+            "playerId": "2026-synthetic-user-2",
+            "handle": "Synthetic 2026-synthetic-user-2",
+            "year": 2026,
+            "rating": 95
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-3",
+            "playerId": "2026-synthetic-user-3",
+            "handle": "Synthetic 2026-synthetic-user-3",
+            "year": 2026,
+            "rating": 94
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:synthetic-user:2026-synthetic-user-4",
+            "playerId": "2026-synthetic-user-4",
+            "handle": "Synthetic 2026-synthetic-user-4",
+            "year": 2026,
+            "rating": 96
+          }
+        ]
+      },
+      "trials": 10000,
+      "firstSeed": 2500000,
+      "lastSeed": 2509999,
+      "interrupted": 0,
+      "champions": 6689,
+      "groupPaths": {
+        "WW": 9407,
+        "WLW": 278,
+        "LWW": 287,
+        "LL": 9,
+        "WLL": 9,
+        "LWL": 10
+      },
+      "nonChampionMvpAwards": 0,
+      "lowerPowerMvp": 2801,
+      "lowerPowerExample": {
+        "seed": 2500002,
+        "winner": "champions-2026:synthetic-user:2026-synthetic-user-3",
+        "rating": 94,
+        "highestRating": 98,
+        "units": 249
+      },
+      "failures": [],
+      "elapsedMs": 1371.7063340000022,
+      "slots": [
+        {
+          "slot": "duelist",
+          "rounds": 234592,
+          "impactPoints": 370256.75,
+          "mvp": 118
+        },
+        {
+          "slot": "initiator",
+          "rounds": 382601,
+          "impactPoints": 605361.25,
+          "mvp": 3888
+        },
+        {
+          "slot": "controller",
+          "rounds": 298370,
+          "impactPoints": 472350,
+          "mvp": 812
+        },
+        {
+          "slot": "sentinel",
+          "rounds": 276061,
+          "impactPoints": 436540.5,
+          "mvp": 466
+        },
+        {
+          "slot": "flex",
+          "rounds": 323589,
+          "impactPoints": 512544.5,
+          "mvp": 1405
+        }
+      ],
+      "stages": [
+        {
+          "stage": "group",
+          "reached": 10000,
+          "passed": 9972,
+          "series": 20584,
+          "seriesWins": 19963,
+          "maps": 44962,
+          "mapWins": 40337,
+          "scoredUserRounds": 574896,
+          "generation": {
+            "actual": 20584,
+            "audit": 9416,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              76,
+              80
+            ],
+            "uniqueSignatures": 797,
+            "underlyingPower": [
+              76,
+              80
+            ],
+            "firstAttempt": 2135,
+            "attemptPercentiles": {
+              "p50": 10,
+              "p95": 42,
+              "p99": 64,
+              "max": 135
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.007375000001047738,
+              "p95": 0.021375000000261934,
+              "p99": 0.0313750000022992,
+              "max": 0.29187499999898137
+            }
+          }
+        },
+        {
+          "stage": "qf",
+          "reached": 9972,
+          "passed": 9310,
+          "series": 9972,
+          "seriesWins": 9310,
+          "maps": 22507,
+          "mapWins": 19038,
+          "scoredUserRounds": 284793,
+          "generation": {
+            "actual": 9972,
+            "audit": 28,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              80,
+              84
+            ],
+            "uniqueSignatures": 4137,
+            "underlyingPower": [
+              80,
+              84
+            ],
+            "firstAttempt": 4363,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 15
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.00370900000052643,
+              "p95": 0.005540999998629559,
+              "p99": 0.006916999998793472,
+              "max": 0.23250000000189175
+            }
+          }
+        },
+        {
+          "stage": "sf",
+          "reached": 9310,
+          "passed": 8115,
+          "series": 9310,
+          "seriesWins": 8115,
+          "maps": 21815,
+          "mapWins": 16962,
+          "scoredUserRounds": 271032,
+          "generation": {
+            "actual": 9310,
+            "audit": 690,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              84,
+              87
+            ],
+            "uniqueSignatures": 3854,
+            "underlyingPower": [
+              84,
+              87
+            ],
+            "firstAttempt": 3996,
+            "attemptPercentiles": {
+              "p50": 2,
+              "p95": 6,
+              "p99": 9,
+              "max": 18
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.0037919999995210674,
+              "p95": 0.005875000002561137,
+              "p99": 0.007417000000714324,
+              "max": 0.2034590000002936
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "reached": 8115,
+          "passed": 6689,
+          "series": 8115,
+          "seriesWins": 6689,
+          "maps": 31790,
+          "mapWins": 21894,
+          "scoredUserRounds": 384492,
+          "generation": {
+            "actual": 8115,
+            "audit": 1885,
+            "fallback": 0,
+            "failures": {
+              "no_in_band_roster": 0,
+              "search_budget_exhausted": 0
+            },
+            "band": [
+              88,
+              90
+            ],
+            "uniqueSignatures": 627,
+            "underlyingPower": [
+              88,
+              90
+            ],
+            "firstAttempt": 544,
+            "attemptPercentiles": {
+              "p50": 13,
+              "p95": 53,
+              "p99": 81,
+              "max": 156
+            },
+            "fallbackVisitPercentiles": null,
+            "latencyMsPercentiles": {
+              "p50": 0.008749999997235136,
+              "p95": 0.026666000001569046,
+              "p99": 0.038333000000420725,
+              "max": 0.20708399999784888
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "fixedBo5": [
+    {
+      "strength": 75,
+      "opponentPower": 90,
+      "firstSeed": 3000000,
+      "lastSeed": 3009999,
+      "series": 10000,
+      "seriesWins": 129,
+      "maps": 33776,
+      "mapWins": 3981,
+      "scoredUserRounds": 270810
+    },
+    {
+      "strength": 80,
+      "opponentPower": 90,
+      "firstSeed": 3100000,
+      "lastSeed": 3109999,
+      "series": 10000,
+      "seriesWins": 716,
+      "maps": 36851,
+      "mapWins": 7993,
+      "scoredUserRounds": 336997
+    },
+    {
+      "strength": 85,
+      "opponentPower": 90,
+      "firstSeed": 3200000,
+      "lastSeed": 3209999,
+      "series": 10000,
+      "seriesWins": 2380,
+      "maps": 39938,
+      "mapWins": 14008,
+      "scoredUserRounds": 409855
+    },
+    {
+      "strength": 88,
+      "opponentPower": 90,
+      "firstSeed": 3300000,
+      "lastSeed": 3309999,
+      "series": 10000,
+      "seriesWins": 3838,
+      "maps": 41051,
+      "mapWins": 17912,
+      "scoredUserRounds": 444432
+    },
+    {
+      "strength": 90,
+      "opponentPower": 90,
+      "firstSeed": 3400000,
+      "lastSeed": 3409999,
+      "series": 10000,
+      "seriesWins": 5007,
+      "maps": 41222,
+      "mapWins": 20654,
+      "scoredUserRounds": 461082
+    },
+    {
+      "strength": 92,
+      "opponentPower": 90,
+      "firstSeed": 3500000,
+      "lastSeed": 3509999,
+      "series": 10000,
+      "seriesWins": 6251,
+      "maps": 40970,
+      "mapWins": 23239,
+      "scoredUserRounds": 471938
+    },
+    {
+      "strength": 95,
+      "opponentPower": 90,
+      "firstSeed": 3600000,
+      "lastSeed": 3609999,
+      "series": 10000,
+      "seriesWins": 7767,
+      "maps": 39774,
+      "mapWins": 26224,
+      "scoredUserRounds": 475768
+    }
+  ]
+}

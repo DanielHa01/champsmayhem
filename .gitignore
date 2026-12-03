@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Game application build, dependencies and local browser artifacts
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store

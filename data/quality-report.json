@@ -1,0 +1,877 @@
+{
+  "by_year": {
+    "2021": {
+      "matches": 27,
+      "maps": 71,
+      "teams": 16,
+      "cards": 82,
+      "eligible_cards": 81,
+      "eligible_opponents": 16
+    },
+    "2022": {
+      "matches": 34,
+      "maps": 86,
+      "teams": 16,
+      "cards": 81,
+      "eligible_cards": 81,
+      "eligible_opponents": 16
+    },
+    "2023": {
+      "matches": 34,
+      "maps": 84,
+      "teams": 16,
+      "cards": 80,
+      "eligible_cards": 70,
+      "eligible_opponents": 14
+    },
+    "2024": {
+      "matches": 34,
+      "maps": 86,
+      "teams": 16,
+      "cards": 80,
+      "eligible_cards": 80,
+      "eligible_opponents": 16
+    },
+    "2025": {
+      "matches": 34,
+      "maps": 88,
+      "teams": 16,
+      "cards": 81,
+      "eligible_cards": 81,
+      "eligible_opponents": 16
+    },
+    "2026": {
+      "matches": 34,
+      "maps": 86,
+      "teams": 16,
+      "cards": 80,
+      "eligible_cards": 80,
+      "eligible_opponents": 16
+    }
+  },
+  "unknown_agents": {},
+  "coverage": {
+    "acs": 0.9974,
+    "kills": 1.0,
+    "deaths": 1.0,
+    "assists": 1.0,
+    "adr": 0.9974,
+    "kast": 0.9974,
+    "rating": 0.993,
+    "first_kills": 0.9974,
+    "first_deaths": 0.9974,
+    "known_agent_role": 1.0
+  },
+  "distinct_players_per_slot": {
+    "duelist": 82,
+    "initiator": 102,
+    "controller": 88,
+    "sentinel": 72,
+    "flex": 136
+  },
+  "flex_cards": 189,
+  "complete_distinct_roster_possible": true,
+  "sample_cards": [
+    {
+      "handle": "MaKo",
+      "year": 2021,
+      "team": "Vision Strikers",
+      "role": "controller",
+      "flex": false,
+      "ovr": 92.58,
+      "stats": {
+        "rating": 1.04,
+        "acs": 185.1118,
+        "adr": 125.1588,
+        "kast": 73.0,
+        "kills": 111,
+        "deaths": 107,
+        "assists": 64,
+        "first_kills": 9,
+        "first_deaths": 15,
+        "kpr": 0.6529,
+        "dpr": 0.6294,
+        "apr": 0.3765,
+        "fkpr": 0.0529,
+        "fdpr": 0.0882
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 170
+    },
+    {
+      "handle": "Derke",
+      "year": 2021,
+      "team": "FNATIC",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 95.77,
+      "stats": {
+        "rating": 1.28,
+        "acs": 276.8309,
+        "adr": 170.8454,
+        "kast": 71.1304,
+        "kills": 200,
+        "deaths": 146,
+        "assists": 34,
+        "first_kills": 55,
+        "first_deaths": 44,
+        "kpr": 0.9662,
+        "dpr": 0.7053,
+        "apr": 0.1643,
+        "fkpr": 0.2657,
+        "fdpr": 0.2126
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 207
+    },
+    {
+      "handle": "Derke",
+      "year": 2022,
+      "team": "FNATIC",
+      "role": "sentinel",
+      "flex": false,
+      "ovr": 91.92,
+      "stats": {
+        "rating": 1.22,
+        "acs": 247.1003,
+        "adr": 166.2351,
+        "kast": 69.7147,
+        "kills": 292,
+        "deaths": 210,
+        "assists": 42,
+        "first_kills": 53,
+        "first_deaths": 47,
+        "kpr": 0.9154,
+        "dpr": 0.6583,
+        "apr": 0.1317,
+        "fkpr": 0.1661,
+        "fdpr": 0.1473
+      },
+      "role_shares": {
+        "duelist": 0.1442,
+        "sentinel": 0.8558
+      },
+      "rounds": 319
+    },
+    {
+      "handle": "f0rsakeN",
+      "year": 2022,
+      "team": "Paper Rex",
+      "role": "duelist",
+      "flex": true,
+      "ovr": 76.11,
+      "stats": {
+        "rating": 0.91,
+        "acs": 212.4483,
+        "adr": 137.6494,
+        "kast": 63.1437,
+        "kills": 129,
+        "deaths": 133,
+        "assists": 22,
+        "first_kills": 24,
+        "first_deaths": 34,
+        "kpr": 0.7414,
+        "dpr": 0.7644,
+        "apr": 0.1264,
+        "fkpr": 0.1379,
+        "fdpr": 0.1954
+      },
+      "role_shares": {
+        "duelist": 0.523,
+        "sentinel": 0.477
+      },
+      "rounds": 174
+    },
+    {
+      "handle": "Less",
+      "year": 2022,
+      "team": "LOUD",
+      "role": "sentinel",
+      "flex": true,
+      "ovr": 87.67,
+      "stats": {
+        "rating": 1.16,
+        "acs": 220.9617,
+        "adr": 142.4809,
+        "kast": 71.1093,
+        "kills": 295,
+        "deaths": 226,
+        "assists": 63,
+        "first_kills": 37,
+        "first_deaths": 37,
+        "kpr": 0.806,
+        "dpr": 0.6175,
+        "apr": 0.1721,
+        "fkpr": 0.1011,
+        "fdpr": 0.1011
+      },
+      "role_shares": {
+        "controller": 0.2951,
+        "sentinel": 0.7049
+      },
+      "rounds": 366
+    },
+    {
+      "handle": "aspas",
+      "year": 2022,
+      "team": "LOUD",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 80.64,
+      "stats": {
+        "rating": 0.99,
+        "acs": 214.3852,
+        "adr": 138.3634,
+        "kast": 70.612,
+        "kills": 274,
+        "deaths": 261,
+        "assists": 72,
+        "first_kills": 54,
+        "first_deaths": 54,
+        "kpr": 0.7486,
+        "dpr": 0.7131,
+        "apr": 0.1967,
+        "fkpr": 0.1475,
+        "fdpr": 0.1475
+      },
+      "role_shares": {
+        "duelist": 0.8852,
+        "sentinel": 0.1148
+      },
+      "rounds": 366
+    },
+    {
+      "handle": "MaKo",
+      "year": 2022,
+      "team": "KIWOOM DRX",
+      "role": "controller",
+      "flex": false,
+      "ovr": 95.06,
+      "stats": {
+        "rating": 1.14,
+        "acs": 208.5457,
+        "adr": 135.8822,
+        "kast": 78.3149,
+        "kills": 300,
+        "deaths": 263,
+        "assists": 179,
+        "first_kills": 29,
+        "first_deaths": 28,
+        "kpr": 0.7212,
+        "dpr": 0.6322,
+        "apr": 0.4303,
+        "fkpr": 0.0697,
+        "fdpr": 0.0673
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 416
+    },
+    {
+      "handle": "Leo",
+      "year": 2023,
+      "team": "FNATIC",
+      "role": "initiator",
+      "flex": false,
+      "ovr": 93.71,
+      "stats": {
+        "rating": 1.23,
+        "acs": 209.5778,
+        "adr": 138.2148,
+        "kast": 82.1815,
+        "kills": 201,
+        "deaths": 147,
+        "assists": 119,
+        "first_kills": 13,
+        "first_deaths": 8,
+        "kpr": 0.7444,
+        "dpr": 0.5444,
+        "apr": 0.4407,
+        "fkpr": 0.0481,
+        "fdpr": 0.0296
+      },
+      "role_shares": {
+        "initiator": 1.0
+      },
+      "rounds": 270
+    },
+    {
+      "handle": "Derke",
+      "year": 2023,
+      "team": "FNATIC",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 80.75,
+      "stats": {
+        "rating": 1.04,
+        "acs": 216.5667,
+        "adr": 145.8259,
+        "kast": 65.4704,
+        "kills": 206,
+        "deaths": 180,
+        "assists": 44,
+        "first_kills": 60,
+        "first_deaths": 54,
+        "kpr": 0.763,
+        "dpr": 0.6667,
+        "apr": 0.163,
+        "fkpr": 0.2222,
+        "fdpr": 0.2
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 270
+    },
+    {
+      "handle": "Ethan",
+      "year": 2023,
+      "team": "Evil Geniuses",
+      "role": "initiator",
+      "flex": false,
+      "ovr": 88.14,
+      "stats": {
+        "rating": 1.06,
+        "acs": 193.549,
+        "adr": 125.4837,
+        "kast": 78.5577,
+        "kills": 303,
+        "deaths": 303,
+        "assists": 265,
+        "first_kills": 34,
+        "first_deaths": 36,
+        "kpr": 0.6601,
+        "dpr": 0.6601,
+        "apr": 0.5773,
+        "fkpr": 0.0741,
+        "fdpr": 0.0784
+      },
+      "role_shares": {
+        "duelist": 0.146,
+        "initiator": 0.854
+      },
+      "rounds": 459
+    },
+    {
+      "handle": "Demon1",
+      "year": 2023,
+      "team": "Evil Geniuses",
+      "role": "duelist",
+      "flex": true,
+      "ovr": 95.78,
+      "stats": {
+        "rating": 1.26,
+        "acs": 242.8671,
+        "adr": 166.4205,
+        "kast": 72.5621,
+        "kills": 421,
+        "deaths": 302,
+        "assists": 80,
+        "first_kills": 69,
+        "first_deaths": 41,
+        "kpr": 0.9172,
+        "dpr": 0.658,
+        "apr": 0.1743,
+        "fkpr": 0.1503,
+        "fdpr": 0.0893
+      },
+      "role_shares": {
+        "controller": 0.2723,
+        "duelist": 0.5468,
+        "sentinel": 0.1808
+      },
+      "rounds": 459
+    },
+    {
+      "handle": "f0rsakeN",
+      "year": 2023,
+      "team": "Paper Rex",
+      "role": "controller",
+      "flex": true,
+      "ovr": 86.32,
+      "stats": {
+        "rating": 1.01,
+        "acs": 209.7682,
+        "adr": 139.4721,
+        "kast": 70.5922,
+        "kills": 256,
+        "deaths": 255,
+        "assists": 121,
+        "first_kills": 37,
+        "first_deaths": 42,
+        "kpr": 0.7151,
+        "dpr": 0.7123,
+        "apr": 0.338,
+        "fkpr": 0.1034,
+        "fdpr": 0.1173
+      },
+      "role_shares": {
+        "controller": 0.3994,
+        "duelist": 0.0503,
+        "initiator": 0.2179,
+        "sentinel": 0.3324
+      },
+      "rounds": 358
+    },
+    {
+      "handle": "cauanzin",
+      "year": 2023,
+      "team": "LOUD",
+      "role": "initiator",
+      "flex": false,
+      "ovr": 89.46,
+      "stats": {
+        "rating": 1.12,
+        "acs": 217.1417,
+        "adr": 136.8466,
+        "kast": 75.5612,
+        "kills": 391,
+        "deaths": 348,
+        "assists": 207,
+        "first_kills": 60,
+        "first_deaths": 41,
+        "kpr": 0.7592,
+        "dpr": 0.6757,
+        "apr": 0.4019,
+        "fkpr": 0.1165,
+        "fdpr": 0.0796
+      },
+      "role_shares": {
+        "initiator": 1.0
+      },
+      "rounds": 515
+    },
+    {
+      "handle": "Less",
+      "year": 2023,
+      "team": "LOUD",
+      "role": "sentinel",
+      "flex": true,
+      "ovr": 91.07,
+      "stats": {
+        "rating": 1.14,
+        "acs": 223.0913,
+        "adr": 149.4913,
+        "kast": 72.7767,
+        "kills": 416,
+        "deaths": 344,
+        "assists": 100,
+        "first_kills": 51,
+        "first_deaths": 35,
+        "kpr": 0.8078,
+        "dpr": 0.668,
+        "apr": 0.1942,
+        "fkpr": 0.099,
+        "fdpr": 0.068
+      },
+      "role_shares": {
+        "controller": 0.2155,
+        "sentinel": 0.7845
+      },
+      "rounds": 515
+    },
+    {
+      "handle": "aspas",
+      "year": 2023,
+      "team": "LOUD",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 90.68,
+      "stats": {
+        "rating": 1.15,
+        "acs": 237.4019,
+        "adr": 153.7534,
+        "kast": 75.7748,
+        "kills": 446,
+        "deaths": 355,
+        "assists": 82,
+        "first_kills": 96,
+        "first_deaths": 56,
+        "kpr": 0.866,
+        "dpr": 0.6893,
+        "apr": 0.1592,
+        "fkpr": 0.1864,
+        "fdpr": 0.1087
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 515
+    },
+    {
+      "handle": "MaKo",
+      "year": 2023,
+      "team": "KIWOOM DRX",
+      "role": "controller",
+      "flex": false,
+      "ovr": 90.43,
+      "stats": {
+        "rating": 1.06,
+        "acs": 185.9152,
+        "adr": 120.106,
+        "kast": 73.1661,
+        "kills": 183,
+        "deaths": 189,
+        "assists": 145,
+        "first_kills": 16,
+        "first_deaths": 13,
+        "kpr": 0.6466,
+        "dpr": 0.6678,
+        "apr": 0.5124,
+        "fkpr": 0.0565,
+        "fdpr": 0.0459
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 283
+    },
+    {
+      "handle": "aspas",
+      "year": 2024,
+      "team": "LEVIATÁN",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 84.93,
+      "stats": {
+        "rating": 1.14,
+        "acs": 221.6855,
+        "adr": 147.0835,
+        "kast": 74.4373,
+        "kills": 326,
+        "deaths": 274,
+        "assists": 68,
+        "first_kills": 61,
+        "first_deaths": 42,
+        "kpr": 0.801,
+        "dpr": 0.6732,
+        "apr": 0.1671,
+        "fkpr": 0.1499,
+        "fdpr": 0.1032
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 407
+    },
+    {
+      "handle": "Derke",
+      "year": 2024,
+      "team": "FNATIC",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 96.36,
+      "stats": {
+        "rating": 1.22,
+        "acs": 255.4403,
+        "adr": 167.1126,
+        "kast": 71.9488,
+        "kills": 269,
+        "deaths": 202,
+        "assists": 54,
+        "first_kills": 51,
+        "first_deaths": 42,
+        "kpr": 0.9181,
+        "dpr": 0.6894,
+        "apr": 0.1843,
+        "fkpr": 0.1741,
+        "fdpr": 0.1433
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 293
+    },
+    {
+      "handle": "f0rsakeN",
+      "year": 2024,
+      "team": "Paper Rex",
+      "role": "initiator",
+      "flex": false,
+      "ovr": 81.37,
+      "stats": {
+        "rating": 0.95,
+        "acs": 177.6643,
+        "adr": 121.8643,
+        "kast": 67.7571,
+        "kills": 94,
+        "deaths": 101,
+        "assists": 42,
+        "first_kills": 7,
+        "first_deaths": 16,
+        "kpr": 0.6714,
+        "dpr": 0.7214,
+        "apr": 0.3,
+        "fkpr": 0.05,
+        "fdpr": 0.1143
+      },
+      "role_shares": {
+        "initiator": 0.8786,
+        "sentinel": 0.1214
+      },
+      "rounds": 140
+    },
+    {
+      "handle": "MaKo",
+      "year": 2024,
+      "team": "KIWOOM DRX",
+      "role": "controller",
+      "flex": false,
+      "ovr": 88.8,
+      "stats": {
+        "rating": 1.02,
+        "acs": 194.2227,
+        "adr": 124.7899,
+        "kast": 76.8655,
+        "kills": 157,
+        "deaths": 158,
+        "assists": 95,
+        "first_kills": 16,
+        "first_deaths": 19,
+        "kpr": 0.6597,
+        "dpr": 0.6639,
+        "apr": 0.3992,
+        "fkpr": 0.0672,
+        "fdpr": 0.0798
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 238
+    },
+    {
+      "handle": "Ethan",
+      "year": 2025,
+      "team": "NRG",
+      "role": "initiator",
+      "flex": true,
+      "ovr": 87.03,
+      "stats": {
+        "rating": 0.98,
+        "acs": 178.2334,
+        "adr": 115.0106,
+        "kast": 72.1379,
+        "kills": 225,
+        "deaths": 243,
+        "assists": 157,
+        "first_kills": 28,
+        "first_deaths": 43,
+        "kpr": 0.5968,
+        "dpr": 0.6446,
+        "apr": 0.4164,
+        "fkpr": 0.0743,
+        "fdpr": 0.1141
+      },
+      "role_shares": {
+        "controller": 0.4138,
+        "initiator": 0.5862
+      },
+      "rounds": 377
+    },
+    {
+      "handle": "Demon1",
+      "year": 2025,
+      "team": "Dragon Ranger Gaming",
+      "role": "sentinel",
+      "flex": false,
+      "ovr": 81.29,
+      "stats": {
+        "rating": 1.0,
+        "acs": 174.6939,
+        "adr": 116.7551,
+        "kast": 73.449,
+        "kills": 64,
+        "deaths": 63,
+        "assists": 16,
+        "first_kills": 4,
+        "first_deaths": 4,
+        "kpr": 0.6531,
+        "dpr": 0.6429,
+        "apr": 0.1633,
+        "fkpr": 0.0408,
+        "fdpr": 0.0408
+      },
+      "role_shares": {
+        "sentinel": 1.0
+      },
+      "rounds": 98
+    },
+    {
+      "handle": "f0rsakeN",
+      "year": 2025,
+      "team": "Paper Rex",
+      "role": "controller",
+      "flex": false,
+      "ovr": 89.57,
+      "stats": {
+        "rating": 1.03,
+        "acs": 210.5646,
+        "adr": 135.3736,
+        "kast": 73.1039,
+        "kills": 266,
+        "deaths": 257,
+        "assists": 149,
+        "first_kills": 31,
+        "first_deaths": 44,
+        "kpr": 0.7472,
+        "dpr": 0.7219,
+        "apr": 0.4185,
+        "fkpr": 0.0871,
+        "fdpr": 0.1236
+      },
+      "role_shares": {
+        "controller": 0.9522,
+        "duelist": 0.0478
+      },
+      "rounds": 356
+    },
+    {
+      "handle": "aspas",
+      "year": 2025,
+      "team": "MIBR",
+      "role": "duelist",
+      "flex": false,
+      "ovr": 96.76,
+      "stats": {
+        "rating": 1.33,
+        "acs": 258.897,
+        "adr": 164.6818,
+        "kast": 79.397,
+        "kills": 319,
+        "deaths": 192,
+        "assists": 44,
+        "first_kills": 67,
+        "first_deaths": 23,
+        "kpr": 0.9667,
+        "dpr": 0.5818,
+        "apr": 0.1333,
+        "fkpr": 0.203,
+        "fdpr": 0.0697
+      },
+      "role_shares": {
+        "duelist": 1.0
+      },
+      "rounds": 330
+    },
+    {
+      "handle": "MaKo",
+      "year": 2025,
+      "team": "KIWOOM DRX",
+      "role": "controller",
+      "flex": false,
+      "ovr": 82.77,
+      "stats": {
+        "rating": 1.02,
+        "acs": 172.2453,
+        "adr": 108.8595,
+        "kast": 72.3627,
+        "kills": 291,
+        "deaths": 284,
+        "assists": 177,
+        "first_kills": 36,
+        "first_deaths": 42,
+        "kpr": 0.6101,
+        "dpr": 0.5954,
+        "apr": 0.3711,
+        "fkpr": 0.0755,
+        "fdpr": 0.0881
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 477
+    },
+    {
+      "handle": "Ethan",
+      "year": 2026,
+      "team": "NRG",
+      "role": "initiator",
+      "flex": true,
+      "ovr": 83.6,
+      "stats": {
+        "rating": 0.97,
+        "acs": 174.1922,
+        "adr": 117.8745,
+        "kast": 78.2039,
+        "kills": 148,
+        "deaths": 171,
+        "assists": 114,
+        "first_kills": 14,
+        "first_deaths": 21,
+        "kpr": 0.5804,
+        "dpr": 0.6706,
+        "apr": 0.4471,
+        "fkpr": 0.0549,
+        "fdpr": 0.0824
+      },
+      "role_shares": {
+        "controller": 0.1686,
+        "duelist": 0.2392,
+        "initiator": 0.5922
+      },
+      "rounds": 255
+    },
+    {
+      "handle": "Derke",
+      "year": 2026,
+      "team": "Team Vitality",
+      "role": "duelist",
+      "flex": true,
+      "ovr": 84.91,
+      "stats": {
+        "rating": 0.96,
+        "acs": 213.53,
+        "adr": 139.5064,
+        "kast": 67.1803,
+        "kills": 353,
+        "deaths": 344,
+        "assists": 74,
+        "first_kills": 75,
+        "first_deaths": 68,
+        "kpr": 0.7575,
+        "dpr": 0.7382,
+        "apr": 0.1588,
+        "fkpr": 0.1609,
+        "fdpr": 0.1459
+      },
+      "role_shares": {
+        "duelist": 0.5365,
+        "sentinel": 0.4635
+      },
+      "rounds": 466
+    },
+    {
+      "handle": "f0rsakeN",
+      "year": 2026,
+      "team": "Paper Rex",
+      "role": "controller",
+      "flex": false,
+      "ovr": 82.85,
+      "stats": {
+        "rating": 0.93,
+        "acs": 180.5809,
+        "adr": 118.7178,
+        "kast": 70.9834,
+        "kills": 156,
+        "deaths": 171,
+        "assists": 85,
+        "first_kills": 21,
+        "first_deaths": 20,
+        "kpr": 0.6473,
+        "dpr": 0.7095,
+        "apr": 0.3527,
+        "fkpr": 0.0871,
+        "fdpr": 0.083
+      },
+      "role_shares": {
+        "controller": 1.0
+      },
+      "rounds": 241
+    }
+  ]
+}
