@@ -1,0 +1,21 @@
+{
+  "requested": 13,
+  "built": [
+    "abyss",
+    "ascent",
+    "bind",
+    "breeze",
+    "corrode",
+    "fracture",
+    "haven",
+    "icebox",
+    "lotus",
+    "pearl",
+    "split",
+    "summit",
+    "sunset"
+  ],
+  "skipped": [],
+  "failed": {},
+  "total_mapped": 13
+}

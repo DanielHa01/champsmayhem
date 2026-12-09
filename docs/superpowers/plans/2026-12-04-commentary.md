@@ -1,0 +1,10 @@
+# Tactical broadcast commentary
+
+Owner request supersedes the older P2 / five-highlight presentation rules. Implement inline in the existing dirty workspace, preserving unrelated changes. No dependencies, balance changes or deployment.
+
+1. Add regression tests for user-only perspective, credited positive actors / assigned roles, loss mistakes, 60% configurable regular-round coverage, mandatory decisive events and score milestones, series-wide non-repetition, deterministic replay and outcome/MVP RNG independence.
+2. Add separate template and broadcast modules. After outcome simulation, generate lightweight fictional tactical facts on a separate domain-seeded stream: user attack/defense with halftime and OT switches; phase; individual action or team action; optional coarse economy annotation. Facts never change results or ledger points. Use a second broadcast stream for visibility and wording, with default positive individual/team weights .65/.35 and negative .30/.70. Freeze all facts and selected text in the committed series. Legacy series without facts receive no invented tactical commentary.
+3. Derive milestone context only from current/past rounds and already completed maps: halftime, 12–12, map/match/championship point, clinches, ties, lead changes and streaks. Reveal stored lines only in SF/final at their rounds; always label the user's team. Validate frozen broadcast shape, fact ownership and chronology on save restore.
+4. Replace obsolete highlight tests and help copy; extend browser assertions for frozen text, gating, refresh, skip and loss perspective. Run unit suite, lint, typecheck, production build, desktop/mobile Playwright and prepared-data checks. Record actual evidence separately from historical balance measurements.
+
+Review focus: loss lines never use the opponent contributor; Flex uses assigned slot; no future score knowledge; changing templates/frequency leaves outcome RNG and MVP untouched; old saves do not gain fictional tactical facts. Tactical annotations are broadcast abstractions, not combat stats or a full tactical simulation.

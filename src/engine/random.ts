@@ -17,6 +17,18 @@ export function createRng(state: number): Rng {
   };
 }
 
+// Consume exactly one parent draw per series. Variable map/round counts never
+// shift future opponents or outcomes. Commentary uses its existing own domains.
+export function seriesStreams(rng: Rng): { outcome: Rng; scores: Rng; contributions: Rng } {
+  const seed = rng.state();
+  rng.next();
+  return {
+    outcome: createRng(seed ^ 0x6f757463),
+    scores: createRng(seed ^ 0x73636f72),
+    contributions: createRng(seed ^ 0x70657266),
+  };
+}
+
 // Partial Fisher–Yates preserves uniform choices without replacing any value.
 export function sampleDistinct<T>(values: readonly T[], count: number, rng: Rng): T[] {
   const pool = [...values];

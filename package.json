@@ -1,6 +1,6 @@
 {
   "name": "champs-mayhem",
-  "version": "1.3.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,6 +16,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "qa:data": "node --experimental-strip-types scripts/validate-data.ts",
+    "qa:mvp": "node --experimental-strip-types scripts/mvp-fairness.ts",
+    "qa:commentary": "node --experimental-strip-types scripts/commentary-audit.ts",
     "qa:balance": "node --experimental-strip-types scripts/balance.ts"
   },
   "dependencies": {

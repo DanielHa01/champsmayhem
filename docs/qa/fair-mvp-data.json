@@ -1,0 +1,617 @@
+{
+  "path": "data/champions.json",
+  "sha256": "7d64823db374e243858e15aee5bb34b31b02abdbf6581ceb92374945b7e14d76",
+  "schemaVersion": 1,
+  "ratingVersion": "v3-decimal",
+  "dataVersion": "2aed39626d19534e",
+  "fingerprint": "e341ddf36e85c4f2",
+  "cards": 484,
+  "teams": 96,
+  "eligible": 473,
+  "nullPowerCards": 10,
+  "cardsWithNullStats": 10,
+  "distinctIds": 275,
+  "multiYearIds": 124,
+  "playerPower": [
+    68.36,
+    97.75
+  ],
+  "years": [
+    {
+      "year": 2021,
+      "cards": 82,
+      "teams": 16,
+      "eligible": 81,
+      "flex": 33
+    },
+    {
+      "year": 2022,
+      "cards": 81,
+      "teams": 16,
+      "eligible": 81,
+      "flex": 42
+    },
+    {
+      "year": 2023,
+      "cards": 80,
+      "teams": 16,
+      "eligible": 70,
+      "flex": 27
+    },
+    {
+      "year": 2024,
+      "cards": 80,
+      "teams": 16,
+      "eligible": 80,
+      "flex": 33
+    },
+    {
+      "year": 2025,
+      "cards": 81,
+      "teams": 16,
+      "eligible": 81,
+      "flex": 25
+    },
+    {
+      "year": 2026,
+      "cards": 80,
+      "teams": 16,
+      "eligible": 80,
+      "flex": 29
+    }
+  ],
+  "slots": [
+    {
+      "slot": "duelist",
+      "cards": 122,
+      "ids": 82
+    },
+    {
+      "slot": "initiator",
+      "cards": 139,
+      "ids": 102
+    },
+    {
+      "slot": "controller",
+      "cards": 126,
+      "ids": 88
+    },
+    {
+      "slot": "sentinel",
+      "cards": 86,
+      "ids": 72
+    },
+    {
+      "slot": "flex",
+      "cards": 189,
+      "ids": 136
+    }
+  ],
+  "witnesses": [
+    {
+      "scenario": "low",
+      "seed": 31001,
+      "user": {
+        "power": 70.36,
+        "units": 140720,
+        "mean": 70.36,
+        "penalty": 0,
+        "flexQualified": 4,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2021:420:651",
+            "playerId": "651",
+            "handle": "frz",
+            "year": 2021,
+            "rating": 68.36
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2023:14:31207",
+            "playerId": "31207",
+            "handle": "carpe",
+            "year": 2023,
+            "rating": 69.49
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2022:628:109",
+            "playerId": "109",
+            "handle": "ANGE1",
+            "year": 2022,
+            "rating": 70.01
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2022:466:2348",
+            "playerId": "2348",
+            "handle": "Famouz",
+            "year": 2022,
+            "rating": 72.43
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:918:872",
+            "playerId": "872",
+            "handle": "Autumn",
+            "year": 2026,
+            "rating": 71.51
+          }
+        ]
+      },
+      "opponents": [
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2025:14:804",
+            "initiator": "champions-2024:8185:11600",
+            "controller": "champions-2024:12010:6022",
+            "sentinel": "champions-2026:624:9803",
+            "flex": "champions-2026:474:457"
+          },
+          "signature": "[\"11600\",\"457\",\"6022\",\"804\",\"9803\"]",
+          "power": 78.23,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 3,
+          "visits": 0,
+          "units": 156452
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2026:13581:11527",
+            "initiator": "champions-2026:13576:7857",
+            "controller": "champions-2021:2112:4382",
+            "sentinel": "champions-2021:4894:783",
+            "flex": "champions-2022:8127:263"
+          },
+          "signature": "[\"11527\",\"263\",\"4382\",\"783\",\"7857\"]",
+          "power": 79.1,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 158200
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2025:2:4004",
+            "initiator": "champions-2024:8304:3977",
+            "controller": "champions-2024:12010:4705",
+            "sentinel": "champions-2025:8185:1916",
+            "flex": "champions-2026:13576:49476"
+          },
+          "signature": "[\"1916\",\"3977\",\"4004\",\"4705\",\"49476\"]",
+          "power": 78.17,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 4,
+          "visits": 0,
+          "units": 156344
+        },
+        {
+          "stage": "qf",
+          "roster": {
+            "duelist": "champions-2026:1120:3520",
+            "initiator": "champions-2024:2059:11134",
+            "controller": "champions-2021:682:1427",
+            "sentinel": "champions-2025:11981:26171",
+            "flex": "champions-2021:4050:4377"
+          },
+          "signature": "[\"11134\",\"1427\",\"26171\",\"3520\",\"4377\"]",
+          "power": 82.86,
+          "ok": true,
+          "band": [
+            80,
+            84
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 165718
+        },
+        {
+          "stage": "sf",
+          "roster": {
+            "duelist": "champions-2026:8877:36245",
+            "initiator": "champions-2021:2112:3977",
+            "controller": "champions-2026:1184:5568",
+            "sentinel": "champions-2021:198:771",
+            "flex": "champions-2023:474:1427"
+          },
+          "signature": "[\"1427\",\"36245\",\"3977\",\"5568\",\"771\"]",
+          "power": 84.43,
+          "ok": true,
+          "band": [
+            84,
+            87
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 168852
+        },
+        {
+          "stage": "final",
+          "roster": {
+            "duelist": "champions-2026:6961:41224",
+            "initiator": "champions-2022:6961:727",
+            "controller": "champions-2023:8185:772",
+            "sentinel": "champions-2021:2406:1575",
+            "flex": "champions-2024:1001:10971"
+          },
+          "signature": "[\"10971\",\"1575\",\"41224\",\"727\",\"772\"]",
+          "power": 88.63,
+          "ok": true,
+          "band": [
+            88,
+            90
+          ],
+          "attempts": 10,
+          "visits": 0,
+          "units": 177256
+        }
+      ]
+    },
+    {
+      "scenario": "high",
+      "seed": 31002,
+      "user": {
+        "power": 95.85,
+        "units": 191704,
+        "mean": 95.852,
+        "penalty": 0,
+        "flexQualified": 4,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2022:2359:8549",
+            "playerId": "8549",
+            "handle": "kiNgg",
+            "year": 2022,
+            "rating": 97.75
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2022:628:384",
+            "playerId": "384",
+            "handle": "Shao",
+            "year": 2022,
+            "rating": 94.31
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2022:6961:683",
+            "playerId": "683",
+            "handle": "pANcada",
+            "year": 2022,
+            "rating": 96.05
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:6961:29242",
+            "playerId": "29242",
+            "handle": "erde",
+            "year": 2026,
+            "rating": 95.37
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:5248:26171",
+            "playerId": "26171",
+            "handle": "Demon1",
+            "year": 2023,
+            "rating": 95.78
+          }
+        ]
+      },
+      "opponents": [
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2023:474:9780",
+            "initiator": "champions-2024:1184:1139",
+            "controller": "champions-2025:474:11494",
+            "sentinel": "champions-2026:1120:15559",
+            "flex": "champions-2026:13581:37927"
+          },
+          "signature": "[\"1139\",\"11494\",\"15559\",\"37927\",\"9780\"]",
+          "power": 77.62,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 2,
+          "visits": 0,
+          "units": 155244
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2026:11060:31827",
+            "initiator": "champions-2023:1184:8044",
+            "controller": "champions-2021:2406:8872",
+            "sentinel": "champions-2021:427:817",
+            "flex": "champions-2021:3531:562"
+          },
+          "signature": "[\"31827\",\"562\",\"8044\",\"817\",\"8872\"]",
+          "power": 79.41,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 5,
+          "visits": 0,
+          "units": 158828
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2021:188:7871",
+            "initiator": "champions-2021:2112:6723",
+            "controller": "champions-2025:11981:4705",
+            "sentinel": "champions-2026:11058:2170",
+            "flex": "champions-2026:731:39485"
+          },
+          "signature": "[\"2170\",\"39485\",\"4705\",\"6723\",\"7871\"]",
+          "power": 79.12,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 5,
+          "visits": 0,
+          "units": 158232
+        },
+        {
+          "stage": "qf",
+          "roster": {
+            "duelist": "champions-2025:14:29833",
+            "initiator": "champions-2025:11058:15500",
+            "controller": "champions-2026:1034:11118",
+            "sentinel": "champions-2021:6199:2335",
+            "flex": "champions-2026:474:457"
+          },
+          "signature": "[\"11118\",\"15500\",\"2335\",\"29833\",\"457\"]",
+          "power": 81.18,
+          "ok": true,
+          "band": [
+            80,
+            84
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 162352
+        },
+        {
+          "stage": "sf",
+          "roster": {
+            "duelist": "champions-2023:4915:573",
+            "initiator": "champions-2021:6199:10782",
+            "controller": "champions-2026:11058:3885",
+            "sentinel": "champions-2025:2593:9810",
+            "flex": "champions-2022:1120:4742"
+          },
+          "signature": "[\"10782\",\"3885\",\"4742\",\"573\",\"9810\"]",
+          "power": 85.49,
+          "ok": true,
+          "band": [
+            84,
+            87
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 170980
+        },
+        {
+          "stage": "final",
+          "roster": {
+            "duelist": "champions-2024:12010:4885",
+            "initiator": "champions-2022:6961:727",
+            "controller": "champions-2021:682:457",
+            "sentinel": "champions-2024:2355:24007",
+            "flex": "champions-2025:7386:5395"
+          },
+          "signature": "[\"24007\",\"457\",\"4885\",\"5395\",\"727\"]",
+          "power": 89.61,
+          "ok": true,
+          "band": [
+            88,
+            90
+          ],
+          "attempts": 163,
+          "visits": 0,
+          "units": 179216
+        }
+      ]
+    },
+    {
+      "scenario": "flex-heavy",
+      "seed": 31003,
+      "user": {
+        "power": 71.17,
+        "units": 142332,
+        "mean": 71.166,
+        "penalty": 0,
+        "flexQualified": 5,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2021:420:651",
+            "playerId": "651",
+            "handle": "frz",
+            "year": 2021,
+            "rating": 68.36
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2024:8304:3977",
+            "playerId": "3977",
+            "handle": "Crws",
+            "year": 2024,
+            "rating": 73.52
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2022:628:109",
+            "playerId": "109",
+            "handle": "ANGE1",
+            "year": 2022,
+            "rating": 70.01
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2022:466:2348",
+            "playerId": "2348",
+            "handle": "Famouz",
+            "year": 2022,
+            "rating": 72.43
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2026:918:872",
+            "playerId": "872",
+            "handle": "Autumn",
+            "year": 2026,
+            "rating": 71.51
+          }
+        ]
+      },
+      "opponents": [
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2022:624:9801",
+            "initiator": "champions-2021:682:1428",
+            "controller": "champions-2024:11058:4581",
+            "sentinel": "champions-2025:624:9803",
+            "flex": "champions-2023:1184:3604"
+          },
+          "signature": "[\"1428\",\"3604\",\"4581\",\"9801\",\"9803\"]",
+          "power": 78.36,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 156712
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2023:624:17086",
+            "initiator": "champions-2023:624:9803",
+            "controller": "champions-2026:731:55085",
+            "sentinel": "champions-2026:1120:15559",
+            "flex": "champions-2024:8304:3980"
+          },
+          "signature": "[\"15559\",\"17086\",\"3980\",\"55085\",\"9803\"]",
+          "power": 78.55,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 8,
+          "visits": 0,
+          "units": 157108
+        },
+        {
+          "stage": "group",
+          "roster": {
+            "duelist": "champions-2021:198:804",
+            "initiator": "champions-2022:2406:8872",
+            "controller": "champions-2025:12010:48878",
+            "sentinel": "champions-2022:2355:1294",
+            "flex": "champions-2022:5448:1395"
+          },
+          "signature": "[\"1294\",\"1395\",\"48878\",\"804\",\"8872\"]",
+          "power": 78.26,
+          "ok": true,
+          "band": [
+            76,
+            80
+          ],
+          "attempts": 4,
+          "visits": 0,
+          "units": 156512
+        },
+        {
+          "stage": "qf",
+          "roster": {
+            "duelist": "champions-2026:120:601",
+            "initiator": "champions-2021:2406:725",
+            "controller": "champions-2021:474:14669",
+            "sentinel": "champions-2026:474:457",
+            "flex": "champions-2023:12010:3024"
+          },
+          "signature": "[\"14669\",\"3024\",\"457\",\"601\",\"725\"]",
+          "power": 81.63,
+          "ok": true,
+          "band": [
+            80,
+            84
+          ],
+          "attempts": 1,
+          "visits": 0,
+          "units": 163256
+        },
+        {
+          "stage": "sf",
+          "roster": {
+            "duelist": "champions-2023:12010:4885",
+            "initiator": "champions-2021:6199:2334",
+            "controller": "champions-2024:17:34974",
+            "sentinel": "champions-2025:1034:11118",
+            "flex": "champions-2026:2059:458"
+          },
+          "signature": "[\"11118\",\"2334\",\"34974\",\"458\",\"4885\"]",
+          "power": 86.32,
+          "ok": true,
+          "band": [
+            84,
+            87
+          ],
+          "attempts": 3,
+          "visits": 0,
+          "units": 172644
+        },
+        {
+          "stage": "final",
+          "roster": {
+            "duelist": "champions-2025:2593:9554",
+            "initiator": "champions-2022:2355:2462",
+            "controller": "champions-2021:3531:565",
+            "sentinel": "champions-2022:5448:999",
+            "flex": "champions-2025:13581:36415"
+          },
+          "signature": "[\"2462\",\"36415\",\"565\",\"9554\",\"999\"]",
+          "power": 88.09,
+          "ok": true,
+          "band": [
+            88,
+            90
+          ],
+          "attempts": 58,
+          "visits": 0,
+          "units": 176180
+        }
+      ]
+    }
+  ]
+}

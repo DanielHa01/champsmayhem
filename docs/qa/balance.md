@@ -1,149 +1,115 @@
-# Balance QA
+# Draft-first balance QA — engine v1.4
 
-The prepared 88.00 and 90.00 rosters won 21.54% and 32.76% of their tournaments. Those rates fall within the 20–35% target range for initial review. The 95.00 roster won 67.81%, leaving room for elimination at the highest measured strength. All 720,000 opponent draws, including audit draws, passed the exact stage bands and composition checks.
+`note.md` authorizes the new outcome model and supersedes the original symmetric scale-32 logistic, outcome-affecting form and 20–35% strong-draft title target. This report replaces the earlier v1.3 balance measurements. Existing drafting, opponent bands, ratings, commentary templates and MVP scoring are preserved.
 
-## Reproduction
+On the prepared pool, **90.00 drafts won 97.97% of tournaments**, within the requested 95–99% range. **88.00 drafts won 90.35%** and **82.00 drafts won 3.71%**. All 120,000 full tournaments terminated normally. All 720,000 played/audit opponent generations passed exact underlying power, role, identity exclusion and signature checks; zero generation failures and zero fallbacks occurred.
 
-`npm run --silent qa:balance > docs/qa/balance.json` exited 0 in 26.17 seconds on Node.js 24.23.0, macOS arm64, Apple M5. The prepared dataset is release `2aed39626d19534e` with runtime fingerprint `e341ddf36e85c4f2`. The command accepts an optional trial count and prepared dataset path. The JSON includes the seed ranges, per-scenario measurements, selected card IDs, and MVP examples.
+## Probability contract
 
-[Machine-readable results](balance.json) · [Prepared dataset QA](dataset.md)
+- Target series probability: `sigmoid((userBasePower - opponentBasePower + 1.2 * Math.log(19)) / stageScale)`.
+- Stage scales: group 0.9, quarterfinal 1.0, semifinal 1.1, final 1.2.
+- Regulation map wins sum `C(12+k,k) * p^13 * (1-p)^k` for `k=0..11`. Reaching 12–12 has probability `C(24,12) * (p*(1-p))^12`; the user then wins overtime with probability `p^2 / (p^2 + (1-p)^2)`.
+- BO3 probability is `m^2 * (3-2m)`; BO5 probability is `m^3 * (10-15m+6m^2)`. A deterministic 56-step bisection inverts the smaller series tail, avoiding cancellation for strong legal drafts. No probabilities are rounded or clamped.
+- Equal-power final: target **95.000000% BO5**, approximately 81.074462% per map and 58.333230% per round. 90.00 vs 84.00 quarterfinal: target **99.99276% BO3**, exceeding 99.9%.
+- All maps in a series use the base-power probability. Independent rounded ±8 forms affect contribution sampling only. Outcome, contributor and tier RNG draw order is unchanged; commentary runs on its existing separate streams.
 
-Each full-run cohort contains 10,000 seeds. In strength order 82.00, 86.00, 88.00, 90.00, 92.00, 95.00, prepared cohorts start at 1,000,000 through 1,500,000 in steps of 100,000. Synthetic cohorts start at 2,000,000 through 2,500,000 on the same schedule. Each uses its start seed and the following 9,999 integers. Fixed BO5 cohort seeds start at 3,000,000 through 3,600,000 in strength order 75.00, 80.00, 85.00, 88.00, 90.00, 92.00, 95.00.
+No draft-first reference module/tests were present in the supplied repository. The explicit requirements were implemented directly. Unit tests independently verify conversion using backwards dynamic programming over regulation score states and the analytic unlimited-overtime boundary, plus recursive series enumeration.
 
-Prepared tournaments use one legal historical card assignment per strength. The benchmark starts at roster review, uses the cent-rounded power for simulation, drafts opponents with the production generator, simulates the full per-round ledger, and hands each frozen series to the production reducer for Skip and Advance. The synthetic cohorts use labeled fixture opponents and a fixture user roster at the same six strengths. The fixture user card ratings vary by slot, with a mean equal to the target strength and zero weak-link penalty.
+## Reproduction and validation
 
-Each seed also exercises any missed series position in the three-group-match and three-playoff schedule. These audit draws use the seed XOR `0x80000000`, honor all user and within-run signature exclusions, and run the same simulator. Tournament rates count played series on the legal path. Generation measurements include both played and audit draws.
+`npm run --silent qa:balance > docs/qa/balance.json` exited 0 in 14.17 seconds on v24.23.0, darwin/arm64, Apple M5. The default trial count is 10,000 per scenario. [Machine-readable measurements](balance.json) include complete rosters, seed ranges, counts, generation attempt/latency percentiles and MVP examples.
 
-## Prepared user rosters
+Prepared data: release `2aed39626d19534e`, runtime fingerprint `e341ddf36e85c4f2`, SHA-256 `7d64823db374e243858e15aee5bb34b31b02abdbf6581ceb92374945b7e14d76`. `npm run qa:data` exited 0: 484 cards, 96 team versions, 473 eligible cards, all six editions, and successful low/high/Flex-heavy user-exclusion band witnesses. Historical card powers were not recalculated.
 
-| Power | Duelist | Initiator | Controller | Sentinel | Flex |
-| --- | --- | --- | --- | --- | --- |
-| 82.00 | LewN (2026, 82.06) | Knight (2025, 81.86) | Boo (2025, 82.00) | k1Ng (2021, 81.79) | Chronicle (2023, 82.28) |
-| 86.00 | BuZz (2022, 85.97) | Chronicle (2021, 85.76) | Nivera (2021, 86.11) | BABYBAY (2026, 85.97) | qck (2021, 86.18) |
-| 88.00 | Flashback (2025, 88.03) | keznit (2022, 88.08) | AtaKaptan (2023, 88.09) | keiko (2026, 88.12) | CHICHOO (2024, 87.69) |
-| 90.00 | something (2025, 89.57) | ShahZaM (2021, 89.83) | Kicks (2026, 90.16) | Sushiboys (2021, 90.08) | hoody (2023, 90.36) |
-| 92.00 | zekken (2024, 91.82) | brawk (2025, 93.31) | MaKo (2021, 92.58) | Derke (2022, 91.92) | hoody (2023, 90.36) |
-| 95.00 | kamo (2026, 94.81) | trent (2026, 92.00) | MaKo (2022, 95.06) | erde (2026, 95.37) | kiNgg (2022, 97.75) |
+Each strength uses 10,000 consecutive seeds. Prepared cohorts start at 1,000,000 through 1,500,000 in 100,000 increments; synthetic cohorts at 2,000,000 through 2,500,000. Fixed BO5 cohorts start at 3,000,000 through 3,600,000. Separate audit streams XOR the tournament seed with `0x80000000` and exercise every missed position in the three-group-series plus three-playoff schedule, including group deciders and stages after elimination. Audit draws retain user exclusions and within-run signature novelty but do not affect title rates.
+
+Tournaments start from legal reviewed rosters. Prepared scenarios use real cards with exact displayed power; synthetic scenarios use clearly labeled fixture cards. Simulation uses the production per-round engine and the production reducer for Skip/Advance. The benchmark omits presentation broadcasts; integrated browser/state tests cover the separate commentary path.
 
 ## Full tournaments
 
-Stage pass rates use the number of runs that reached each stage. Map and series rates count all played maps and series across the ladder. Title rates use the entire 10,000-run cohort per strength. All 120,000 runs reached an elimination or championship.
+Stage pass rates are conditional on reaching the stage. Title rates use all 10,000 runs. Map/series rates aggregate only played matches, separately from title rates and audit probes.
 
 ### Prepared dataset
 
-| Power | Group advance | Quarterfinal win | Semifinal win | Final win | Titles | Maps won | Series won |
+| Power | Group advance | QF win | SF win | Final win | Titles | Maps won | Series won |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 82.00 | 71.54% | 49.08% | 34.83% | 18.15% | 222/10,000 (2.22%) | 54.39% | 57.14% |
-| 86.00 | 90.34% | 68.19% | 53.57% | 34.48% | 1,138/10,000 (11.38%) | 63.30% | 70.37% |
-| 88.00 | 95.37% | 76.62% | 63.21% | 46.63% | 2,154/10,000 (21.54%) | 67.39% | 76.27% |
-| 90.00 | 97.52% | 82.79% | 71.17% | 57.01% | 3,276/10,000 (32.76%) | 71.35% | 81.17% |
-| 92.00 | 98.93% | 88.51% | 79.53% | 68.31% | 4,757/10,000 (47.57%) | 75.51% | 86.26% |
-| 95.00 | 99.72% | 93.56% | 88.07% | 82.52% | 6,781/10,000 (67.81%) | 81.49% | 92.16% |
+| 82.00 | 100.00% | 95.26% | 56.80% | 6.86% | 371/10,000 (3.71%) | 72.05% | 78.53% |
+| 86.00 | 100.00% | 99.92% | 97.89% | 66.03% | 6,458/10,000 (64.58%) | 84.71% | 92.88% |
+| 88.00 | 100.00% | 99.98% | 99.62% | 90.71% | 9,035/10,000 (90.35%) | 91.88% | 98.07% |
+| 90.00 | 100.00% | 100.00% | 99.94% | 98.03% | 9,797/10,000 (97.97%) | 95.72% | 99.59% |
+| 92.00 | 100.00% | 100.00% | 99.97% | 99.43% | 9,940/10,000 (99.40%) | 97.74% | 99.88% |
+| 95.00 | 100.00% | 100.00% | 100.00% | 99.96% | 9,996/10,000 (99.96%) | 99.12% | 99.99% |
 
 ### Synthetic fixtures
 
-| Power | Group advance | Quarterfinal win | Semifinal win | Final win | Titles | Maps won | Series won |
+| Power | Group advance | QF win | SF win | Final win | Titles | Maps won | Series won |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 82.00 | 70.08% | 48.36% | 34.05% | 15.68% | 181/10,000 (1.81%) | 53.93% | 56.36% |
-| 86.00 | 89.55% | 67.54% | 54.15% | 33.50% | 1,097/10,000 (10.97%) | 62.86% | 69.80% |
-| 88.00 | 94.13% | 74.76% | 62.73% | 45.27% | 1,998/10,000 (19.98%) | 66.87% | 75.39% |
-| 90.00 | 97.33% | 82.48% | 71.38% | 56.39% | 3,231/10,000 (32.31%) | 71.02% | 80.92% |
-| 92.00 | 99.11% | 87.39% | 78.25% | 67.46% | 4,572/10,000 (45.72%) | 75.13% | 85.71% |
-| 95.00 | 99.72% | 93.36% | 87.16% | 82.43% | 6,689/10,000 (66.89%) | 81.13% | 91.86% |
+| 82.00 | 100.00% | 93.46% | 54.71% | 6.30% | 322/10,000 (3.22%) | 71.93% | 78.19% |
+| 86.00 | 100.00% | 99.91% | 97.05% | 64.37% | 6,241/10,000 (62.41%) | 84.21% | 92.43% |
+| 88.00 | 100.00% | 99.98% | 99.49% | 89.71% | 8,923/10,000 (89.23%) | 91.38% | 97.84% |
+| 90.00 | 100.00% | 100.00% | 99.96% | 97.98% | 9,794/10,000 (97.94%) | 95.65% | 99.59% |
+| 92.00 | 100.00% | 100.00% | 100.00% | 99.50% | 9,950/10,000 (99.50%) | 97.70% | 99.90% |
+| 95.00 | 100.00% | 100.00% | 100.00% | 99.97% | 9,997/10,000 (99.97%) | 99.03% | 99.99% |
 
-All six group paths occurred in both datasets. The counts below come from 60,000 runs per dataset.
+## Opponent bounds, diversity and latency
 
-| Pool | WW | WLW | LWW | LL | WLL | LWL |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prepared | 44,572 | 5,333 | 5,437 | 1,940 | 1,304 | 1,414 |
-| Synthetic | 44,050 | 5,442 | 5,500 | 2,089 | 1,438 | 1,481 |
+Observed bounds below use underlying power before display rounding. Signature diversity is the per-strength minimum–maximum; identities can recur across different runs. Each prepared/synthetic stage has 60,000 draws, except group with 180,000. Latency and attempt columns show the largest per-cohort p50/p95/p99 and the overall maximum; latency measures opponent generation under Node, not browser end-to-end time.
 
-## Opponent generation
+| Pool | Stage | Played / audit | Underlying power | Unique signatures | Attempts p50 / p95 / p99 / max | Generation ms p50 / p95 / p99 / max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Prepared | group | 120,022 / 59,978 | 76.00–80.00 | 29,997–30,000 | 4 / 15 / 22 / 59 | 0.0069 / 0.0141 / 0.0234 / 2.6224 |
+| Prepared | qf | 60,000 / 0 | 80.00–84.00 | 10,000–10,000 | 1 / 4 / 6 / 17 | 0.0060 / 0.0093 / 0.0180 / 2.9369 |
+| Prepared | sf | 59,516 / 484 | 84.00–87.00 | 10,000–10,000 | 4 / 14 / 22 / 45 | 0.0067 / 0.0133 / 0.0218 / 0.6623 |
+| Prepared | final | 55,143 / 4,857 | 88.00–90.00 | 9,996–10,000 | 72 / 307 / 484 / 1019 | 0.0283 / 0.1052 / 0.1692 / 3.8760 |
+| Synthetic | group | 120,021 / 59,979 | 76.00–80.00 | 797–797 | 10 / 42 / 63 / 159 | 0.0048 / 0.0130 / 0.0187 / 0.1763 |
+| Synthetic | qf | 60,000 / 0 | 80.00–84.00 | 4,081–4,119 | 2 / 6 / 9 / 17 | 0.0025 / 0.0036 / 0.0045 / 0.0996 |
+| Synthetic | sf | 59,335 / 665 | 84.00–87.00 | 3,828–3,861 | 2 / 6 / 9 / 25 | 0.0025 / 0.0038 / 0.0047 / 0.1053 |
+| Synthetic | final | 54,752 / 5,248 | 88.00–90.00 | 627–627 | 13 / 53 / 82 / 212 | 0.0054 / 0.0158 / 0.0235 / 0.1285 |
 
-The report covers 360,000 draws per pool. Every generated roster passed slot legality, stable-ID uniqueness, user identity exclusion, within-run signature novelty, and the exact underlying power band checks. The generator reported zero failures and used only randomized attempts in these cohorts. Controlled fallback and budget exhaustion are covered by the opponent unit tests.
+The final hard ceiling remains 90.00 underlying power; exact cent-boundary and above-ceiling-rounding rejection tests remain in the opponent suite. Fallback and search exhaustion are exercised by deterministic unit fixtures, rather than occurring during this prepared-pool benchmark.
 
-Power units are 1/2000 of a power point. Signature diversity is the minimum and maximum number of unique five-ID signatures per 10,000-seed cohort. Each cohort draws 30,000 group opponents and 10,000 per playoff stage. Diversity combines actual and audit draws, with signature novelty required within each run.
+## Fixed-power BO5 vs 90.00
 
-| Pool | Stage | Played draws | Audit draws | Power range | Exact power units | Unique signatures | First attempt |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prepared | Group | 133,488 | 46,512 | 76.00–80.00 | 152,000–160,000 | 29,997–30,000 | 19.65% |
-| Prepared | Quarterfinal | 55,342 | 4,658 | 80.00–84.00 | 160,000–168,000 | 10,000–10,000 | 56.41% |
-| Prepared | Semifinal | 43,138 | 16,862 | 84.00–87.00 | 168,000–174,000 | 9,999–10,000 | 20.15% |
-| Prepared | Final | 30,069 | 29,931 | 88.00–90.00 | 176,000–180,000 | 9,996–10,000 | 1.15% |
-| Synthetic | Group | 133,861 | 46,139 | 76.00–80.00 | 152,000–160,000 | 797–797 | 7.07% |
-| Synthetic | Quarterfinal | 54,992 | 5,008 | 80.00–84.00 | 160,000–168,000 | 4,065–4,137 | 44.20% |
-| Synthetic | Semifinal | 42,473 | 17,527 | 84.00–87.00 | 168,000–174,000 | 3,840–3,866 | 40.37% |
-| Synthetic | Final | 29,465 | 30,535 | 88.00–90.00 | 176,000–180,000 | 627–627 | 5.54% |
+Each row is a separate 10,000-seed synthetic matchup using production simulation, including form and contribution draws. Map rates count played maps; BO5 rates count series. These are not complete-tournament title rates.
 
-Each p50, p95, and p99 below is the largest corresponding percentile across the six strength cohorts. The max is the largest single observed draw. Attempt counts include the successful attempt. Latency measures `draftOpponent` with `performance.now()` under Node, including candidate filtering and randomized attempts. Simulation and ledger processing are timed in the full-command duration above.
+| User power | Expected map win | Observed maps won | Expected BO5 win | Observed BO5 won |
+| --- | ---: | ---: | ---: | ---: |
+| 75.00 | 1.9390% | 616/30,616 (2.01%) | 0.007080% | 0/10,000 (0.00%) |
+| 80.00 | 8.0129% | 2,616/32,550 (8.04%) | 0.454626% | 44/10,000 (0.44%) |
+| 85.00 | 34.5057% | 13,983/40,029 (34.93%) | 22.754466% | 2,322/10,000 (23.22%) |
+| 88.00 | 66.1274% | 26,228/39,748 (65.99%) | 78.207034% | 7,808/10,000 (78.08%) |
+| 90.00 | 81.0745% | 29,195/35,995 (81.11%) | 95.000000% | 9,484/10,000 (94.84%) |
+| 92.00 | 89.4949% | 29,835/33,311 (89.57%) | 99.015703% | 9,902/10,000 (99.02%) |
+| 95.00 | 95.5650% | 29,994/31,317 (95.78%) | 99.918467% | 9,995/10,000 (99.95%) |
 
-| Pool | Stage | Attempts p50 / p95 / p99 / max | Generation ms p50 / p95 / p99 / max |
-| --- | --- | ---: | ---: |
-| Prepared | Group | 4 / 15 / 22 / 59 | 0.019 / 0.042 / 0.081 / 20.834 |
-| Prepared | Quarterfinal | 1 / 4 / 6 / 12 | 0.017 / 0.030 / 0.067 / 4.265 |
-| Prepared | Semifinal | 4 / 14 / 22 / 63 | 0.019 / 0.039 / 0.078 / 5.194 |
-| Prepared | Final | 72 / 315 / 487 / 960 | 0.069 / 0.278 / 0.465 / 16.043 |
-| Synthetic | Group | 10 / 42 / 64 / 152 | 0.009 / 0.027 / 0.043 / 19.263 |
-| Synthetic | Quarterfinal | 2 / 6 / 9 / 22 | 0.004 / 0.008 / 0.013 / 0.946 |
-| Synthetic | Semifinal | 2 / 6 / 10 / 20 | 0.005 / 0.008 / 0.013 / 1.938 |
-| Synthetic | Final | 13 / 53 / 81 / 199 | 0.011 / 0.033 / 0.055 / 2.145 |
-
-### Browser engine profile
-
-An independent Playwright run in headless Chrome 158.0.8127.107 sampled 6,000 prepared-pool opponent generations on the same Apple M5. A local Vite page imported the engine modules directly and loaded the prepared JSON in the browser in 29.485 ms. The profile used the historical 95.00 roster at seeds 1,500,000–1,500,999 and ran all six series positions per seed with shared identity and signature exclusions. The inline timers measure generation only. All 6,000 draws succeeded.
-
-| Stage | Samples | p50 ms | p95 ms | p99 ms | Max ms |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Group | 3,000 | 0.015 | 0.025 | 0.035 | 0.270 |
-| Quarterfinal | 1,000 | 0.015 | 0.020 | 0.035 | 0.390 |
-| Semifinal | 1,000 | 0.015 | 0.025 | 0.040 | 0.120 |
-| Final | 1,000 | 0.055 | 0.215 | 0.390 | 0.575 |
-
-## Fixed-power BO5
-
-Each 10,000-seed cohort uses synthetic user cards at the listed power and synthetic opponent cards at 90.00. It runs the production BO5 simulation, including map form and round-impact draws. Map and BO5 win rates increase with user power. Equal power produces approximately 50% wins, and the 75.00 roster still won 129 series.
-
-| User power | Maps won | BO5 won |
-| --- | ---: | ---: |
-| 75.00 | 3,981/33,776 (11.79%) | 129/10,000 (1.29%) |
-| 80.00 | 7,993/36,851 (21.69%) | 716/10,000 (7.16%) |
-| 85.00 | 14,008/39,938 (35.07%) | 2,380/10,000 (23.80%) |
-| 88.00 | 17,912/41,051 (43.63%) | 3,838/10,000 (38.38%) |
-| 90.00 | 20,654/41,222 (50.10%) | 5,007/10,000 (50.07%) |
-| 92.00 | 23,239/40,970 (56.72%) | 6,251/10,000 (62.51%) |
-| 95.00 | 26,224/39,774 (65.93%) | 7,767/10,000 (77.67%) |
+At 75.00 vs 90.00, zero BO5 wins were observed in this cohort; the mathematical probability remains nonzero (approximately 0.007080%, or 0.708 expected wins per 10,000). This sample does not demonstrate observed upset wins at that gap. Equal-power BO5 observed 94.84%, consistent with its exact 95% target. Both the expected probabilities and observed fixed-power rates increase with power.
 
 ## Impact ledger and champion MVP
 
-All scored user rounds matched the combined five-slot ledger count in every cohort, including user rounds won in lost maps and series. All 36,096 champions received one MVP, and no active or eliminated run received one. A lower-rated card means its exported rating is lower than the highest rating in its own five-card roster.
+Every user round win, including rounds in lost maps/series, matched the five-slot ledger count. All champions received exactly one MVP; no active or eliminated run received one. Form still changes individual credit, while targeted tests show that changing only form values preserves scores, round outcomes, tiers and gameplay RNG state.
 
-### Prepared MVPs
+| Pool | Power | Duelist MVP | Initiator MVP | Controller MVP | Sentinel MVP | Flex MVP | Below highest rating |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prepared | 82.00 | 80 | 60 | 78 | 67 | 86 | 285/371 (76.82%) |
+| Prepared | 86.00 | 1,334 | 1,119 | 1,375 | 1,249 | 1,381 | 5,077/6,458 (78.62%) |
+| Prepared | 88.00 | 1,848 | 1,854 | 1,875 | 1,878 | 1,580 | 7,157/9,035 (79.21%) |
+| Prepared | 90.00 | 1,523 | 1,808 | 2,042 | 2,129 | 2,295 | 7,502/9,797 (76.57%) |
+| Prepared | 92.00 | 1,625 | 3,415 | 2,486 | 1,687 | 727 | 6,525/9,940 (65.64%) |
+| Prepared | 95.00 | 1,311 | 222 | 1,419 | 1,710 | 5,334 | 4,662/9,996 (46.64%) |
+| Synthetic | 82.00 | 6 | 180 | 42 | 16 | 78 | 142/322 (44.10%) |
+| Synthetic | 86.00 | 118 | 3,537 | 791 | 393 | 1,402 | 2,704/6,241 (43.33%) |
+| Synthetic | 88.00 | 170 | 4,945 | 1,151 | 616 | 2,041 | 3,978/8,923 (44.58%) |
+| Synthetic | 90.00 | 206 | 5,495 | 1,275 | 722 | 2,096 | 4,299/9,794 (43.89%) |
+| Synthetic | 92.00 | 226 | 5,494 | 1,351 | 714 | 2,165 | 4,456/9,950 (44.78%) |
+| Synthetic | 95.00 | 207 | 5,591 | 1,290 | 737 | 2,172 | 4,406/9,997 (44.07%) |
 
-| Power | Duelist | Initiator | Controller | Sentinel | Flex | Below highest rating |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 82.00 | 52 | 35 | 41 | 36 | 58 | 164/222 (73.87%) |
-| 86.00 | 214 | 207 | 247 | 229 | 241 | 897/1,138 (78.82%) |
-| 88.00 | 406 | 464 | 453 | 467 | 364 | 1,687/2,154 (78.32%) |
-| 90.00 | 482 | 559 | 711 | 710 | 814 | 2,462/3,276 (75.15%) |
-| 92.00 | 785 | 1,670 | 1,147 | 824 | 331 | 3,087/4,757 (64.89%) |
-| 95.00 | 790 | 150 | 949 | 1,160 | 3,732 | 3,049/6,781 (44.96%) |
+For example, at prepared seed 1,400,001 the 91.82-rated zekken (2024) earned MVP with 221 ledger units on a roster whose highest rating was 93.31. No power tie-break or new clutch/momentum modifier was introduced.
 
-### Synthetic MVPs
+## Integrated checks and review
 
-| Power | Duelist | Initiator | Controller | Sentinel | Flex | Below highest rating |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 82.00 | 2 | 100 | 22 | 15 | 42 | 81/181 (44.75%) |
-| 86.00 | 14 | 665 | 124 | 58 | 236 | 432/1,097 (39.38%) |
-| 88.00 | 34 | 1,134 | 263 | 119 | 448 | 864/1,998 (43.24%) |
-| 90.00 | 58 | 1,881 | 376 | 217 | 699 | 1,350/3,231 (41.78%) |
-| 92.00 | 74 | 2,692 | 526 | 294 | 986 | 1,880/4,572 (41.12%) |
-| 95.00 | 118 | 3,888 | 812 | 466 | 1,405 | 2,801/6,689 (41.87%) |
-
-At prepared seed 1,400,000, the 90.36-rated Flex card hoody (2023) took MVP with 215 ledger units while the team’s highest-rated card was 93.31. At seed 1,500,015, 94.81-rated Duelist kamo (2026) won MVP with 221 units on a roster with a 97.75-rated card.
-
-Credited round shares across the 60,000 played paths per pool show contribution from every slot.
-
-| Pool | Duelist | Initiator | Controller | Sentinel | Flex |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Prepared | 1,593,907/8,073,613 (19.74%) | 1,568,292/8,073,613 (19.42%) | 1,633,381/8,073,613 (20.23%) | 1,619,718/8,073,613 (20.06%) | 1,658,315/8,073,613 (20.54%) |
-| Synthetic | 1,243,627/8,032,755 (15.48%) | 2,022,323/8,032,755 (25.18%) | 1,584,072/8,032,755 (19.72%) | 1,463,919/8,032,755 (18.22%) | 1,718,814/8,032,755 (21.40%) |
+- `npm test`: 141 tests across seven files passed on Node 24.23.0. New tests cover exact calibration, stage scales, monotonicity, extreme legal tails, overtime and form/outcome separation. Every group path and each knockout loss is covered with labeled scripted outcome draws.
+- `npm run lint`, `npm run typecheck`, `npm run qa:data`: exit 0.
+- `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 32/32 desktop/mobile scenarios passed in 29.6 seconds against the production build. The initial sandboxed attempt failed to bind the local preview server (`EPERM`); the authorized retry outside the sandbox exited 0.
+- Browser checks cover locked roles/Flex, rerolls, every stage, refresh/Skip, chronological late commentary, champion-only MVP and exact share text, reduced motion, keyboard flow, 360px viewport, static local assets and v1.3-save retention/cancel/confirmed restart into v1.4.
+- Independent read-only review found no Critical/Important/Minor findings within the balance/version scope; reviewer independently ran 93 balance/simulation/state tests successfully. Unrelated existing presentation/commentary work was excluded from the change review and preserved.
+- Engine/storage version is v1.4; earlier saves are rejected and retained until confirmation. No historical outcomes are migrated. No deployment was performed.

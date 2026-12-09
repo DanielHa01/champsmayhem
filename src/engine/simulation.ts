@@ -1,7 +1,9 @@
 import { roundPower, teamPower } from './power.ts';
-import type { Rng } from './random.ts';
+import { createRng, seriesStreams, type Rng } from './random.ts';
 import { SLOTS } from './types.ts';
-import type { CompleteRoster, GameData, PlayerCard, RoundEvent, SeriesResult, Side, SimMap, Slot, Stage, Tier } from './types.ts';
+import { legacySeriesProbability, targetSeriesProbability } from './balance.ts';
+import { planSeries, type ScoreDistributions } from './scores.ts';
+import type { CompleteRoster, GameData, RoundEvent, SeriesResult, Side, SimMap, Slot, Stage, Tier } from './types.ts';
 
 type Score = [number, number];
 
@@ -12,10 +14,6 @@ export function sampleForm(rng: Rng): number {
   return roundPower((rng.next() - 0.5) * 16);
 }
 
-export function roundProbability(userPower: number, opponentPower: number): number {
-  return 1 / (1 + Math.exp(-(userPower - opponentPower) / 32));
-}
-
 function ratingsFor(roster: CompleteRoster, data: GameData): number[] {
   return SLOTS.map((slot) => {
     const rating = data.cardById.get(roster[slot])?.overall_rating;
@@ -24,27 +22,13 @@ function ratingsFor(roster: CompleteRoster, data: GameData): number[] {
   });
 }
 
-function mapProbability(base: Record<Side, number>, forms: SimMap['forms']): number {
-  const effective = (side: Side) => {
-    const totalForm = forms[side].reduce((sum, value) => sum + value, 0);
-    return roundPower(base[side] + totalForm / SLOTS.length);
-  };
-  return roundProbability(effective('user'), effective('opponent'));
-}
-
-function contributorWeights(ratings: readonly number[], forms: readonly number[]): number[] {
-  const weights = ratings.map((rating, index) => Math.exp((roundPower(rating + forms[index]) - 82) / 12));
-  const total = weights.reduce((sum, weight) => sum + weight, 0);
-  return weights.map((weight) => weight / total);
-}
-
-function contributor(weights: readonly number[], draw: number): Slot {
-  let cumulative = 0;
-  for (const [index, weight] of weights.entries()) {
-    cumulative += weight;
-    if (draw < cumulative) return SLOTS[index];
-  }
-  return SLOTS[SLOTS.length - 1];
+// Identity order gives every player one equal interval regardless of assigned role.
+function contributorOrder(roster: CompleteRoster, data: GameData): Slot[] {
+  return [...SLOTS].sort((a, b) => {
+    const left = data.cardById.get(roster[a])!.player_id;
+    const right = data.cardById.get(roster[b])!.player_id;
+    return left < right ? -1 : Number(left > right);
+  });
 }
 
 function tierFor(draw: number): Tier {
@@ -69,62 +53,32 @@ function winsNeeded(stage: Stage): number {
 
 export function simulateSeries(
   stage: Stage, user: CompleteRoster, opponent: CompleteRoster, data: GameData, rng: Rng,
+  distributions?: ScoreDistributions,
 ): SeriesResult {
   const rosters = { user, opponent };
   const ratings = { user: ratingsFor(user, data), opponent: ratingsFor(opponent, data) };
   const base = { user: teamPower(ratings.user).power, opponent: teamPower(ratings.opponent).power };
+  const streams = seriesStreams(rng);
+  const plan = planSeries(stage, base.user, base.opponent, streams.outcome, streams.scores, distributions);
   const maps: SimMap[] = [];
-  const score: Score = [0, 0];
-  const target = winsNeeded(stage);
-
-  while (score[0] < target && score[1] < target) {
-    const forms = { user: SLOTS.map(() => sampleForm(rng)), opponent: SLOTS.map(() => sampleForm(rng)) };
-    const probability = mapProbability(base, forms);
-    const weights = {
-      user: contributorWeights(ratings.user, forms.user),
-      opponent: contributorWeights(ratings.opponent, forms.opponent),
-    };
+  const performance = streams.contributions;
+  const order = { user: contributorOrder(user, data), opponent: contributorOrder(opponent, data) };
+  for (const planned of plan.maps) {
+    const forms = { user: SLOTS.map(() => sampleForm(performance)), opponent: SLOTS.map(() => sampleForm(performance)) };
     const mapScore: Score = [0, 0];
     const events: RoundEvent[] = [];
-    let winner: Side | null;
-    do {
-      const side: Side = rng.next() < probability ? 'user' : 'opponent';
+    for (const side of planned.rounds) {
       mapScore[sideIndex(side)]++;
-      const slot = contributor(weights[side], rng.next());
-      const tier = tierFor(rng.next());
+      const slot = order[side][Math.floor(performance.next() * SLOTS.length)];
+      const tier = tierFor(performance.next());
       events.push({
         cardId: rosters[side][slot], slot, side, tier, points: tierPoints[tier],
         round: events.length + 1, score: [...mapScore],
       });
-      winner = mapWinner(mapScore);
-    } while (winner === null);
-
-    score[sideIndex(winner)]++;
-    maps.push({ forms, probability, events, winner, score: mapScore });
+    }
+    maps.push({ forms, events, winner: planned.winner, score: mapScore });
   }
-  return { stage, maps, score, winner: score[0] === target ? 'user' : 'opponent' };
-}
-
-export function highlights(map: SimMap, stage: Stage): RoundEvent[] {
-  if (stage !== 'sf' && stage !== 'final') return [];
-  return map.events.filter((event) => event.tier !== 'routine')
-    .sort((a, b) => b.points - a.points || a.round - b.round)
-    .slice(0, 3)
-    .sort((a, b) => a.round - b.round);
-}
-
-const phrases: Record<Slot, Record<'impact' | 'decisive', string>> = {
-  duelist: { impact: 'creates an opening for the team', decisive: 'breaks through in a decisive round' },
-  initiator: { impact: 'sets up teammates with utility', decisive: 'finds a decisive opening with utility' },
-  controller: { impact: 'controls the sightlines for the team', decisive: 'denies space in a decisive round' },
-  sentinel: { impact: 'holds ground under pressure', decisive: 'anchors the team through a decisive round' },
-  flex: { impact: 'adapts to the play', decisive: 'adapts when the team needs it most' },
-};
-
-export function commentary(event: RoundEvent, card: PlayerCard): string {
-  const side = event.side === 'user' ? 'Your team' : 'Opponent';
-  const action = event.tier === 'routine' ? 'wins a round for the team' : phrases[event.slot][event.tier];
-  return `Round ${event.round} · ${side} · ${card.handle} (${card.year}) ${action} · ${event.score.join('–')}`;
+  return { stage, maps, probability: plan.probability, score: plan.score, winner: plan.winner };
 }
 
 export function ledger(history: readonly SeriesResult[], roster: CompleteRoster) {
@@ -166,7 +120,7 @@ function validSeriesScore(series: SeriesResult): boolean {
 }
 
 export function championMvp(
-  history: readonly SeriesResult[], roster: CompleteRoster, status: 'active' | 'champion' | 'eliminated',
+  history: readonly SeriesResult[], roster: CompleteRoster, status: 'active' | 'champion' | 'eliminated', seed = 0,
 ): string | null {
   if (status !== 'champion' || (history.length !== 5 && history.length !== 6)) return null;
   if (!history.every(validSeriesScore)) return null;
@@ -177,11 +131,12 @@ export function championMvp(
   const playoffs: Stage[] = ['qf', 'sf', 'final'];
   if (!history.slice(-3).every((series, index) => series.stage === playoffs[index] && series.winner === 'user')) return null;
 
-  const ranked = ledger(history, roster).sort((a, b) =>
-    b.units - a.units || b.finalUnits - a.finalUnits || b.semifinalUnits - a.semifinalUnits ||
-    b.rounds - a.rounds || (a.cardId < b.cardId ? -1 : Number(a.cardId > b.cardId)),
-  );
-  return ranked[0].cardId;
+  const compare = (a: ReturnType<typeof ledger>[number], b: ReturnType<typeof ledger>[number]) =>
+    b.units - a.units || b.finalUnits - a.finalUnits || b.semifinalUnits - a.semifinalUnits || b.rounds - a.rounds;
+  const ranked = ledger(history, roster).sort(compare);
+  // IDs only canonicalize the random sample population; they never rank performance.
+  const tied = ranked.filter(entry => compare(entry, ranked[0]) === 0).map(entry => entry.cardId).sort();
+  return tied[Math.floor(createRng(seed ^ 0x6d767074).next() * tied.length)];
 }
 
 function validForms(forms: unknown): forms is number[] {
@@ -191,14 +146,20 @@ function validForms(forms: unknown): forms is number[] {
   });
 }
 
-export function validateSeries(series: SeriesResult, user: CompleteRoster, opponent: CompleteRoster, data: GameData): void {
+export function validateSeries(series: SeriesResult, user: CompleteRoster, opponent: CompleteRoster, data: GameData, legacy = false): void {
   if (!validSeriesScore(series)) throw new Error('Invalid saved series score or match completion.');
   const rosters = { user, opponent };
   const base = { user: teamPower(ratingsFor(user, data)).power, opponent: teamPower(ratingsFor(opponent, data)).power };
+  const probability = (legacy ? legacySeriesProbability : targetSeriesProbability)(base.user, base.opponent, series.stage);
+  // Math.exp may differ by a final bit between JS engines. Preserve the saved
+  // value while accepting only machine-precision variation in its recomputation.
+  if (typeof series.probability !== 'number' || !Number.isFinite(series.probability) ||
+      series.probability < 0 || series.probability > 1 || Math.abs(series.probability - probability) > Number.EPSILON) {
+    throw new Error('Invalid saved series probability.');
+  }
 
   for (const map of series.maps) {
     if (!validForms(map.forms?.user) || !validForms(map.forms?.opponent)) throw new Error('Invalid saved map form.');
-    if (map.probability !== mapProbability(base, map.forms)) throw new Error('Invalid saved map probability.');
     if (!Array.isArray(map.events)) throw new Error('Missing saved round events.');
 
     const score: Score = [0, 0];
@@ -217,5 +178,14 @@ export function validateSeries(series: SeriesResult, user: CompleteRoster, oppon
       if (!equalScore(event.score, score)) throw new Error('Invalid saved round score.');
     }
     if (map.winner !== mapWinner(score) || !equalScore(map.score, score)) throw new Error('Invalid saved map completion.');
+    const [won, lost] = [...score].sort((a, b) => b - a);
+    if (won === 13 ? lost > 11 : won < 14 || won > 17 || won - lost !== 2) throw new Error('Invalid saved map score category.');
+    if (won > 13) {
+      if (!equalScore(map.events[23]?.score, [12, 12])) throw new Error('Invalid saved overtime start.');
+      for (let i = 24; i < map.events.length - 2; i += 2) {
+        if (map.events[i].side === map.events[i + 1].side) throw new Error('Invalid saved split overtime pair.');
+      }
+      if (map.events.at(-1)!.side !== map.events.at(-2)!.side) throw new Error('Invalid saved decisive overtime pair.');
+    }
   }
 }

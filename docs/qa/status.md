@@ -1,6 +1,35 @@
+# Current implementation status
+
+The latest `note.md` performance-driven commentary is implemented on **engine v1.7 / broadcast v3**. Final Node 24.23.0 verification: **183 unit tests passed**, **75 production Chrome desktop/mobile cases passed** with one intentional mobile skip, and lint, typecheck, build and prepared-data validation exited 0. The 60,000 prepared-pool commentary audit measured positive impact/mention correlations of 0.257–0.393, verified 352,042 five-call late-stage maps and replayed 600 complete saves. The separate full balance rerun matches every non-timing field of the preceding threshold/map report exactly. Frozen v2 commentary remains intact. See [current changes, commands and measured evidence](performance-commentary.md). No deployment was performed.
+
+The following entries are historical.
+
+The current `note.md` fair-MVP, five-call commentary and portrait update is implemented in **engine v1.6**. On Node 24.23.0: **153 unit tests** passed, **61 production Chrome desktop/mobile cases** passed with one intentional desktop-only check skipped on mobile, and lint, typecheck, build and prepared-data validation exited 0. The 100,000-championship mixed-power study measured MVP shares of 19.722–20.234%; 120,000 prepared/synthetic tournaments, 80,000 fixed series and 720,000 opponent generations completed with zero generation failures. All tournament outcomes and score distributions match the prior outcome-first report. Independent review's missing-broadcast restore gap was fixed with a failing-then-passing regression. See [current verification and measured balance](fair-mvp.md). Older saves require a confirmed restart. No deployment was performed.
+
+The entries below preserve earlier implementations and verification history.
+
 # MVP implementation status
 
-The complete local game is implemented against specification v1.3 and the supplied prepared dataset. No deployment was performed. The owner's latest instruction was to continue implementation without further test runs; testing stopped at that point. Final interface fixes are therefore recorded as implemented, without claiming a rerun.
+The current `note.md` draft-card/results cleanup is implemented: centered fixed-size picker cards, an inline champion-only MVP in the original roster slot, complete persisted opponent rosters in the chronological tournament journey, debug-only powers and concise UI copy. Node 24.23.0 verification: 152 unit tests, 55 production Chrome desktop/mobile passes and one intentional mobile skip; lint, typecheck, production build and prepared-data validation exited 0. Independent review's live-announcement finding was fixed and covered by a failing-then-passing browser regression. See [current UI verification](draft-results-cleanup.md). The v1.5 engine, randomness, simulation timing, progression and saves were not changed by this task. No deployment or new balance measurements.
+
+The following entries describe earlier versions of `note.md` and preserve their historical evidence.
+
+The previous `note.md` match simulation UX revision is implemented on engine **v1.5**: persisted pre-match previews and Play, automatic 1.5-second recaps, scores in stage tabs, map between roster rows, debug-only powers, and a continuous current-map commentary feed. Final Node 24.23.0 checks: 152 unit tests; 43 production Chrome desktop/mobile passes and one intentional skip; lint, typecheck, build and prepared-data validation exited 0. The full balance audit reran with all non-timing outcomes identical to the previous outcome-first report. See [UX verification](simulation-ux.md). No deployment was performed.
+
+The previous `note.md` requested outcome-first simulation, implemented in engine **v1.5**. Validation on Node 24.23.0: 149 unit tests passed, lint/typecheck/build/prepared-data checks passed; production Chrome had 39 browser passes and one intentional desktop-only skip on mobile. See [current outcome-first verification](outcome-first.md) and its raw report for 800,000 fixed series, 120,000 full tournaments and 720,000 valid opponent generations. Earlier reports below record prior versions of the engine and of `note.md`.
+
+
+The previous `note.md` requested a compact esports broadcast dashboard. It preserves the existing v1.4 draft-first engine, frozen saves and champion-only MVP. See [dashboard verification](broadcast-dashboard.md) for current evidence; reports below describe earlier work and prior versions of `note.md`.
+
+The 2026-12-04 draft-first balance update implements the latest `note.md` in engine v1.4. It replaces outcome-affecting form and the symmetric scale-32 logistic with calibrated base-power series odds. Existing draft, presentation, tactical commentary and MVP behavior is preserved. Current engine verification: 141 unit tests, lint, typecheck and prepared-data validation passed on Node 24.23.0. Balance verification: 120,000 full tournaments, 70,000 fixed BO5 trials and 720,000 valid opponent generations, with zero generation failures. Prepared 90.00 drafts won 97.97% of titles; 88.00 drafts won 90.35%. See [current balance evidence](balance.md). All 32 production-browser scenarios passed on desktop and mobile, including old-save confirmation, refresh, Skip and exact champion/loss shares. No deployment was performed.
+
+All evidence below is historical; equal-power symmetry, outcome-affecting form, scale 32 and the original 20–35% strong-draft target are superseded by `note.md`.
+
+The 2026-12-04 tactical broadcast replaces the prior five-call / winner-majority presentation policy with user-perspective commentary, configurable regular-round coverage and mandatory significant events. See [commentary verification](commentary.md) for current scope and checks. Older evidence below describes the behavior at the time it was recorded.
+
+The prior local game update implemented the then-current requests: five spaced, winner-majority commentaries per late-stage map, clearer side styling, an opt-in debug display, automatic terminal results, animated team rolls, Play again returning home, a two-column match view and local portrait placeholders. Current verification on Node 24.23.0: 105 unit tests and 30 desktop/mobile browser scenarios passed; lint, typecheck, production build and prepared-data validation exited 0. See [current match presentation verification](match-presentation.md). No deployment was performed.
+
+The sections below preserve the earlier MVP handoff and its evidence. The previously unverified interface/mobile fixes have now been covered by the passing production-browser suite; the balance measurements remain historical and were not rerun for this UI update.
 
 ## Delivered
 

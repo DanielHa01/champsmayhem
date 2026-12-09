@@ -1,0 +1,71 @@
+{
+  "engineVersion": "v1.6",
+  "node": "v24.23.0",
+  "synthetic": true,
+  "purpose": "MVP fairness only; synthetic opponent power 65 is outside production stage bands",
+  "champions": 100000,
+  "attemptedSeeds": 100000,
+  "firstSeed": 0,
+  "lastSeed": 99999,
+  "elapsedMs": 4978.219792,
+  "players": [
+    {
+      "cardId": "champions-2021:fair-user:2021-fair-user-0",
+      "power": 65,
+      "mvpCount": 19722,
+      "mvpRate": 0.19722,
+      "contributionCount": 3060130,
+      "contributionRate": 0.1998333617289266
+    },
+    {
+      "cardId": "champions-2021:fair-user:2021-fair-user-1",
+      "power": 75,
+      "mvpCount": 20073,
+      "mvpRate": 0.20073,
+      "contributionCount": 3062622,
+      "contributionRate": 0.1999960949256955
+    },
+    {
+      "cardId": "champions-2021:fair-user:2021-fair-user-2",
+      "power": 85,
+      "mvpCount": 20035,
+      "mvpRate": 0.20035,
+      "contributionCount": 3063174,
+      "contributionRate": 0.20003214176542924
+    },
+    {
+      "cardId": "champions-2021:fair-user:2021-fair-user-3",
+      "power": 95,
+      "mvpCount": 19936,
+      "mvpRate": 0.19936,
+      "contributionCount": 3061908,
+      "contributionRate": 0.19994946912212688
+    },
+    {
+      "cardId": "champions-2021:fair-user:2021-fair-user-4",
+      "power": 99,
+      "mvpCount": 20234,
+      "mvpRate": 0.20234,
+      "contributionCount": 3065575,
+      "contributionRate": 0.20018893245782177
+    }
+  ],
+  "totalContributions": 15313409,
+  "tiers": [
+    {
+      "points": 1,
+      "count": 10720110,
+      "rate": 0.7000472592353538
+    },
+    {
+      "points": 2,
+      "count": 3828733,
+      "rate": 0.2500248638301243
+    },
+    {
+      "points": 3,
+      "count": 764566,
+      "rate": 0.04992787693452189
+    }
+  ]
+}

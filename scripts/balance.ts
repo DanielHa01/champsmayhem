@@ -5,9 +5,12 @@ import { getSlotPools, isCompleteRoster } from '../src/engine/draft.ts';
 import { BANDS, CANDIDATE_VISITS, draftOpponent, mapSlotPools, searchRosters } from '../src/engine/opponent.ts';
 import { POWER_UNITS } from '../src/engine/power.ts';
 import { createRng, type Rng } from '../src/engine/random.ts';
-import { ledger, simulateSeries } from '../src/engine/simulation.ts';
+import { ledger, simulateSeries, validateSeries } from '../src/engine/simulation.ts';
+import { STAGE_SCALES, TRANSITION_RANGE, targetSeriesProbability, USER_ADVANTAGE } from '../src/engine/balance.ts';
+import { consumeMaps } from '../src/engine/maps.ts';
 import { createRun, reduceRun } from '../src/engine/state.ts';
-import { SLOTS, type CompleteRoster, type GameData, type PlayedSeries, type SeriesResult, type Stage } from '../src/engine/types.ts';
+import { SCORE_DISTRIBUTIONS } from '../src/engine/scores.ts';
+import { ENGINE_VERSION, SLOTS, type CompleteRoster, type GameData, type PlayedSeries, type SeriesResult, type Stage } from '../src/engine/types.ts';
 import { syntheticDataset, syntheticGameData, syntheticLineup } from '../tests/fixtures.ts';
 import { describeRoster, fullSchedule, readPreparedData, stages, validateOpponent } from './validate-data.ts';
 
@@ -23,10 +26,19 @@ function byStage<T>(create: () => T): Record<Stage, T> {
 }
 
 function seriesCounts() {
-  return { series: 0, seriesWins: 0, maps: 0, mapWins: 0, scoredUserRounds: 0 };
+  return { series: 0, seriesWins: 0, maps: 0, mapWins: 0, scoredUserRounds: 0,
+    mapCategories: { user: [0, 0, 0, 0], opponent: [0, 0, 0, 0] },
+    victoryScorelines: {} as Record<string, number>, defeatScorelines: {} as Record<string, number> };
 }
 
 function recordSeries(counts: ReturnType<typeof seriesCounts>, series: SeriesResult) {
+  const scorelines = series.winner === 'user' ? counts.victoryScorelines : counts.defeatScorelines;
+  const key = series.score.join('–');
+  scorelines[key] = (scorelines[key] ?? 0) + 1;
+  for (const map of series.maps) {
+    const lost = Math.min(...map.score);
+    counts.mapCategories[map.winner][lost <= 5 ? 0 : lost <= 9 ? 1 : lost <= 11 ? 2 : 3]++;
+  }
   counts.series++;
   counts.seriesWins += Number(series.winner === 'user');
   counts.maps += series.maps.length;
@@ -145,6 +157,12 @@ function runTournaments(data: GameData, roster: CompleteRoster, firstSeed: numbe
       const ordinal = run.ordinal + 1;
       const rngSimulation = rng.state();
       const series = simulateSeries(stage, roster, result.roster, data, rng);
+      const assigned = consumeMaps(run.mapPool!, series.maps.length);
+      series.maps.forEach((map, index) => { map.mapId = assigned.ids[index]; });
+      run = { ...run, mapPool: assigned.pool };
+      const stageIds = [...run.history.filter(series => series.stage === stage).flatMap(series => series.maps), ...series.maps].map(map => map.mapId);
+      assert.equal(new Set(stageIds).size, stageIds.length, 'Repeated map within a stage');
+      validateSeries(series, roster, result.roster, data);
       recordSeries(realSeries[stage], series);
 
       // Freeze the series as the game would before handing it to the normal
@@ -220,19 +238,26 @@ function runTournaments(data: GameData, roster: CompleteRoster, firstSeed: numbe
   };
 }
 
-function fixedBo5(strength: number, firstSeed: number) {
+function fixedMatchup(strength: number, firstSeed: number, stage: Stage = 'final', opponentPower = 90) {
   const userCards = syntheticLineup(strength, 2021, 'fixed-user');
-  const opponentCards = syntheticLineup(90, 2021, 'fixed-opponent');
+  const opponentCards = syntheticLineup(opponentPower, 2021, 'fixed-opponent');
   const data = syntheticGameData([...userCards, ...opponentCards]);
   const user = syntheticRoster(userCards);
   const opponent = syntheticRoster(opponentCards);
   const counts = seriesCounts();
-  for (let seed = firstSeed; seed < firstSeed + trials; seed++) {
-    recordSeries(counts, simulateSeries('final', user, opponent, data, createRng(seed)));
+  for (let seed = firstSeed; seed < firstSeed + fixedTrials; seed++) {
+    const series = simulateSeries(stage, user, opponent, data, createRng(seed));
+    validateSeries(series, user, opponent, data);
+    recordSeries(counts, series);
   }
-  return { strength, opponentPower: 90, firstSeed, lastSeed: firstSeed + trials - 1, ...counts };
+  return {
+    strength, opponentPower, stage, trials: fixedTrials, firstSeed, lastSeed: firstSeed + fixedTrials - 1, ...counts,
+    expectedSeriesWinProbability: targetSeriesProbability(strength, opponentPower, stage),
+  };
 }
 
+const fixedTrials = Number(process.argv[4] ?? 100_000);
+assert(Number.isInteger(fixedTrials) && fixedTrials > 0 && fixedTrials <= 100_000);
 const start = performance.now();
 const { data: prepared, sha256 } = readPreparedData(process.argv[3]);
 const actualTournaments = strengths.map((strength, index) => {
@@ -248,12 +273,17 @@ const syntheticTournaments = strengths.map((strength, index) => {
   console.error(`Synthetic ${strength.toFixed(2)}: ${result.champions}/${trials} champions (${(result.elapsedMs / 1000).toFixed(2)} s)`);
   return result;
 });
-const fixed = fixedStrengths.map((strength, index) => fixedBo5(strength, 3_000_000 + seedStride * index));
+const fixed = fixedStrengths.map((strength, index) => fixedMatchup(strength, 3_000_000 + seedStride * index));
+const quarterfinal = fixedMatchup(90, 4_000_000, 'qf', 84);
+const thresholdMatchups = ([['group', 76, 76], ['group', 76, 80], ['qf', 80, 80],
+  ['sf', 84, 87], ['final', 88, 90], ['final', 85, 90], ['final', 89, 90]] as const)
+  .map(([stage, user, opponent], i) => fixedMatchup(user, 5_000_000 + i * seedStride, stage, opponent));
 const report = {
+  engineVersion: ENGINE_VERSION, balance: { userAdvantage: USER_ADVANTAGE, stageScales: STAGE_SCALES, transitionRange: TRANSITION_RANGE, stageMinimums: Object.fromEntries(stages.map(stage => [stage, BANDS[stage][0]])) },
   node: process.version, platform: platform(), arch: arch(), cpu: cpus()[0]?.model,
   preparedVersion: prepared.data_version, preparedFingerprint: prepared.fingerprint, preparedSha256: sha256,
-  trialsPerScenario: trials, auditSeedMask, elapsedMs: performance.now() - start,
-  actualTournaments, syntheticTournaments, fixedBo5: fixed,
+  trialsPerScenario: trials, fixedTrialsPerScenario: fixedTrials, scoreDistributions: SCORE_DISTRIBUTIONS, auditSeedMask, elapsedMs: performance.now() - start,
+  actualTournaments, syntheticTournaments, fixedBo5: fixed, fixedQuarterfinal: quarterfinal, thresholdMatchups,
 };
 console.log(JSON.stringify(report, null, 2));
 if ([...actualTournaments, ...syntheticTournaments].some((result) => result.failures.length > 0)) {

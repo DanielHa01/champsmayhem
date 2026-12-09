@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadDataset } from './engine/data.ts';
 import { restoreSave, SAVE_KEY } from './engine/save.ts';
+import { ENGINE_VERSION } from './engine/types.ts';
 import { App } from './App.tsx';
 import './styles.css';
 
@@ -27,7 +28,7 @@ async function bootstrap() {
     let storageWarning: string | null = null;
 
     try {
-      const saved = localStorage.getItem(SAVE_KEY);
+      const saved = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem('champs-mayhem:v1.6');
       if (saved !== null) {
         const restored = restoreSave(saved, data);
         if (restored.ok) initial = restored.state;
@@ -38,7 +39,7 @@ async function bootstrap() {
         key => /champs.*mayhem/i.test(key) && key !== SAVE_KEY,
       );
       if (saved === null && hasOldSave) {
-        saveError = 'An earlier game save is incompatible with engine v1.3.';
+        saveError = `An earlier game save is incompatible with engine ${ENGINE_VERSION}.`;
       }
     } catch {
       storageWarning = 'Local saving is unavailable in this browser. Keep this tab open to finish your run.';

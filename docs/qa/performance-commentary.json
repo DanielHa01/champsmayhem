@@ -1,0 +1,712 @@
+{
+  "node": "v24.23.0",
+  "engineVersion": "v1.7",
+  "broadcastVersion": 3,
+  "prepared": true,
+  "dataVersion": "2aed39626d19534e",
+  "fingerprint": "e341ddf36e85c4f2",
+  "sha256": "7d64823db374e243858e15aee5bb34b31b02abdbf6581ceb92374945b7e14d76",
+  "config": {
+    "positiveIndividual": 0.8,
+    "negativeIndividual": 0.4,
+    "selectionWeights": {
+      "routine": 1,
+      "impact": 3,
+      "decisive": 6
+    }
+  },
+  "trialsPerScenario": 10000,
+  "elapsedMs": 64443.088458000006,
+  "scenarios": [
+    {
+      "strength": 82,
+      "roster": {
+        "power": 82,
+        "units": 163996,
+        "mean": 81.998,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:8877:20144",
+            "playerId": "20144",
+            "handle": "LewN",
+            "year": 2026,
+            "rating": 82.06
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2025:12010:4774",
+            "playerId": "4774",
+            "handle": "Knight",
+            "year": 2025,
+            "rating": 81.86
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2025:1001:1144",
+            "playerId": "1144",
+            "handle": "Boo",
+            "year": 2025,
+            "rating": 82
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2021:198:771",
+            "playerId": "771",
+            "handle": "k1Ng",
+            "year": 2021,
+            "rating": 81.79
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2593:458",
+            "playerId": "458",
+            "handle": "Chronicle",
+            "year": 2023,
+            "rating": 82.28
+          }
+        ]
+      },
+      "firstSeed": 2000000,
+      "lastSeed": 2009999,
+      "trials": 10000,
+      "maps": 25780,
+      "positive": 54592,
+      "positiveIndividual": 43709,
+      "negative": 74308,
+      "negativeIndividual": 29663,
+      "champions": 0,
+      "replayChecks": 100,
+      "independenceChecks": 39851,
+      "championsWithMvpMention": 0,
+      "positiveIndividualRate": 0.8006484466588512,
+      "negativeIndividualRate": 0.39918985842708726,
+      "eligible": [
+        167447,
+        60157,
+        11835
+      ],
+      "selected": [
+        21732,
+        17046,
+        4931
+      ],
+      "selectionRates": [
+        0.12978434967482247,
+        0.2833585451402164,
+        0.4166455428812843
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.2573668912263658
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.4653663017983272
+      },
+      "contributed": [
+        238111,
+        237431,
+        236880,
+        237599,
+        236319
+      ],
+      "contributionTiers": [
+        830522,
+        297109,
+        58709
+      ],
+      "negativeActors": [
+        5927,
+        6050,
+        5968,
+        5787,
+        5931
+      ],
+      "mvps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "strength": 86,
+      "roster": {
+        "power": 86,
+        "units": 171996,
+        "mean": 85.998,
+        "penalty": 0,
+        "flexQualified": 5,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2022:8185:804",
+            "playerId": "804",
+            "handle": "BuZz",
+            "year": 2022,
+            "rating": 85.97
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2021:682:458",
+            "playerId": "458",
+            "handle": "Chronicle",
+            "year": 2021,
+            "rating": 85.76
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2021:474:14669",
+            "playerId": "14669",
+            "handle": "Nivera",
+            "year": 2021,
+            "rating": 86.11
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:11058:2170",
+            "playerId": "2170",
+            "handle": "BABYBAY",
+            "year": 2026,
+            "rating": 85.97
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2021:2406:1575",
+            "playerId": "1575",
+            "handle": "qck",
+            "year": 2021,
+            "rating": 86.18
+          }
+        ]
+      },
+      "firstSeed": 2100000,
+      "lastSeed": 2109999,
+      "trials": 10000,
+      "maps": 66474,
+      "positive": 162086,
+      "positiveIndividual": 129665,
+      "negative": 170284,
+      "negativeIndividual": 67939,
+      "champions": 422,
+      "replayChecks": 100,
+      "independenceChecks": 49752,
+      "championsWithMvpMention": 416,
+      "positiveIndividualRate": 0.7999765556556396,
+      "negativeIndividualRate": 0.39897465410725613,
+      "eligible": [
+        493416,
+        176690,
+        35394
+      ],
+      "selected": [
+        64400,
+        50500,
+        14765
+      ],
+      "selectionRates": [
+        0.13051866984451255,
+        0.28581130794046067,
+        0.4171611007515398
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.36154793882544467
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.46517348471949527
+      },
+      "contributed": [
+        320481,
+        320341,
+        321588,
+        321743,
+        321752
+      ],
+      "contributionTiers": [
+        1123947,
+        401432,
+        80526
+      ],
+      "negativeActors": [
+        13472,
+        13560,
+        13632,
+        13615,
+        13660
+      ],
+      "mvps": [
+        97,
+        72,
+        91,
+        74,
+        88
+      ]
+    },
+    {
+      "strength": 88,
+      "roster": {
+        "power": 88,
+        "units": 176004,
+        "mean": 88.002,
+        "penalty": 0,
+        "flexQualified": 3,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2025:8185:35013",
+            "playerId": "35013",
+            "handle": "Flashback",
+            "year": 2025,
+            "rating": 88.03
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2022:2355:2462",
+            "playerId": "2462",
+            "handle": "keznit",
+            "year": 2022,
+            "rating": 88.08
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2023:1184:6510",
+            "playerId": "6510",
+            "handle": "AtaKaptan",
+            "year": 2023,
+            "rating": 88.09
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:1034:11494",
+            "playerId": "11494",
+            "handle": "keiko",
+            "year": 2026,
+            "rating": 88.12
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2024:1120:15559",
+            "playerId": "15559",
+            "handle": "CHICHOO",
+            "year": 2024,
+            "rating": 87.69
+          }
+        ]
+      },
+      "firstSeed": 2200000,
+      "lastSeed": 2209999,
+      "trials": 10000,
+      "maps": 68201,
+      "positive": 171077,
+      "positiveIndividual": 136740,
+      "negative": 169928,
+      "negativeIndividual": 67929,
+      "champions": 894,
+      "replayChecks": 100,
+      "independenceChecks": 49957,
+      "championsWithMvpMention": 890,
+      "positiveIndividualRate": 0.7992892089526938,
+      "negativeIndividualRate": 0.39975165952638764,
+      "eligible": [
+        522323,
+        186013,
+        37196
+      ],
+      "selected": [
+        68101,
+        52931,
+        15708
+      ],
+      "selectionRates": [
+        0.13038100945200576,
+        0.2845553805379194,
+        0.42230347349177333
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.37249843431458307
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.4677415241097114
+      },
+      "contributed": [
+        324464,
+        324617,
+        325542,
+        324638,
+        323697
+      ],
+      "contributionTiers": [
+        1136355,
+        405560,
+        81043
+      ],
+      "negativeActors": [
+        13458,
+        13694,
+        13482,
+        13558,
+        13737
+      ],
+      "mvps": [
+        168,
+        181,
+        195,
+        176,
+        174
+      ]
+    },
+    {
+      "strength": 90,
+      "roster": {
+        "power": 90,
+        "units": 180000,
+        "mean": 90,
+        "penalty": 0,
+        "flexQualified": 2,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2025:624:17086",
+            "playerId": "17086",
+            "handle": "something",
+            "year": 2025,
+            "rating": 89.57
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2021:2:46",
+            "playerId": "46",
+            "handle": "ShahZaM",
+            "year": 2021,
+            "rating": 89.83
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2026:474:11134",
+            "playerId": "11134",
+            "handle": "Kicks",
+            "year": 2026,
+            "rating": 90.16
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2021:2112:3342",
+            "playerId": "3342",
+            "handle": "Sushiboys",
+            "year": 2021,
+            "rating": 90.08
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2304:2690",
+            "playerId": "2690",
+            "handle": "hoody",
+            "year": 2023,
+            "rating": 90.36
+          }
+        ]
+      },
+      "firstSeed": 2300000,
+      "lastSeed": 2309999,
+      "trials": 10000,
+      "maps": 66669,
+      "positive": 190041,
+      "positiveIndividual": 152260,
+      "negative": 143304,
+      "negativeIndividual": 57627,
+      "champions": 9803,
+      "replayChecks": 100,
+      "independenceChecks": 49994,
+      "championsWithMvpMention": 9693,
+      "positiveIndividualRate": 0.8011955314905731,
+      "negativeIndividualRate": 0.4021311338134316,
+      "eligible": [
+        563834,
+        200092,
+        39892
+      ],
+      "selected": [
+        76298,
+        58864,
+        17098
+      ],
+      "selectionRates": [
+        0.13531997006211047,
+        0.29418467504947726,
+        0.4286072395467763
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.3758269963892088
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.47056820496380825
+      },
+      "contributed": [
+        332991,
+        332323,
+        332548,
+        332936,
+        332974
+      ],
+      "contributionTiers": [
+        1166914,
+        414221,
+        82637
+      ],
+      "negativeActors": [
+        11475,
+        11563,
+        11536,
+        11507,
+        11546
+      ],
+      "mvps": [
+        1958,
+        1925,
+        1950,
+        1994,
+        1976
+      ]
+    },
+    {
+      "strength": 92,
+      "roster": {
+        "power": 92,
+        "units": 183996,
+        "mean": 91.998,
+        "penalty": 0,
+        "flexQualified": 1,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2024:2:4004",
+            "playerId": "4004",
+            "handle": "zekken",
+            "year": 2024,
+            "rating": 91.82
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2025:1034:2172",
+            "playerId": "2172",
+            "handle": "brawk",
+            "year": 2025,
+            "rating": 93.31
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2021:198:4462",
+            "playerId": "4462",
+            "handle": "MaKo",
+            "year": 2021,
+            "rating": 92.58
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2022:2593:5022",
+            "playerId": "5022",
+            "handle": "Derke",
+            "year": 2022,
+            "rating": 91.92
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2023:2304:2690",
+            "playerId": "2690",
+            "handle": "hoody",
+            "year": 2023,
+            "rating": 90.36
+          }
+        ]
+      },
+      "firstSeed": 2400000,
+      "lastSeed": 2409999,
+      "trials": 10000,
+      "maps": 64210,
+      "positive": 188516,
+      "positiveIndividual": 150592,
+      "negative": 132534,
+      "negativeIndividual": 53049,
+      "champions": 9969,
+      "replayChecks": 100,
+      "independenceChecks": 49998,
+      "championsWithMvpMention": 9859,
+      "positiveIndividualRate": 0.7988287466315857,
+      "negativeIndividualRate": 0.4002671012721264,
+      "eligible": [
+        547504,
+        195511,
+        38766
+      ],
+      "selected": [
+        75450,
+        58265,
+        16877
+      ],
+      "selectionRates": [
+        0.13780721236739824,
+        0.2980139224902947,
+        0.43535572408811846
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.3925337142026587
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.4836258121993288
+      },
+      "contributed": [
+        325405,
+        324845,
+        326112,
+        325361,
+        325713
+      ],
+      "contributionTiers": [
+        1139235,
+        407153,
+        81048
+      ],
+      "negativeActors": [
+        10648,
+        10500,
+        10702,
+        10603,
+        10596
+      ],
+      "mvps": [
+        1952,
+        2009,
+        2010,
+        1985,
+        2013
+      ]
+    },
+    {
+      "strength": 95,
+      "roster": {
+        "power": 95,
+        "units": 189996,
+        "mean": 94.998,
+        "penalty": 0,
+        "flexQualified": 2,
+        "cards": [
+          {
+            "slot": "duelist",
+            "cardId": "champions-2026:474:14681",
+            "playerId": "14681",
+            "handle": "kamo",
+            "year": 2026,
+            "rating": 94.81
+          },
+          {
+            "slot": "initiator",
+            "cardId": "champions-2026:11058:15500",
+            "playerId": "15500",
+            "handle": "trent",
+            "year": 2026,
+            "rating": 92
+          },
+          {
+            "slot": "controller",
+            "cardId": "champions-2022:8185:4462",
+            "playerId": "4462",
+            "handle": "MaKo",
+            "year": 2022,
+            "rating": 95.06
+          },
+          {
+            "slot": "sentinel",
+            "cardId": "champions-2026:6961:29242",
+            "playerId": "29242",
+            "handle": "erde",
+            "year": 2026,
+            "rating": 95.37
+          },
+          {
+            "slot": "flex",
+            "cardId": "champions-2022:2359:8549",
+            "playerId": "8549",
+            "handle": "kiNgg",
+            "year": 2022,
+            "rating": 97.75
+          }
+        ]
+      },
+      "firstSeed": 2500000,
+      "lastSeed": 2509999,
+      "trials": 10000,
+      "maps": 60708,
+      "positive": 186669,
+      "positiveIndividual": 149403,
+      "negative": 116871,
+      "negativeIndividual": 46762,
+      "champions": 9996,
+      "replayChecks": 100,
+      "independenceChecks": 50000,
+      "championsWithMvpMention": 9865,
+      "positiveIndividualRate": 0.8003632097455925,
+      "negativeIndividualRate": 0.4001163676189987,
+      "eligible": [
+        523717,
+        186890,
+        37857
+      ],
+      "selected": [
+        75543,
+        57229,
+        16631
+      ],
+      "selectionRates": [
+        0.14424393326930385,
+        0.3062175611322168,
+        0.43931109173996885
+      ],
+      "allStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.3887513830025621
+      },
+      "lateStageImpact": {
+        "observations": 50000,
+        "withinTournamentPearson": 0.4839528762838902
+      },
+      "contributed": [
+        316719,
+        316723,
+        316292,
+        317085,
+        316095
+      ],
+      "contributionTiers": [
+        1107867,
+        395453,
+        79594
+      ],
+      "negativeActors": [
+        9182,
+        9312,
+        9391,
+        9342,
+        9535
+      ],
+      "mvps": [
+        1964,
+        2002,
+        2026,
+        2051,
+        1953
+      ]
+    }
+  ]
+}

@@ -133,6 +133,7 @@ function parseCard(value: unknown, index: number): PlayerCard {
   }
 
   return {
+    ...(typeof card.portrait_path === 'string' ? { portrait_path: card.portrait_path } : {}),
     id, player_id: playerId, handle: string(card.handle, `${path}.handle`),
     team_version_id: teamVersionId, team_id: teamId,
     team_name: string(card.team_name, `${path}.team_name`), year,
