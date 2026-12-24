@@ -67,3 +67,22 @@ Deliver functional screens using canonical engine functions. Playwright coverage
 ## 4. Definition of done
 
 A playable MVP requires valid prepared data, all game acceptance criteria passing, deterministic save/replay, five locked roles, randomized stage-band opponents, legal match progression, late-round highlights, champion-only MVP, responsive UI, passing clean build and tests, and measured gameplay balance. If only fixture-based checks have passed, mark the implementation as fixture-tested, not fully validated. No new product scope or deployment without owner approval.
+
+## UI overhaul rules
+Read DESIGN_SYSTEM.md and UI_MAP.md before editing.
+
+Presentation only. You may change CSS, classNames, wrapper markup and SVG/canvas styling.
+Do not change: useReducer, dispatch calls or payloads, useState, effects, timers, refs,
+callbacks, props, types, conditional logic, persistence, audio or storage keys.
+
+Never edit: src/engine/, src/dev/, tests, src/main.tsx,
+src/features/{settings,audio,progression,achievements,storage,feedback}.ts,
+src/components/portrait-presentation.ts, portrait-framing.json, portrait-presentation.json.
+
+Keep: ARIA attributes, roles, tabIndex, ids, data-* attributes, DOM order of focusable
+elements, and class names that code or tests query.
+Edit only the files and App.tsx components named in the task.
+If a change needs logic, stop and report it instead of making it.
+
+When done: run the typecheck, tests and build scripts from package.json, list the files
+changed, and list anything you could not verify.
