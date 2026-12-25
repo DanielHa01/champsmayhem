@@ -4,7 +4,7 @@
       "matches": 27,
       "maps": 71,
       "teams": 16,
-      "cards": 82,
+      "cards": 81,
       "eligible_cards": 81,
       "eligible_opponents": 16
     },
@@ -21,8 +21,8 @@
       "maps": 84,
       "teams": 16,
       "cards": 80,
-      "eligible_cards": 70,
-      "eligible_opponents": 14
+      "eligible_cards": 80,
+      "eligible_opponents": 16
     },
     "2024": {
       "matches": 34,
@@ -51,25 +51,956 @@
   },
   "unknown_agents": {},
   "coverage": {
+    "rating": 0.993,
     "acs": 0.9974,
+    "adr": 0.9974,
+    "kast": 0.9974,
     "kills": 1.0,
     "deaths": 1.0,
     "assists": 1.0,
-    "adr": 0.9974,
-    "kast": 0.9974,
-    "rating": 0.993,
     "first_kills": 0.9974,
     "first_deaths": 0.9974,
     "known_agent_role": 1.0
   },
+  "adjusted_coverage": {
+    "rating": 0.9956,
+    "acs": 1.0,
+    "adr": 1.0,
+    "kast": 1.0,
+    "kills": 1.0,
+    "deaths": 1.0,
+    "assists": 1.0,
+    "first_kills": 1.0,
+    "first_deaths": 1.0
+  },
+  "metric_coverage": {
+    "rating": {
+      "valid_rounds": 106917,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.3034,
+      "adjusted_percent": 99.5623
+    },
+    "acs": {
+      "valid_rounds": 107387,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.7399,
+      "adjusted_percent": 100.0
+    },
+    "adr": {
+      "valid_rounds": 107387,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.7399,
+      "adjusted_percent": 100.0
+    },
+    "kast": {
+      "valid_rounds": 107387,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.7399,
+      "adjusted_percent": 100.0
+    },
+    "kills": {
+      "valid_rounds": 107667,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107667,
+      "excluded_rounds": 0,
+      "original_percent": 100.0,
+      "adjusted_percent": 100.0
+    },
+    "deaths": {
+      "valid_rounds": 107667,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107667,
+      "excluded_rounds": 0,
+      "original_percent": 100.0,
+      "adjusted_percent": 100.0
+    },
+    "assists": {
+      "valid_rounds": 107667,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107667,
+      "excluded_rounds": 0,
+      "original_percent": 100.0,
+      "adjusted_percent": 100.0
+    },
+    "first_kills": {
+      "valid_rounds": 107387,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.7399,
+      "adjusted_percent": 100.0
+    },
+    "first_deaths": {
+      "valid_rounds": 107387,
+      "original_denominator_rounds": 107667,
+      "adjusted_denominator_rounds": 107387,
+      "excluded_rounds": 280,
+      "original_percent": 99.7399,
+      "adjusted_percent": 100.0
+    }
+  },
+  "minimum_acs_coverage": 0.8,
+  "metric_exclusions": [
+    {
+      "match_id": "247096",
+      "map_id": "137389",
+      "year": 2023,
+      "map": "Bind",
+      "rounds": 28,
+      "metrics": [
+        "rating",
+        "acs",
+        "adr",
+        "kast",
+        "first_kills",
+        "first_deaths"
+      ],
+      "reason": "Statistics unavailable due to a documented lobby remake.",
+      "source": "https://www.vlr.gg/247096/zeta-division-vs-nrg-esports-valorant-champions-2023-group-stage-elim-c/",
+      "affected_card_ids": [
+        "champions-2023:1034:261",
+        "champions-2023:1034:4",
+        "champions-2023:1034:4164",
+        "champions-2023:1034:817",
+        "champions-2023:1034:98",
+        "champions-2023:5448:1000",
+        "champions-2023:5448:1395",
+        "champions-2023:5448:424",
+        "champions-2023:5448:6668",
+        "champions-2023:5448:999"
+      ]
+    }
+  ],
+  "coverage_adjustments": [
+    {
+      "card_id": "champions-2023:1034:261",
+      "handle": "Victor",
+      "team": "NRG",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:1034:4",
+      "handle": "crashies",
+      "team": "NRG",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:1034:4164",
+      "handle": "s0m",
+      "team": "NRG",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:1034:817",
+      "handle": "FiNESSE",
+      "team": "NRG",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:1034:98",
+      "handle": "ardiis",
+      "team": "NRG",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 130,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 130,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 102,
+          "original_denominator_rounds": 130,
+          "adjusted_denominator_rounds": 102,
+          "excluded_rounds": 28,
+          "original_percent": 78.4615,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:5448:1000",
+      "handle": "crow",
+      "team": "ZETA DIVISION",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:5448:1395",
+      "handle": "TENNN",
+      "team": "ZETA DIVISION",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:5448:424",
+      "handle": "Dep",
+      "team": "ZETA DIVISION",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:5448:6668",
+      "handle": "SugarZ3ro",
+      "team": "ZETA DIVISION",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        }
+      }
+    },
+    {
+      "card_id": "champions-2023:5448:999",
+      "handle": "Laz",
+      "team": "ZETA DIVISION",
+      "year": 2023,
+      "metrics": {
+        "rating": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "acs": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "adr": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kast": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "kills": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "deaths": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "assists": {
+          "valid_rounds": 79,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 79,
+          "excluded_rounds": 0,
+          "original_percent": 100.0,
+          "adjusted_percent": 100.0
+        },
+        "first_kills": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        },
+        "first_deaths": {
+          "valid_rounds": 51,
+          "original_denominator_rounds": 79,
+          "adjusted_denominator_rounds": 51,
+          "excluded_rounds": 28,
+          "original_percent": 64.557,
+          "adjusted_percent": 100.0
+        }
+      }
+    }
+  ],
+  "excluded_cards": [
+    {
+      "id": "champions-2021:198:773",
+      "player_id": "773",
+      "handle": "Lakia",
+      "team_name": "Vision Strikers",
+      "year": 2021,
+      "reasons": [
+        "fewer_than_two_maps"
+      ]
+    }
+  ],
   "distinct_players_per_slot": {
     "duelist": 82,
     "initiator": 102,
     "controller": 88,
     "sentinel": 72,
-    "flex": 136
+    "flex": 137
   },
-  "flex_cards": 189,
+  "flex_cards": 192,
   "complete_distinct_roster_possible": true,
   "sample_cards": [
     {
@@ -278,7 +1209,7 @@
       "team": "FNATIC",
       "role": "initiator",
       "flex": false,
-      "ovr": 93.71,
+      "ovr": 94.24,
       "stats": {
         "rating": 1.23,
         "acs": 209.5778,
@@ -306,7 +1237,7 @@
       "team": "FNATIC",
       "role": "duelist",
       "flex": false,
-      "ovr": 80.75,
+      "ovr": 80.84,
       "stats": {
         "rating": 1.04,
         "acs": 216.5667,
@@ -334,7 +1265,7 @@
       "team": "Evil Geniuses",
       "role": "initiator",
       "flex": false,
-      "ovr": 88.14,
+      "ovr": 88.46,
       "stats": {
         "rating": 1.06,
         "acs": 193.549,
@@ -363,7 +1294,7 @@
       "team": "Evil Geniuses",
       "role": "duelist",
       "flex": true,
-      "ovr": 95.78,
+      "ovr": 95.52,
       "stats": {
         "rating": 1.26,
         "acs": 242.8671,
@@ -393,7 +1324,7 @@
       "team": "Paper Rex",
       "role": "controller",
       "flex": true,
-      "ovr": 86.32,
+      "ovr": 86.6,
       "stats": {
         "rating": 1.01,
         "acs": 209.7682,
@@ -424,7 +1355,7 @@
       "team": "LOUD",
       "role": "initiator",
       "flex": false,
-      "ovr": 89.46,
+      "ovr": 90.42,
       "stats": {
         "rating": 1.12,
         "acs": 217.1417,
@@ -452,7 +1383,7 @@
       "team": "LOUD",
       "role": "sentinel",
       "flex": true,
-      "ovr": 91.07,
+      "ovr": 90.35,
       "stats": {
         "rating": 1.14,
         "acs": 223.0913,
@@ -481,7 +1412,7 @@
       "team": "LOUD",
       "role": "duelist",
       "flex": false,
-      "ovr": 90.68,
+      "ovr": 90.58,
       "stats": {
         "rating": 1.15,
         "acs": 237.4019,
@@ -509,7 +1440,7 @@
       "team": "KIWOOM DRX",
       "role": "controller",
       "flex": false,
-      "ovr": 90.43,
+      "ovr": 90.88,
       "stats": {
         "rating": 1.06,
         "acs": 185.9152,

@@ -75,5 +75,6 @@ export interface RunState {
   mapPool?: MapPool; // Absent until the tournament starts.
   legacySeriesCount?: number; // Frozen v1.6 prefix, never extended by new play.
   recap?: boolean;
+  autoPlay?: boolean; // Optional presentation preference for existing saves.
   mvpCardId: string | null; error: string | null;
 }

@@ -1,0 +1,20 @@
+{
+  "engine": "v1.7",
+  "dataset": "bd31279af6048627",
+  "runs": 50,
+  "champions": 0,
+  "series": 185,
+  "plainCharacters": 2137527,
+  "storedCharacters": 224261,
+  "estimatedUtf16Bytes": 448522,
+  "lossless": true,
+  "validatedImport": true,
+  "duplicatePrevention": true,
+  "progress": {
+    "discovered": 149,
+    "unlocked": [
+      "talent-scout",
+      "veteran-manager"
+    ]
+  }
+}

@@ -1,0 +1,903 @@
+{
+  "champions-2022:624:9802": {
+    "scale": 1.08,
+    "offsetY": 0.05,
+    "fadeHeight": 0.04
+  },
+  "champions-2022:1120:3017": {
+    "scale": 1.155,
+    "offsetY": 0.07,
+    "fadeHeight": 0.04
+  },
+  "champions-2022:2406:8872": {
+    "scale": 1.565,
+    "offsetX": 0.005,
+    "offsetY": 0.175
+  },
+  "champions-2022:2406:8873": {
+    "anchorX": 0.33,
+    "scale": 0.845,
+    "offsetX": -0.165
+  },
+  "champions-2022:628:2858": {
+    "scale": 1.16,
+    "anchorY": 0.245
+  },
+  "champions-2022:5448:1395": {
+    "scale": 0.98,
+    "offsetX": -0.13,
+    "offsetY": -0.025
+  },
+  "champions-2021:2406:1711": {
+    "scale": 0.83,
+    "offsetY": 0.005,
+    "offsetX": -0.03
+  },
+  "champions-2022:2406:725": {
+    "scale": 1.035,
+    "offsetY": 0.025,
+    "offsetX": -0.2
+  },
+  "champions-2023:8185:804": {
+    "offsetY": 0.12,
+    "offsetX": -0.23
+  },
+  "champions-2023:2355:2462": {
+    "offsetY": -0.035,
+    "scale": 1.285,
+    "offsetX": -0.18
+  },
+  "champions-2023:6961:8447": {
+    "scale": 1.16,
+    "offsetY": -0.07,
+    "offsetX": -0.13
+  },
+  "champions-2022:466:2348": {
+    "scale": 0.925,
+    "offsetX": -0.14
+  },
+  "champions-2022:533:4147": {
+    "offsetX": -0.115,
+    "offsetY": -0.05
+  },
+  "champions-2022:533:882": {
+    "offsetY": -0.025,
+    "offsetX": -0.13
+  },
+  "champions-2022:624:9803": {
+    "offsetY": 0.005,
+    "offsetX": 0.19
+  },
+  "champions-2022:6961:659": {
+    "offsetX": -0.075
+  },
+  "champions-2022:6961:727": {
+    "offsetY": 0,
+    "offsetX": -0.13
+  },
+  "champions-2022:6961:8480": {
+    "offsetY": -0.035,
+    "offsetX": -0.135
+  },
+  "champions-2022:8127:261": {
+    "offsetX": -0.155
+  },
+  "champions-2022:8127:263": {
+    "offsetY": -0.015,
+    "offsetX": -0.11
+  },
+  "champions-2022:8127:4": {
+    "offsetX": -0.01,
+    "offsetY": -0.08
+  },
+  "champions-2022:8185:4462": {
+    "offsetY": -0.065,
+    "offsetX": 0.075
+  },
+  "champions-2022:8185:488": {
+    "offsetX": 0.075
+  },
+  "champions-2022:8185:804": {
+    "offsetY": -0.055,
+    "offsetX": 0.065
+  },
+  "champions-2022:1120:3520": {
+    "offsetY": -0.08,
+    "offsetX": -0.11
+  },
+  "champions-2022:1120:4742": {
+    "offsetY": -0.105,
+    "offsetX": 0.02
+  },
+  "champions-2022:120:1533": {
+    "offsetX": -0.13
+  },
+  "champions-2022:120:1411": {
+    "offsetX": 0.045
+  },
+  "champions-2022:120:3880": {
+    "offsetX": 0.22
+  },
+  "champions-2022:2355:2462": {
+    "offsetX": 0.145
+  },
+  "champions-2022:2359:1311": {
+    "offsetY": -0.04,
+    "offsetX": 0.11
+  },
+  "champions-2022:2406:1575": {
+    "offsetX": 0.03,
+    "offsetY": -0.06
+  },
+  "champions-2022:2593:5022": {
+    "offsetX": 0.165
+  },
+  "champions-2021:188:7873": {
+    "offsetX": -0.105
+  },
+  "champions-2021:2:45": {
+    "offsetY": -0.03,
+    "offsetX": 0.11
+  },
+  "champions-2021:2:454": {
+    "offsetX": 0.17
+  },
+  "champions-2021:2:47": {
+    "offsetY": -0.05
+  },
+  "champions-2021:2112:2452": {
+    "offsetX": 0.06
+  },
+  "champions-2021:2112:3342": {
+    "offsetX": -0.065
+  },
+  "champions-2021:2355:1294": {
+    "offsetX": 0.2
+  },
+  "champions-2021:2355:2610": {
+    "offsetY": 0.02,
+    "offsetX": 0.05
+  },
+  "champions-2021:2355:7603": {
+    "offsetX": -0.04,
+    "offsetY": -0.05
+  },
+  "champions-2021:2406:1575": {
+    "offsetX": 0.04,
+    "offsetY": -0.075
+  },
+  "champions-2021:2406:681": {
+    "offsetX": 0.125,
+    "offsetY": -0.05
+  },
+  "champions-2021:2406:725": {
+    "offsetY": -0.025,
+    "offsetX": -0.23
+  },
+  "champions-2021:2406:8872": {
+    "offsetX": 0.22,
+    "offsetY": -0.035
+  },
+  "champions-2021:2593:2173": {
+    "offsetX": 0.085
+  },
+  "champions-2021:2593:438": {
+    "offsetY": 0.005,
+    "offsetX": 0.06
+  },
+  "champions-2021:277:1026": {
+    "offsetX": -0.095
+  },
+  "champions-2021:277:1046": {
+    "offsetX": -0.16
+  },
+  "champions-2021:277:2489": {
+    "offsetX": -0.03
+  },
+  "champions-2021:277:805": {
+    "offsetX": 0.03
+  },
+  "champions-2021:3531:565": {
+    "offsetX": -0.035
+  },
+  "champions-2021:4050:4376": {
+    "offsetX": 0.115
+  },
+  "champions-2021:4050:4377": {
+    "offsetX": 0.08
+  },
+  "champions-2021:4050:4378": {
+    "offsetX": -0.12
+  },
+  "champions-2021:420:659": {
+    "scale": 1.13,
+    "offsetY": -0.065,
+    "offsetX": -0.11
+  },
+  "champions-2021:427:261": {
+    "offsetX": -0.21
+  },
+  "champions-2021:427:881": {
+    "offsetX": -0.06
+  },
+  "champions-2021:474:14669": {
+    "offsetX": 0.105
+  },
+  "champions-2021:474:99": {
+    "offsetX": 0.055
+  },
+  "champions-2021:4894:8673": {
+    "offsetX": -0.09
+  },
+  "champions-2021:6199:2334": {
+    "offsetX": -0.085
+  },
+  "champions-2021:6199:2679": {
+    "offsetX": -0.23
+  },
+  "champions-2021:682:1428": {
+    "offsetX": -0.21
+  },
+  "champions-2021:682:457": {
+    "offsetX": 0.17
+  },
+  "champions-2023:1120:3017": {
+    "offsetX": -0.13
+  },
+  "champions-2023:1120:3520": {
+    "offsetY": -0.145
+  },
+  "champions-2023:1120:4720": {
+    "offsetX": 0.08
+  },
+  "champions-2023:1120:4742": {
+    "offsetX": 0.085
+  },
+  "champions-2023:11328:11218": {
+    "offsetX": 0.09,
+    "offsetY": -0.04
+  },
+  "champions-2023:11328:19530": {
+    "offsetX": -0.175
+  },
+  "champions-2023:1184:10125": {
+    "offsetY": -0.09,
+    "offsetX": -0.115
+  },
+  "champions-2023:1184:1139": {
+    "offsetX": -0.095
+  },
+  "champions-2023:1184:3604": {
+    "offsetX": -0.06
+  },
+  "champions-2023:12010:3021": {
+    "offsetX": -0.165
+  },
+  "champions-2023:12010:6022": {
+    "offsetX": -0.115
+  },
+  "champions-2023:14:31207": {
+    "offsetY": -0.025,
+    "offsetX": -0.105
+  },
+  "champions-2023:14:5129": {
+    "offsetX": -0.045,
+    "scale": 1.145
+  },
+  "champions-2023:2355:1294": {
+    "offsetX": 0.095
+  },
+  "champions-2023:2355:1311": {
+    "offsetX": 0.055
+  },
+  "champions-2023:2355:2764": {
+    "offsetY": -0.045
+  },
+  "champions-2023:2593:1380": {
+    "offsetX": 0.06
+  },
+  "champions-2023:2593:458": {
+    "offsetY": -0.045
+  },
+  "champions-2023:2593:5022": {
+    "offsetX": -0.07,
+    "offsetY": -0.085
+  },
+  "champions-2023:474:101": {
+    "offsetX": 0.095
+  },
+  "champions-2023:474:1427": {
+    "offsetX": 0.085
+  },
+  "champions-2023:474:312": {
+    "offsetX": 0.105
+  },
+  "champions-2023:474:457": {
+    "offsetX": 0.06
+  },
+  "champions-2023:474:9780": {
+    "offsetX": 0.085
+  },
+  "champions-2023:4915:109": {
+    "offsetX": -0.115
+  },
+  "champions-2023:4915:573": {
+    "offsetX": 0.075
+  },
+  "champions-2023:5248:11225": {
+    "offsetX": 0.075
+  },
+  "champions-2023:5248:3993": {
+    "offsetX": 0.055
+  },
+  "champions-2023:5448:1000": {
+    "offsetX": -0.13
+  },
+  "champions-2023:5448:1395": {
+    "offsetX": 0.04
+  },
+  "champions-2023:5448:424": {
+    "offsetX": -0.15,
+    "offsetY": -0.06
+  },
+  "champions-2023:624:17086": {
+    "offsetY": -0.045,
+    "offsetX": -0.09
+  },
+  "champions-2023:624:7378": {
+    "offsetX": -0.21
+  },
+  "champions-2023:624:9800": {
+    "offsetX": 0.085
+  },
+  "champions-2023:624:9801": {
+    "offsetX": -0.045
+  },
+  "champions-2023:624:9803": {
+    "offsetX": -0.12
+  },
+  "champions-2023:6961:727": {
+    "offsetX": -0.105
+  },
+  "champions-2023:6961:8480": {
+    "offsetY": -0.05,
+    "offsetX": -0.025
+  },
+  "champions-2024:1001:1144": {
+    "offsetX": 0.055,
+    "offsetY": -0.055
+  },
+  "champions-2024:1001:18350": {
+    "offsetX": 0.1
+  },
+  "champions-2024:1001:21328": {
+    "offsetX": -0.085,
+    "offsetY": -0.05
+  },
+  "champions-2024:1001:29873": {
+    "offsetX": -0.01,
+    "offsetY": -0.05
+  },
+  "champions-2024:11058:3885": {
+    "offsetY": -0.05,
+    "offsetX": 0.015
+  },
+  "champions-2024:11058:4581": {
+    "offsetY": -0.05
+  },
+  "champions-2024:11058:7873": {
+    "offsetY": -0.045,
+    "offsetX": -0.075
+  },
+  "champions-2024:11058:8402": {
+    "offsetY": -0.07
+  },
+  "champions-2024:1120:13768": {
+    "offsetY": -0.05
+  },
+  "champions-2024:1120:15559": {
+    "scale": 0.81
+  },
+  "champions-2024:1120:3520": {
+    "offsetY": -0.085
+  },
+  "champions-2024:1120:4742": {
+    "offsetY": -0.08
+  },
+  "champions-2024:11328:37489": {
+    "offsetX": 0.08
+  },
+  "champions-2024:11328:7857": {
+    "offsetY": -0.025,
+    "offsetX": 0.055
+  },
+  "champions-2024:11328:872": {
+    "offsetX": -0.135,
+    "offsetY": -0.105
+  },
+  "champions-2024:1184:6510": {
+    "offsetX": -0.07
+  },
+  "champions-2024:1184:8044": {
+    "offsetY": -0.055
+  },
+  "champions-2024:1184:8369": {
+    "offsetY": -0.09,
+    "offsetX": 0.015
+  },
+  "champions-2024:12010:10698": {
+    "offsetY": -0.1,
+    "offsetX": -0.06
+  },
+  "champions-2024:12010:4705": {
+    "offsetX": -0.1
+  },
+  "champions-2024:12010:4774": {
+    "offsetX": -0.11
+  },
+  "champions-2024:12010:4885": {
+    "offsetX": 0.06
+  },
+  "champions-2024:12010:6022": {
+    "offsetX": -0.11
+  },
+  "champions-2024:2:1265": {
+    "offsetY": -0.1
+  },
+  "champions-2024:2:659": {
+    "offsetY": -0.115,
+    "offsetX": 0.07
+  },
+  "champions-2024:2:729": {
+    "scale": 0.78,
+    "offsetY": -0.095
+  },
+  "champions-2024:2:9": {
+    "offsetY": -0.055,
+    "offsetX": 0.065
+  },
+  "champions-2024:2059:11134": {
+    "offsetX": -0.045,
+    "offsetY": -0.035
+  },
+  "champions-2024:2059:21610": {
+    "offsetY": -0.04,
+    "offsetX": -0.075
+  },
+  "champions-2024:2059:2168": {
+    "offsetX": -0.09
+  },
+  "champions-2024:2059:312": {
+    "offsetX": -0.075
+  },
+  "champions-2024:2059:4321": {
+    "offsetX": 0.04,
+    "offsetY": -0.05
+  },
+  "champions-2024:2355:1311": {
+    "offsetX": -0.185,
+    "offsetY": -0.04
+  },
+  "champions-2024:2355:24007": {
+    "offsetX": 0.045
+  },
+  "champions-2024:2355:2462": {
+    "offsetX": -0.075,
+    "offsetY": -0.085
+  },
+  "champions-2024:2355:8673": {
+    "offsetX": -0.095,
+    "offsetY": -0.065
+  },
+  "champions-2024:2359:619": {
+    "offsetX": -0.125,
+    "offsetY": -0.05
+  },
+  "champions-2024:2359:8480": {
+    "offsetY": -0.055,
+    "offsetX": -0.11
+  },
+  "champions-2024:2359:8549": {
+    "offsetX": -0.1,
+    "offsetY": -0.065
+  },
+  "champions-2024:2593:29867": {
+    "offsetX": -0.105
+  },
+  "champions-2024:2593:9810": {
+    "offsetY": -0.075
+  },
+  "champions-2024:624:7378": {
+    "offsetY": -0.07
+  },
+  "champions-2024:8185:35013": {
+    "offsetY": -0.055
+  },
+  "champions-2024:8185:4462": {
+    "offsetY": -0.115
+  },
+  "champions-2024:8185:4678": {
+    "offsetY": -0.075,
+    "offsetX": 0.095
+  },
+  "champions-2024:8185:804": {
+    "offsetX": -0.155,
+    "offsetY": -0.045
+  },
+  "champions-2024:8304:25255": {
+    "offsetX": -0.015,
+    "offsetY": -0.09
+  },
+  "champions-2024:8304:3977": {
+    "offsetY": -0.07,
+    "offsetX": -0.09
+  },
+  "champions-2024:8304:3980": {
+    "offsetX": 0.195
+  },
+  "champions-2024:8304:5129": {
+    "offsetX": 0.105
+  },
+  "champions-2022:6961:683": {
+    "offsetY": -0.105
+  },
+  "champions-2025:1001:10971": {
+    "offsetX": 0,
+    "offsetY": -0.02
+  },
+  "champions-2025:1001:1144": {
+    "offsetY": -0.085,
+    "offsetX": 0.035
+  },
+  "champions-2025:1001:18350": {
+    "offsetY": -0.02
+  },
+  "champions-2025:1001:21328": {
+    "offsetX": -0.1
+  },
+  "champions-2025:1001:29873": {
+    "offsetY": -0.075,
+    "offsetX": 0.075
+  },
+  "champions-2025:1034:11118": {
+    "offsetY": -0.03
+  },
+  "champions-2025:1034:11225": {
+    "offsetY": -0.1
+  },
+  "champions-2025:1034:2172": {
+    "offsetY": -0.05
+  },
+  "champions-2025:1034:4164": {
+    "offsetX": 0.075
+  },
+  "champions-2025:1034:5132": {
+    "offsetY": -0.08
+  },
+  "champions-2025:11058:15500": {
+    "offsetY": -0.07
+  },
+  "champions-2025:11058:3993": {
+    "offsetY": -0.07
+  },
+  "champions-2025:11058:4581": {
+    "offsetY": -0.085
+  },
+  "champions-2025:11058:7873": {
+    "offsetY": -0.055
+  },
+  "champions-2025:1120:15559": {
+    "offsetY": -0.035
+  },
+  "champions-2025:11981:26171": {
+    "offsetY": -0.035
+  },
+  "champions-2025:12010:4774": {
+    "offsetY": -0.05
+  },
+  "champions-2025:12010:48878": {
+    "offsetX": 0.06
+  },
+  "champions-2025:13581:22047": {
+    "offsetY": -0.07
+  },
+  "champions-2025:14:13039": {
+    "offsetY": -0.03
+  },
+  "champions-2025:14:29833": {
+    "offsetY": -0.055,
+    "offsetX": 0.045
+  },
+  "champions-2025:14:43057": {
+    "offsetY": -0.045
+  },
+  "champions-2025:14419:11332": {
+    "offsetY": -0.08
+  },
+  "champions-2025:14419:34684": {
+    "offsetX": -0.09
+  },
+  "champions-2025:14419:4181": {
+    "offsetX": -0.085
+  },
+  "champions-2025:14419:5550": {
+    "offsetY": -0.095,
+    "offsetX": -0.04
+  },
+  "champions-2025:14419:6959": {
+    "offsetX": -0.03
+  },
+  "champions-2025:2:1265": {
+    "offsetY": -0.065
+  },
+  "champions-2025:2:36245": {
+    "offsetY": -0.05,
+    "offsetX": -0.06
+  },
+  "champions-2025:2:3880": {
+    "offsetY": -0.055,
+    "offsetX": 0.07
+  },
+  "champions-2025:2593:1369": {
+    "offsetY": -0.07
+  },
+  "champions-2025:2593:438": {
+    "offsetY": -0.055,
+    "offsetX": 0.1
+  },
+  "champions-2025:2593:458": {
+    "offsetX": 0.075,
+    "offsetY": -0.07
+  },
+  "champions-2025:2593:9554": {
+    "offsetY": -0.045,
+    "offsetX": 0.035
+  },
+  "champions-2025:2593:9810": {
+    "offsetY": -0.12
+  },
+  "champions-2025:474:11494": {
+    "offsetX": -0.06
+  },
+  "champions-2025:474:14681": {
+    "offsetY": -0.075
+  },
+  "champions-2025:474:2168": {
+    "offsetY": -0.045
+  },
+  "champions-2025:474:309": {
+    "offsetY": -0.06,
+    "offsetX": 0.035
+  },
+  "champions-2025:474:457": {
+    "offsetY": -0.08,
+    "offsetX": 0.035
+  },
+  "champions-2025:624:13744": {
+    "offsetY": -0.03
+  },
+  "champions-2025:624:17086": {
+    "offsetY": -0.04
+  },
+  "champions-2025:624:7378": {
+    "offsetX": -0.11
+  },
+  "champions-2025:624:9801": {
+    "offsetY": -0.07
+  },
+  "champions-2025:624:9803": {
+    "offsetY": -0.07
+  },
+  "champions-2025:7386:20240": {
+    "offsetY": -0.06
+  },
+  "champions-2025:7386:5395": {
+    "offsetY": -0.13
+  },
+  "champions-2025:7386:5957": {
+    "offsetX": -0.065,
+    "offsetY": -0.055
+  },
+  "champions-2025:7386:8480": {
+    "offsetX": -0.15,
+    "offsetY": -0.05
+  },
+  "champions-2025:8185:1916": {
+    "offsetY": -0.02
+  },
+  "champions-2025:8185:35013": {
+    "offsetY": -0.055
+  },
+  "champions-2025:8185:4462": {
+    "offsetY": -0.055,
+    "offsetX": -0.025
+  },
+  "champions-2025:8185:4678": {
+    "offsetY": -0.075,
+    "offsetX": -0.11
+  },
+  "champions-2025:878:1430": {
+    "offsetX": 0.105
+  },
+  "champions-2025:878:24895": {
+    "offsetX": 0.025
+  },
+  "champions-2025:878:4866": {
+    "offsetX": 0.125
+  },
+  "champions-2025:878:4871": {
+    "offsetX": 0.07
+  },
+  "champions-2025:878:8497": {
+    "offsetY": -0.08
+  },
+  "champions-2026:11058:2170": {
+    "offsetY": -0.055,
+    "offsetX": -0.06
+  },
+  "champions-2026:1034:11118": {
+    "offsetX": -0.12,
+    "offsetY": -0.03
+  },
+  "champions-2026:1034:11225": {
+    "offsetY": -0.04,
+    "offsetX": -0.01
+  },
+  "champions-2026:1034:11494": {
+    "offsetY": 0,
+    "offsetX": -0.145
+  },
+  "champions-2026:1034:2172": {
+    "offsetY": -0.055,
+    "offsetX": -0.075
+  },
+  "champions-2026:1034:5132": {
+    "offsetY": -0.07,
+    "offsetX": -0.08
+  },
+  "champions-2026:11058:15500": {
+    "offsetY": -0.07
+  },
+  "champions-2026:11058:3885": {
+    "offsetY": -0.04
+  },
+  "champions-2026:11058:3993": {
+    "offsetY": -0.075
+  },
+  "champions-2026:11058:7873": {
+    "offsetY": -0.08
+  },
+  "champions-2026:11060:31827": {
+    "offsetY": 0.005
+  },
+  "champions-2026:11060:31828": {
+    "offsetX": -0.115
+  },
+  "champions-2026:11060:31829": {
+    "offsetX": -0.07
+  },
+  "champions-2026:11060:42772": {
+    "offsetX": 0.04,
+    "offsetY": -0.02
+  },
+  "champions-2026:11060:488": {
+    "offsetY": -0.06,
+    "offsetX": -0.08
+  },
+  "champions-2026:1120:16924": {
+    "offsetY": -0.03,
+    "offsetX": 0.105
+  },
+  "champions-2026:1120:3017": {
+    "offsetX": -0.1
+  },
+  "champions-2026:1120:3520": {
+    "offsetY": -0.045
+  },
+  "champions-2026:1184:15735": {
+    "offsetX": 0.035
+  },
+  "champions-2026:1184:39357": {
+    "offsetY": -0.055
+  },
+  "champions-2026:1184:5568": {
+    "offsetY": -0.065
+  },
+  "champions-2026:120:20140": {
+    "offsetY": -0.045
+  },
+  "champions-2026:120:29893": {
+    "offsetY": -0.065
+  },
+  "champions-2026:120:4147": {
+    "offsetY": -0.095,
+    "offsetX": 0.125
+  },
+  "champions-2026:120:601": {
+    "offsetX": 0.075,
+    "offsetY": -0.05
+  },
+  "champions-2026:13576:7857": {
+    "offsetY": -0.04
+  },
+  "champions-2026:13581:11527": {
+    "offsetY": -0.06
+  },
+  "champions-2026:13581:24308": {
+    "offsetX": 0.065
+  },
+  "champions-2026:14:2489": {
+    "offsetY": 0.005,
+    "offsetX": -0.155
+  },
+  "champions-2026:14:29833": {
+    "offsetX": -0.06
+  },
+  "champions-2026:14:485": {
+    "offsetX": -0.14
+  },
+  "champions-2026:2059:33902": {
+    "offsetX": -0.1,
+    "offsetY": -0.07
+  },
+  "champions-2026:2059:458": {
+    "offsetY": -0.11,
+    "offsetX": -0.07
+  },
+  "champions-2026:2059:5022": {
+    "offsetY": -0.115,
+    "offsetX": -0.075
+  },
+  "champions-2026:2059:5554": {
+    "offsetY": -0.08
+  },
+  "champions-2026:2059:9780": {
+    "offsetX": -0.085
+  },
+  "champions-2026:474:11134": {
+    "offsetY": -0.05
+  },
+  "champions-2026:474:14681": {
+    "offsetY": -0.055
+  },
+  "champions-2026:474:2168": {
+    "offsetY": -0.04
+  },
+  "champions-2026:474:457": {
+    "offsetY": -0.045
+  },
+  "champions-2026:474:50813": {
+    "offsetY": -0.065
+  },
+  "champions-2026:624:8504": {
+    "offsetY": -0.095,
+    "offsetX": 0.135
+  },
+  "champions-2026:624:9801": {
+    "offsetY": -0.105,
+    "offsetX": -0.04
+  },
+  "champions-2026:731:36685": {
+    "offsetY": -0.045
+  },
+  "champions-2026:731:39485": {
+    "offsetY": -0.04
+  },
+  "champions-2026:731:41739": {
+    "offsetY": -0.035
+  },
+  "champions-2026:8877:36245": {
+    "offsetY": -0.03
+  },
+  "champions-2026:918:13744": {
+    "offsetY": -0.05,
+    "offsetX": -0.07
+  },
+  "champions-2026:918:7754": {
+    "offsetY": -0.055,
+    "offsetX": 0.065
+  },
+  "champions-2026:918:872": {
+    "offsetY": -0.05
+  }
+}

@@ -29,6 +29,36 @@ function pending(seed = 14): RunState {
   return reduceRun(active, { type: 'SIMULATE', ordinal: 0 }, data);
 }
 describe('committed run state and strict saves', () => {
+  it('persists auto play as a boolean preference without changing outcomes or RNG', () => {
+    const state = reviewed(144);
+    const enabled = reduceRun(state, { type: 'SET_AUTO_PLAY', enabled: true }, data);
+    expect(enabled).toEqual({ ...state, autoPlay: true });
+    expect(restoreSave(JSON.stringify(enabled), data)).toEqual({ ok: true, state: enabled });
+    const withoutPreference = { ...state };
+    delete withoutPreference.autoPlay;
+    expect(restoreSave(JSON.stringify(withoutPreference), data).ok).toBe(true);
+    for (const invalid of ['true', 1, null, {}]) {
+      expect(restoreSave(JSON.stringify({ ...state, autoPlay: invalid }), data).ok).toBe(false);
+    }
+    const draft = createRun(144, data);
+    expect(reduceRun(draft, { type: 'SET_AUTO_PLAY', enabled: true }, data)).toBe(draft);
+    expect(restoreSave(JSON.stringify({ ...draft, autoPlay: true }), data).ok).toBe(false);
+    let manual = reduceRun(state, { type: 'START_TOURNAMENT' }, data);
+    let automatic = reduceRun(enabled, { type: 'START_TOURNAMENT' }, data);
+    while (manual.status === 'active') {
+      for (const action of [
+        { type: 'SIMULATE', ordinal: manual.ordinal }, { type: 'SKIP' }, { type: 'ADVANCE', ordinal: manual.ordinal + 1 },
+      ] as const) {
+        manual = reduceRun(manual, action, data);
+        automatic = reduceRun(automatic, action, data);
+      }
+      expect(automatic).toEqual({ ...manual, autoPlay: true });
+    }
+    expect(restoreSave(JSON.stringify(automatic), data).ok).toBe(true);
+    expect(reduceRun(automatic, { type: 'SET_AUTO_PLAY', enabled: false }, data)).toBe(automatic);
+    const failed = { ...enabled, screen: 'tournament' as const, error: 'Opponent unavailable.' };
+    expect(reduceRun(failed, { type: 'SET_AUTO_PLAY', enabled: false }, data)).toBe(failed);
+  });
   it('freezes map artwork assignments without changing simulation or RNG', () => {
     const state = pending();
     const series = state.currentSeries!;
@@ -136,7 +166,7 @@ describe('committed run state and strict saves', () => {
     } finally { scorePlan.mockRestore(); winner.mockRestore(); }
   });
   it('changing only the map pool order leaves the full tournament, ledger and MVP unchanged', () => {
-    let original = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let original = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let changed = original;
     const withoutArtwork = (series: PlayedSeries) => ({ ...series, maps: series.maps.map(map => {
       const { mapId, ...simulation } = map; void mapId; return simulation;
@@ -216,7 +246,7 @@ describe('committed run state and strict saves', () => {
     expect(active.mvpCardId).toBeNull();
   });
   it('preview and automatic recap preserve every seeded result and champion MVP', () => {
-    let direct = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let direct = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let previewed = direct;
     while (direct.status === 'active') {
       direct = reduceRun(direct, { type: 'SIMULATE', ordinal: direct.ordinal }, data);
@@ -261,7 +291,7 @@ describe('committed run state and strict saves', () => {
     expect(restoreSave(JSON.stringify(state), data).ok).toBe(false);
   });
   it('commentary actor proportions preserve the opponent, every outcome, RNG chain and MVP', () => {
-    let quiet = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let quiet = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let verbose = quiet;
     while (quiet.status === 'active') {
       const quietAction = prepareSeriesAction(quiet, data, { positiveIndividual: 0, negativeIndividual: 0,

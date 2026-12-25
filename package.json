@@ -18,7 +18,13 @@
     "qa:data": "node --experimental-strip-types scripts/validate-data.ts",
     "qa:mvp": "node --experimental-strip-types scripts/mvp-fairness.ts",
     "qa:commentary": "node --experimental-strip-types scripts/commentary-audit.ts",
-    "qa:balance": "node --experimental-strip-types scripts/balance.ts"
+    "qa:balance": "node --experimental-strip-types scripts/balance.ts",
+    "portraits:edit": "vite --mode portrait-editor --host 127.0.0.1 --port 4174 --strictPort",
+    "test:portraits": "playwright test --config playwright.portraits.config.ts",
+    "portraits:capture": "node --experimental-strip-types scripts/portrait-editor/capture.ts",
+    "portraits:report": "node --experimental-strip-types scripts/portrait-editor/report.ts",
+    "qa:achievements": "node --experimental-strip-types scripts/achievement-audit.ts",
+    "test:e2e:release": "playwright test --config playwright.release.config.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

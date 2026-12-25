@@ -1,0 +1,11 @@
+{
+  "base": "legacy-mask",
+  "version": 1,
+  "card_id": "champions-2022:624:7378",
+  "source_sha256": "a7b456a1893b5758b655e0987a2c389a685351956d8ff7782d4052d16e627725",
+  "size": [
+    1600,
+    900
+  ],
+  "operations": []
+}

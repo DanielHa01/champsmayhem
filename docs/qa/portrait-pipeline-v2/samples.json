@@ -1,0 +1,116 @@
+[
+  {
+    "card_id": "champions-2021:2:45",
+    "sample": "studio",
+    "processing_mode": "person-only",
+    "model": "u2net_human_seg",
+    "source_sha256": "dab1bd2b6fc59398f9742cdbc36f31f4ea6637aba27e7defbe6a0fb65b4edfdd",
+    "output_sha256": "0fb8a44cf20a5db71e94c02966ffbf0ed4938b4ab0524579d5a612c0caf6f98f",
+    "output_dimensions": "534x800",
+    "output_bytes": 46294,
+    "seconds": 3.045,
+    "status": "success",
+    "quality_warnings": []
+  },
+  {
+    "card_id": "champions-2021:2:45",
+    "sample": "studio",
+    "processing_mode": "keep-foreground",
+    "model": "birefnet-general-lite",
+    "source_sha256": "dab1bd2b6fc59398f9742cdbc36f31f4ea6637aba27e7defbe6a0fb65b4edfdd",
+    "output_sha256": "6935bc79085539886d8505bde9628eeca9109d35ca0c11b3c555a436274fb660",
+    "output_dimensions": "534x800",
+    "output_bytes": 41036,
+    "seconds": 8.647,
+    "status": "success",
+    "quality_warnings": []
+  },
+  {
+    "card_id": "champions-2021:427:263",
+    "sample": "full-body-seated",
+    "processing_mode": "person-only",
+    "model": "u2net_human_seg",
+    "source_sha256": "70115b1f2cc0c2b3503a48557cc75bb35f24dbb1718c344287291748d813ef68",
+    "output_sha256": "8e2ee7bf8a34fe1682e06094bef2dcc2b4222a734f31673b665f7da880c962ef",
+    "output_dimensions": "365x547",
+    "output_bytes": 43090,
+    "seconds": 2.332,
+    "status": "success_with_warnings",
+    "quality_warnings": [
+      "legacy_crop_ignored_annotations_translated_to_full_source",
+      "background_teammate_shoe_manually_excluded",
+      "low_resolution_source",
+      "small_source_face"
+    ]
+  },
+  {
+    "card_id": "champions-2021:427:263",
+    "sample": "full-body-seated",
+    "processing_mode": "keep-foreground",
+    "model": "birefnet-general-lite",
+    "source_sha256": "70115b1f2cc0c2b3503a48557cc75bb35f24dbb1718c344287291748d813ef68",
+    "output_sha256": "3f5d7e2b040a873c8ac5a3a03e71568710c1033251297939e76e04eb5f819d68",
+    "output_dimensions": "365x547",
+    "output_bytes": 44990,
+    "seconds": 8.651,
+    "status": "success_with_warnings",
+    "quality_warnings": [
+      "legacy_crop_ignored_annotations_translated_to_full_source",
+      "background_teammate_shoe_manually_excluded",
+      "low_resolution_source",
+      "small_source_face"
+    ]
+  },
+  {
+    "card_id": "champions-2022:2359:1311",
+    "sample": "monitor",
+    "processing_mode": "person-only",
+    "model": "u2net_human_seg",
+    "source_sha256": "5f73f7ab02cc7e7344f70d5ea43fa7bff1bf37b4a24625ec52e67d13b616524e",
+    "output_sha256": "394968bc9eecead0f906504d483d6049f05d39062fc9829c5a8266e96ed95e00",
+    "output_dimensions": "768x1024",
+    "output_bytes": 146472,
+    "seconds": 2.671,
+    "status": "success",
+    "quality_warnings": []
+  },
+  {
+    "card_id": "champions-2022:2359:1311",
+    "sample": "monitor",
+    "processing_mode": "keep-foreground",
+    "model": "birefnet-general-lite",
+    "source_sha256": "5f73f7ab02cc7e7344f70d5ea43fa7bff1bf37b4a24625ec52e67d13b616524e",
+    "output_sha256": "285a9017cb1d5e16160c0819a44f0e37c2770ff01175a208adabf1fc4c7bc5d8",
+    "output_dimensions": "768x1024",
+    "output_bytes": 139290,
+    "seconds": 7.533,
+    "status": "success",
+    "quality_warnings": []
+  },
+  {
+    "card_id": "champions-2022:6961:683",
+    "sample": "trophy",
+    "processing_mode": "person-only",
+    "model": "u2net_human_seg",
+    "source_sha256": "984fd7271deaaa534bc883339a4dd1b6ec3df49afc7f671b11499f7a4f92805b",
+    "output_sha256": "1c54f407a59067d7fe5bc43c42825d705042170d7a0762148fe7a30fed566986",
+    "output_dimensions": "654x469",
+    "output_bytes": 102686,
+    "seconds": 2.211,
+    "status": "success",
+    "quality_warnings": []
+  },
+  {
+    "card_id": "champions-2022:6961:683",
+    "sample": "trophy",
+    "processing_mode": "keep-foreground",
+    "model": "birefnet-general-lite",
+    "source_sha256": "984fd7271deaaa534bc883339a4dd1b6ec3df49afc7f671b11499f7a4f92805b",
+    "output_sha256": "a201bb81ffdb7b9e4c8d136f3939dbed7fb0c74ef46e84979fc39421c8f50047",
+    "output_dimensions": "654x469",
+    "output_bytes": 77554,
+    "seconds": 6.578,
+    "status": "success",
+    "quality_warnings": []
+  }
+]

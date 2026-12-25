@@ -1,12 +1,19 @@
 import { SLOTS, type GameData, type RunState } from './types.ts';
-export function shareText(state: RunState, data: GameData): string {
-  const cards = SLOTS.map(s => data.cardById.get(state.roster[s]!)!);
-  const history = state.history;
-  const results = [`Groups ${state.groupWins}–${state.groupLosses}`];
-  for (const [stage, label] of [['qf', 'QF'], ['sf', 'SF'], ['final', 'Final']] as const) {
-    const series = history.find(s => s.stage === stage);
-    if (series) results.push(`${label} ${series.score[0]}–${series.score[1]}`);
+export const websiteUrl = () => import.meta.env?.VITE_SITE_URL || (typeof location === 'undefined' ? '' : location.origin);
+export function shareText(state: RunState, data: GameData, url = websiteUrl()): string {
+  const champion = state.status === 'champion';
+  const last = state.history.at(-1)?.stage;
+  const names = { group: 'Group Stage', qf: 'Quarterfinal', sf: 'Semifinal', final: 'Final' };
+  const outcome = champion ? '🏆 Champs Mayhem — World Champion' : `Champs Mayhem — ${last === 'final' ? 'Runner-up' : `Eliminated${last ? ` in ${names[last]}` : ''}`}`;
+  const roster = SLOTS.map(slot => {
+    const card = data.cardById.get(state.roster[slot]!)!;
+    return `${slot[0].toUpperCase()}${slot.slice(1)}: ${card.handle} (${card.team_name} ${card.year})`;
+  });
+  const results = [`Group Stage: ${state.groupWins}W–${state.groupLosses}L`];
+  for (const stage of ['qf', 'sf', 'final'] as const) {
+    const series = state.history.find(s => s.stage === stage);
+    if (series) results.push(`${names[stage]}: ${series.score.join('–')}`);
   }
-  const outcome = state.status === 'champion' ? '🏆 Champs Mayhem — CHAMPIONS' : `Champs Mayhem — ${history.at(-1)?.stage === 'final' ? 'RUNNER-UP' : 'ELIMINATED'}`;
-  return [outcome, `Roster: ${cards.map(c => `${c.handle} '${String(c.year).slice(-2)}`).join(' / ')}`, results.join(' | '), `Rerolls used: ${3 - state.rerolls}/3`, ...(state.status === 'champion' && state.mvpCardId ? [`MVP: ${data.cardById.get(state.mvpCardId)!.handle} '${String(data.cardById.get(state.mvpCardId)!.year).slice(-2)}`] : [])].join('\n');
+  const mvp = champion && state.mvpCardId ? data.cardById.get(state.mvpCardId) : null;
+  return [outcome, '', ...roster, ...(mvp ? ['', `MVP: ${mvp.handle} (${mvp.year})`] : []), '', ...results, '', url].join('\n');
 }

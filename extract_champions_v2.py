@@ -17,6 +17,18 @@ from pathlib import Path
 
 SOURCE = 'https://vct-reference.com/dataset'
 RATING_VERSION = 'v3-decimal'
+MINIMUM_ACS_COVERAGE = 0.8
+STAT_FIELDS = ('rating', 'acs', 'adr', 'kast', 'kills', 'deaths', 'assists',
+               'first_kills', 'first_deaths')
+# Owner-approved source exception. Never infer exclusions from missing values.
+STAT_EXCLUSIONS = {
+    ('247096', '137389'): {
+        'year': 2023, 'map': 'Bind', 'rounds': 28,
+        'metrics': ('rating', 'acs', 'adr', 'kast', 'first_kills', 'first_deaths'),
+        'reason': 'Statistics unavailable due to a documented lobby remake.',
+        'source': 'https://www.vlr.gg/247096/zeta-division-vs-nrg-esports-valorant-champions-2023-group-stage-elim-c/',
+    },
+}
 
 def player_power(score, rounds):
     """Game power, not the upstream rating; round once, to two decimals."""
@@ -140,7 +152,22 @@ def total(rows, field):
     vals = [(num(r[field]), r['rounds']) for r in rows]
     valid = [(v,w) for v,w in vals if v is not None]
     # Don't represent incomplete count totals as complete event totals.
-    return (int(sum(v for v,_ in valid)) if len(valid)==len(rows) else None, sum(w for _,w in valid))
+    return (int(sum(v for v,_ in valid)) if valid and len(valid)==len(rows) else None, sum(w for _,w in valid))
+
+
+def metric_rows(rows, field):
+    return [r for r in rows if field not in STAT_EXCLUSIONS.get(key(r), {}).get('metrics', ())]
+
+
+def coverage_summary(valid, original, adjusted):
+    return {
+        'valid_rounds': valid,
+        'original_denominator_rounds': original,
+        'adjusted_denominator_rounds': adjusted,
+        'excluded_rounds': original - adjusted,
+        'original_percent': round(100 * valid / original, 4) if original else None,
+        'adjusted_percent': round(100 * valid / adjusted, 4) if adjusted else None,
+    }
 
 
 def aggregate(data, years, source_hash):
@@ -167,6 +194,9 @@ def aggregate(data, years, source_hash):
         if k in map_rounds:
             raise ValueError(f'Duplicate map key {k}')
         map_rounds[k] = int(n)
+        exception = STAT_EXCLUSIONS.get(k)
+        if exception and (events[k[0]] != exception['year'] or n != exception['rounds']):
+            raise ValueError(f'Documented statistics exception has unexpected year/rounds: {k}')
     grouped = defaultdict(list)
     seen = set()
     unknown_agents = Counter()
@@ -185,15 +215,18 @@ def aggregate(data, years, source_hash):
         seen.add(unique)
         grouped[(events[k[0]],tid,pid)].append({**r,'rounds':map_rounds[k]})
     cards=[]
+    adjustments=[]
+    affected=defaultdict(list)
     for (year,tid,pid), rows in sorted(grouped.items()):
         rounds=sum(r['rounds'] for r in rows)
-        stats,coverage={},{}
-        for field in ('rating','acs','adr','kast'):
-            stats[field],coverage[field]=weighted(rows,field)
-        for field in ('kills','deaths','assists','first_kills','first_deaths'):
-            stats[field],coverage[field]=total(rows,field)
+        stats,coverage,denominators={},{},{}
+        for field in STAT_FIELDS:
+            included=metric_rows(rows,field)
+            denominators[field]=sum(r['rounds'] for r in included)
+            reducer=weighted if field in ('rating','acs','adr','kast') else total
+            stats[field],coverage[field]=reducer(included,field)
         for field, rate in [('kills','kpr'),('deaths','dpr'),('assists','apr'),('first_kills','fkpr'),('first_deaths','fdpr')]:
-            stats[rate]=round(stats[field]/rounds,4) if stats[field] is not None else None
+            stats[rate]=round(stats[field]/coverage[field],4) if stats[field] is not None and coverage[field] else None
         agents, roles=Counter(),Counter()
         for r in rows:
             raw=r['agent']
@@ -222,12 +255,22 @@ def aggregate(data, years, source_hash):
         cards.append({'id':f'champions-{year}:{tid}:{pid}', 'player_id':pid, 'handle':names[pid],
             'team_version_id':f'champions-{year}:{tid}', 'team_id':tid,'team_name':teams[tid], 'year':year,
             'maps_played':len(rows),'rounds_played':rounds,'agents':dict(sorted(agents.items())),
-            'role_shares':role_shares,'primary_role':primary,'stats':stats,'coverage_rounds':coverage})
+            'role_shares':role_shares,'primary_role':primary,'stats':stats,'coverage_rounds':coverage,
+            'coverage_denominators':denominators})
+        exceptions=sorted({key(r) for r in rows if key(r) in STAT_EXCLUSIONS})
+        if exceptions:
+            card=cards[-1]
+            adjustments.append({
+                'card_id':card['id'],'handle':card['handle'],'team':card['team_name'],'year':year,
+                'metrics':{f:coverage_summary(coverage[f],rounds,denominators[f]) for f in STAT_FIELDS},
+            })
+            for exception_key in exceptions:
+                affected[exception_key].append(card['id'])
     # Role-aware event percentile ratings, shrunk for small samples. Only well-covered ACS/KPR/APR/DPR.
     peers=defaultdict(list)
     def metrics(c):
-        s=c['stats']; n=c['rounds_played']
-        if c['coverage_rounds']['acs'] < .8*n or any(s[k] is None for k in ('acs','kpr','apr','dpr')):
+        s=c['stats']; n=c['coverage_denominators']['acs']
+        if not n or c['coverage_rounds']['acs'] < MINIMUM_ACS_COVERAGE*n or any(s[k] is None for k in ('acs','kpr','apr','dpr')):
             return None
         return [s['acs'],s['kpr'],s['apr'],-s['dpr']]
     weights={'duelist':(.40,.35,.05,.20),'initiator':(.25,.20,.35,.20),
@@ -248,6 +291,17 @@ def aggregate(data, years, source_hash):
             score=sum(w*p for w,p in zip(weights[c['primary_role']],pct))
             c['overall_rating']=player_power(score, c['rounds_played'])
         c['draft_eligible']=c['overall_rating'] is not None and c['maps_played']>=2 and c['primary_role']!='unknown'
+    # Keep the owner's eligible-only runtime pool. Filter after normalization so
+    # removal of a one-map card does not change the historical peer population.
+    excluded_cards=[]
+    for c in cards:
+        if not c['draft_eligible']:
+            reasons=[]
+            if c['maps_played']<2: reasons.append('fewer_than_two_maps')
+            if c['overall_rating'] is None: reasons.append('insufficient_statistics')
+            if c['primary_role']=='unknown': reasons.append('unknown_primary_role')
+            excluded_cards.append({k:c[k] for k in ('id','player_id','handle','team_name','year')} | {'reasons':reasons})
+    cards=[c for c in cards if c['draft_eligible']]
     rosters=defaultdict(list)
     for c in cards:
         rosters[c['team_version_id']].append(c)
@@ -275,9 +329,19 @@ def aggregate(data, years, source_hash):
         if not remaining: return True
         slot=min(remaining,key=lambda x:len(eligible[x]-used))
         return any(match([s for s in remaining if s!=slot],used|{p}) for p in sorted(eligible[slot]-used))
-    coverage={f:round(sum(c['coverage_rounds'][f] for c in cards)/sum(c['rounds_played'] for c in cards),4) for f in ('acs','kills','deaths','assists','adr','kast','rating','first_kills','first_deaths')}
-    coverage['known_agent_role']=round(sum(sum(c['role_shares'].values())*c['rounds_played'] for c in cards)/sum(c['rounds_played'] for c in cards),4)
-    audit={'coverage':coverage,'distinct_players_per_slot':{s:len(p) for s,p in eligible.items()},'flex_cards':sum(flex(c) for c in cards),'complete_distinct_roster_possible':match(list(slots),set()),'sample_cards':[{'handle':c['handle'],'year':c['year'],'team':c['team_name'],'role':c['primary_role'],'flex':flex(c),'ovr':c['overall_rating'],'stats':c['stats'],'role_shares':c['role_shares'],'rounds':c['rounds_played']} for c in cards if c['handle'].lower() in {'aspas','demon1','leo','mako','f0rsaken','less','ethan','derke','cauanzin'}]}
+    all_rounds=sum(c['rounds_played'] for c in cards)
+    metric_coverage={f:coverage_summary(sum(c['coverage_rounds'][f] for c in cards),all_rounds,
+        sum(c['coverage_denominators'][f] for c in cards)) for f in STAT_FIELDS}
+    coverage={f:round(v['valid_rounds']/all_rounds,4) if all_rounds else None for f,v in metric_coverage.items()}
+    adjusted_coverage={f:round(v['valid_rounds']/v['adjusted_denominator_rounds'],4)
+        if v['adjusted_denominator_rounds'] else None for f,v in metric_coverage.items()}
+    coverage['known_agent_role']=round(sum(sum(c['role_shares'].values())*c['rounds_played'] for c in cards)/all_rounds,4) if all_rounds else None
+    metric_exclusions=[{'match_id':k[0],'map_id':k[1],**STAT_EXCLUSIONS[k],
+        'affected_card_ids':ids} for k,ids in sorted(affected.items())]
+    audit={'coverage':coverage,'adjusted_coverage':adjusted_coverage,'metric_coverage':metric_coverage,
+        'minimum_acs_coverage':MINIMUM_ACS_COVERAGE,'metric_exclusions':metric_exclusions,
+        'coverage_adjustments':adjustments,'excluded_cards':excluded_cards,
+        'distinct_players_per_slot':{s:len(p) for s,p in eligible.items()},'flex_cards':sum(flex(c) for c in cards),'complete_distinct_roster_possible':match(list(slots),set()),'sample_cards':[{'handle':c['handle'],'year':c['year'],'team':c['team_name'],'role':c['primary_role'],'flex':flex(c),'ovr':c['overall_rating'],'stats':c['stats'],'role_shares':c['role_shares'],'rounds':c['rounds_played']} for c in cards if c['handle'].lower() in {'aspas','demon1','leo','mako','f0rsaken','less','ethan','derke','cauanzin'}]}
     # Hash the actual derived data, not just the raw database: old rating-version saves
     # and different export configurations must not silently reuse a data version.
     fingerprint = json.dumps({'source_sha256':source_hash,'schema_version':1,

@@ -1,0 +1,42 @@
+{
+  "dataVersion": "bd31279af6048627",
+  "definitions": 18,
+  "obtainable": 483,
+  "eligible": 483,
+  "witnesses": {
+    "oldSchool": {
+      "duelist": "champions-2021:2593:5022",
+      "initiator": "champions-2021:420:659",
+      "controller": "champions-2021:198:4462",
+      "sentinel": "champions-2021:6199:2335",
+      "flex": "champions-2021:2593:1369"
+    },
+    "acrossEras": {
+      "duelist": "champions-2022:2359:8549",
+      "initiator": "champions-2023:2593:1380",
+      "controller": "champions-2026:120:3880",
+      "sentinel": "champions-2021:6199:2335",
+      "flex": "champions-2024:2:9"
+    },
+    "internationalSquad": {
+      "duelist": "champions-2022:2359:8549",
+      "initiator": "champions-2022:628:384",
+      "controller": "champions-2022:6961:683",
+      "sentinel": "champions-2022:8127:881",
+      "flex": "champions-2023:5248:26171"
+    },
+    "teamLoyalty": {
+      "duelist": "champions-2021:198:804",
+      "initiator": "champions-2021:198:485",
+      "controller": "champions-2021:198:4462",
+      "sentinel": "champions-2021:198:771",
+      "flex": "champions-2021:198:488"
+    }
+  },
+  "omitted": [
+    "Regional Pride",
+    "Global All-Stars"
+  ],
+  "reason": "Prepared cards and teams have no VCT region metadata. No regions inferred.",
+  "performanceFeasibility": "Every collectible card has a legal roster with positive win probability against the minimum final opponent power; 3–0 and 3–2 finals and group-loss qualification are supported by the unchanged engine. MVP contributor weights are positive for every roster card. Streaks and cumulative awards have no cap. Composition witnesses use prepared cards; unit predicate tests use explicitly synthetic terminal summaries, not claimed historical tournament outcomes."
+}

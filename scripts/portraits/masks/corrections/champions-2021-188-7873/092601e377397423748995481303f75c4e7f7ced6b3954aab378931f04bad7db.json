@@ -1,0 +1,38 @@
+{
+  "base": "automatic",
+  "version": 1,
+  "card_id": "champions-2021:188:7873",
+  "source_sha256": "adceb77b2aa4495c652b65562b1cab8a8ec468d8a67ffcdb9e48f62048c16b67",
+  "size": [
+    1024,
+    683
+  ],
+  "operations": [
+    {
+      "tool": "brush",
+      "action": "erase",
+      "points": [
+        [
+          0.50048828125,
+          0.5
+        ]
+      ],
+      "radius": 0.021961932650073207,
+      "hardness": 1,
+      "opacity": 1
+    },
+    {
+      "tool": "brush",
+      "action": "restore",
+      "points": [
+        [
+          0.50048828125,
+          0.5
+        ]
+      ],
+      "radius": 0.021961932650073207,
+      "hardness": 1,
+      "opacity": 1
+    }
+  ]
+}

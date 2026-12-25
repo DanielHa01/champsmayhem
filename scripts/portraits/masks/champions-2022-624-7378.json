@@ -1,0 +1,77 @@
+{
+  "source_sha256": "a7b456a1893b5758b655e0987a2c389a685351956d8ff7782d4052d16e627725",
+  "base_model": "birefnet-portrait",
+  "base_mask_sha256": "d0505cfcfca1eb0526d70ccff193dfa0ae1c5efc14fe1a178daa7b2ab8c14f8f",
+  "donor_model": "u2net_human_seg",
+  "donor_weights": "01eb6a29a5c4d8edb30b56adad9bb3a2a0535338e480724a213e0acfd2d1c73c",
+  "donor_mask_sha256": "18d2f2a7f1a4028f961f33540eb02f0a05f6add5c389b8bd0afc32a367a46b1c",
+  "donor_region": [
+    [
+      0.615,
+      0.2
+    ],
+    [
+      1,
+      0.2
+    ],
+    [
+      1,
+      0.65
+    ],
+    [
+      0.7,
+      0.65
+    ],
+    [
+      0.6,
+      0.5
+    ],
+    [
+      0.6,
+      0.35
+    ],
+    [
+      0.615,
+      0.3
+    ]
+  ],
+  "chair_exclusion": [
+    [
+      0.425,
+      0.425
+    ],
+    [
+      0.438,
+      0.435
+    ],
+    [
+      0.448,
+      0.455
+    ],
+    [
+      0.468,
+      0.475
+    ],
+    [
+      0.478,
+      0.485
+    ],
+    [
+      0.462,
+      0.5
+    ],
+    [
+      0.452,
+      0.525
+    ],
+    [
+      0.44,
+      0.57
+    ],
+    [
+      0.42,
+      0.57
+    ]
+  ],
+  "notes": "Use the human mask only behind the raised hand; retain the portrait model on the worn headset. Remove observed white chair triangle below the left jaw. No RGB edits or invented anatomy."
+}

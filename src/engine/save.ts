@@ -94,6 +94,8 @@ export function validateSave(input: unknown, data: GameData): RunState {
   const legacyCount = state.legacySeriesCount ?? 0;
   assert(Number.isInteger(legacyCount) && legacyCount >= 0 && legacyCount <= state.history.length + Number(!!state.currentSeries), 'Invalid legacy series prefix.');
   assert(state.recap === undefined || typeof state.recap === 'boolean', 'Invalid recap state.');
+  assert(state.autoPlay === undefined || typeof state.autoPlay === 'boolean', 'Invalid auto play preference.');
+  assert(state.screen !== 'draft' || !state.autoPlay, 'Auto play is unavailable during the draft.');
   assert(state.pendingOpponent === undefined || state.pendingOpponent === null || isObject(state.pendingOpponent), 'Invalid opponent preview.');
   if (state.recap) assert(state.screen === 'tournament' && state.history.length > 0 && !state.currentSeries && !state.pendingOpponent && state.revealed === 0 && state.error === null, 'Invalid series recap.');
   if (state.pendingOpponent) assert(state.screen === 'tournament' && state.status === 'active' && !state.currentSeries && !state.recap && state.revealed === 0 && state.error === null, 'Invalid opponent preview state.');

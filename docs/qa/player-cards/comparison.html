@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champs Mayhem — player card comparisons</title>
+<style>
+body{margin:0;padding:24px;background:#101416;color:#eeeae2;font:15px Arial,sans-serif}h1{font-size:24px}label{display:inline-block;margin:0 16px 20px 0}select{display:block;margin-top:8px;padding:8px;background:#202629;color:inherit;border:1px solid #52685e}main{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}figure{margin:0;min-width:0}figcaption{margin-bottom:10px}img{display:block;width:100%;height:auto}a{color:#a5d5b2}@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+<h1>Player card visual comparisons</h1>
+<p>Same historical cards, deterministic runs and viewport sizes. “Representative roster” is a presentation fixture using real historical cards. <a href="README.md">Implementation and verification report</a>.</p>
+<label>Screen<select id="screen">
+<option value="draft-selection">Gambit 2021 player selection</option>
+<option value="team-overview">Historical team overview</option>
+<option value="partial-roster">Partially drafted Your Team</option>
+<option value="review-mixed">Completed Your Team</option>
+<option value="live-semifinal">Live semifinal</option>
+<option value="live-final">Live BO5 Grand Final</option>
+<option value="journey">Expanded tournament journey</option>
+<option value="champion">Champion result with MVP</option>
+<option value="review-placeholders">Five missing portraits</option>
+<option value="representative-roster">leaf / crashies / nAts + two missing portraits</option>
+</select></label>
+<label>Viewport<select id="viewport"><option value="1440">1440 × 900</option><option value="1920">1920 × 1080</option><option value="1280">1280 × 720</option><option value="768">768 × 1024</option><option value="360">360 × 800</option></select></label>
+<main><figure><figcaption>Before · full source canvas</figcaption><a id="before-link"><img id="before" alt="Before redesign"></a></figure><figure><figcaption>After · subject-aware portrait viewport</figcaption><a id="after-link"><img id="after" alt="After redesign"></a></figure></main>
+<script>
+const screenSelect=document.getElementById('screen'), viewport=document.getElementById('viewport');
+function update(){for(const phase of ['before','after']){const path=`portrait-${phase}/${screenSelect.value}-${viewport.value}.png`;document.getElementById(phase).src=path;document.getElementById(`${phase}-link`).href=path;document.getElementById(phase).alt=`${phase}: ${screenSelect.selectedOptions[0].text}, ${viewport.selectedOptions[0].text}`;}}
+screenSelect.addEventListener('change',update);viewport.addEventListener('change',update);update();
+</script>
+</html>

@@ -1,0 +1,1809 @@
+{
+  "champions-2021:4894:783": {
+    "source": "2021/Keyd Stars/murizz.jpg",
+    "notes": "Filename alias is explicit. The large monitor and cup obscure the player; keep this extraction as review-only without invented torso.",
+    "needs_attention": true,
+    "warnings": [
+      "large_foreground_monitor_and_cup_retained_by_segmentation"
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2021-4894-783/2a29cc2ea4a02e0a1041a2f551d1dd28baa6e65cd17403a13a96fb8cb34bf370.json"
+  },
+  "champions-2021:2406:8872": {
+    "subject_point": [
+      0.72,
+      0.24
+    ],
+    "crop": [
+      0.05,
+      0,
+      0.82,
+      1
+    ],
+    "notes": "Select mazin explicitly; exclude background spectators on right. Point is in the cropped-image coordinate system."
+  },
+  "champions-2021:427:263": {
+    "crop": [
+      0.13,
+      0.04,
+      0.91,
+      0.9
+    ],
+    "notes": "Exclude partial teammate limbs and shoes at source edges; retain authentic seated body.",
+    "exclude_polygons": [
+      [
+        [
+          0.76,
+          0.23
+        ],
+        [
+          1,
+          0.23
+        ],
+        [
+          1,
+          0.43
+        ],
+        [
+          0.76,
+          0.43
+        ],
+        [
+          0.76,
+          0.4
+        ],
+        [
+          0.725,
+          0.4
+        ],
+        [
+          0.725,
+          0.34
+        ]
+      ]
+    ],
+    "warnings": [
+      "background_teammate_shoe_manually_excluded"
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2021-427-263/ad5f5e922af1fe4198b1d14c0162e0626e1f272f7af0aafab16fb087f2bf2ea9.json"
+  },
+  "champions-2021:682:457": {
+    "needs_attention": true,
+    "warnings": [
+      "bottle_and_freestanding_microphone_occlude_jersey"
+    ],
+    "notes": "Neither evaluated model separates the bottle and desk microphone reliably. Do not invent hidden jersey; exclude this preview from usable assets."
+  },
+  "champions-2021:427:261": {
+    "needs_attention": true,
+    "warnings": [
+      "foreground_cup_and_monitor_occlusion"
+    ],
+    "notes": "Cup overlaps torso and monitor hides arm; keep review preview, never fabricate missing body."
+  },
+  "champions-2021:277:1046": {
+    "scale": 0.93,
+    "offset_x": -0.06,
+    "notes": "Tilted pose shifts torso right of face; move subject slightly left and reduce scale to retain more hands/jersey.",
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2021-277-1046/f4eea86f36267d69b81319fd501c92a28ef513a7eeedc44026a818a77fc97be5.json"
+  },
+  "champions-2021:2406:1711": {
+    "framing": "closeup",
+    "needs_attention": true,
+    "warnings": [
+      "source_lacks_torso_for_consistent_upper_body_frame"
+    ],
+    "notes": "Tight authentic crop cannot supply shoulders or torso; keep limited-source preview without reconstruction."
+  },
+  "champions-2021:277:2489": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0.51
+        ],
+        [
+          0.36,
+          0.51
+        ],
+        [
+          0.37,
+          0.55
+        ],
+        [
+          0.39,
+          0.58
+        ],
+        [
+          0.385,
+          0.64
+        ],
+        [
+          0.37,
+          0.75
+        ],
+        [
+          0.36,
+          0.9
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0.6370189705873147,
+          0.3300991456121461
+        ],
+        [
+          0.7325996731489133,
+          0.3300991456121461
+        ],
+        [
+          0.7325996731489133,
+          0.4650366080520499
+        ],
+        [
+          0.6716904019086789,
+          0.4650366080520499
+        ],
+        [
+          0.651074956258138,
+          0.43505050528762684
+        ],
+        [
+          0.637956036298703,
+          0.40506440252320375
+        ],
+        [
+          0.6313965763189854,
+          0.35841935377854567
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_edge_manually_excluded"
+    ],
+    "notes": "Remove chair wing below left armpit. Preserve raised arm, worn headset, mic and jersey."
+  },
+  "champions-2021:2355:1294": {
+    "needs_attention": true,
+    "warnings": [
+      "monitor_occlusion_leaves_fragmented_arm_and_truncated_torso"
+    ],
+    "notes": "Subject extraction removes monitor but cannot recover the hidden torso. Keep as review-only."
+  },
+  "champions-2021:2355:2462": {
+    "needs_attention": true,
+    "warnings": [
+      "foreground_stage_equipment_overlaps_lower_torso"
+    ],
+    "notes": "Extracted subject retains foreground stage device across lower torso; do not reconstruct jersey behind it."
+  },
+  "champions-2021:2406:725": {
+    "exclude_polygons": [
+      [
+        [
+          0.57,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.88,
+          1
+        ],
+        [
+          0.82,
+          0.78
+        ],
+        [
+          0.76,
+          0.6
+        ],
+        [
+          0.71,
+          0.49
+        ],
+        [
+          0.65,
+          0.43
+        ],
+        [
+          0.56,
+          0.426
+        ],
+        [
+          0.565,
+          0.36
+        ],
+        [
+          0.565,
+          0.23
+        ],
+        [
+          0.548,
+          0.16
+        ],
+        [
+          0.54,
+          0.1
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_back_manually_excluded"
+    ],
+    "notes": "Trace the visible headset/shoulder boundary to remove Secretlab chair; preserve worn headset and mic."
+  },
+  "champions-2021:6199:2333": {
+    "alpha_floor": 0.30196078431372547,
+    "warnings": [
+      "uniform_source_alpha_floor_removed"
+    ],
+    "notes": "Source background is RGB black at alpha 77, not clear. Remap the measured alpha floor to zero and preserve original foreground mask and RGB."
+  },
+  "champions-2021:420:727": {
+    "crop": [
+      0.35,
+      0.16,
+      0.7,
+      1
+    ],
+    "framing": "upper_body_crop",
+    "warnings": [
+      "wide_raised_gesture_outside_portrait_crop"
+    ],
+    "notes": "Crop to upper body so tiny disconnected fist fragments do not remain in top corners. Do not alter face or reconstruct arms."
+  },
+  "champions-2021:427:881": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0.33,
+          0
+        ],
+        [
+          0.33,
+          0.22
+        ],
+        [
+          0.35,
+          0.35
+        ],
+        [
+          0.355,
+          0.4
+        ],
+        [
+          0.337,
+          0.44
+        ],
+        [
+          0.32,
+          0.5
+        ],
+        [
+          0.315,
+          0.59
+        ],
+        [
+          0.33,
+          0.66
+        ],
+        [
+          0.365,
+          0.73
+        ],
+        [
+          0.385,
+          0.8
+        ],
+        [
+          0.395,
+          0.87
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_wing_manually_excluded"
+    ],
+    "notes": "Remove chair along visible shoulder and upper-arm boundary; preserve raised hand and authentic stage lighting."
+  },
+  "champions-2021:6199:10782": {
+    "needs_attention": true,
+    "warnings": [
+      "blurred_foreground_device_and_obstructed_lower_torso"
+    ],
+    "notes": "Worn headset and raised hand are preserved, but a blurred foreground device remains at the lower edge; review-only rather than reconstructing body.",
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2021-6199-10782/508d6f8d9081ca546c5e8fd09273ce21a1d195007e22a18464201536dca815e2.json"
+  },
+  "champions-2022:2355:2610": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2022:2359:3828": {
+    "source": "2022/LEVIATÁN/Tacollila.png"
+  },
+  "champions-2022:2406:8873": {
+    "subject_point": [
+      0.46,
+      0.38
+    ],
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0.275
+        ],
+        [
+          0.25,
+          0.275
+        ],
+        [
+          0.255,
+          0.4
+        ],
+        [
+          0.28,
+          0.5
+        ],
+        [
+          0.32,
+          0.57
+        ],
+        [
+          0.35,
+          0.67
+        ],
+        [
+          0.37,
+          0.83
+        ],
+        [
+          0.41,
+          0.95
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_excluded_visible_body_only"
+    ],
+    "disable_auto_crop": true,
+    "model": "u2net_human_seg",
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-2406-8873/ff243b616622a0ad9afc418dd645f20741163554c1c327cbd7227e6bda2c452b.json"
+  },
+  "champions-2022:2593:9810": {
+    "subject_point": [
+      0.54,
+      0.5
+    ]
+  },
+  "champions-2022:5448:424": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2022:5448:6668": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2022:7397:3342": {
+    "subject_point": [
+      0.44,
+      0.28
+    ]
+  },
+  "champions-2022:7397:4382": {
+    "subject_point": [
+      0.51,
+      0.25
+    ],
+    "exclude_polygons": [
+      [
+        [
+          0.31,
+          0.38
+        ],
+        [
+          0.39,
+          0.38
+        ],
+        [
+          0.39,
+          0.445
+        ],
+        [
+          0.34,
+          0.46
+        ],
+        [
+          0.31,
+          0.455
+        ]
+      ],
+      [
+        [
+          0.235531,
+          0.23645
+        ],
+        [
+          0.32714,
+          0.23645
+        ],
+        [
+          0.32714,
+          0.337267
+        ],
+        [
+          0.310974,
+          0.337267
+        ],
+        [
+          0.305585,
+          0.3162
+        ],
+        [
+          0.29373,
+          0.3162
+        ],
+        [
+          0.278641,
+          0.301153
+        ],
+        [
+          0.235531,
+          0.301153
+        ]
+      ],
+      [
+        [
+          0.330373,
+          0.424541
+        ],
+        [
+          0.424138,
+          0.424541
+        ],
+        [
+          0.424138,
+          0.466673
+        ],
+        [
+          0.402583,
+          0.48172
+        ],
+        [
+          0.354084,
+          0.487739
+        ],
+        [
+          0.328218,
+          0.480215
+        ]
+      ]
+    ],
+    "warnings": [
+      "background_teammate_fragments_excluded"
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-7397-4382/65c60c562e75918f499be1f596bf419b51efbad79787ee44a139961627c6824a.json"
+  },
+  "champions-2022:2355:7603": {
+    "exclude_polygons": [
+      [
+        [
+          0.575,
+          0.365
+        ],
+        [
+          1,
+          0.29
+        ],
+        [
+          1,
+          0.74
+        ],
+        [
+          0.59,
+          0.78
+        ],
+        [
+          0.565,
+          0.68
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0.39,
+          0
+        ],
+        [
+          0.355,
+          0.07
+        ],
+        [
+          0.345,
+          0.15
+        ],
+        [
+          0.315,
+          0.22
+        ],
+        [
+          0.315,
+          0.33
+        ],
+        [
+          0.35,
+          0.38
+        ],
+        [
+          0.3,
+          0.39
+        ],
+        [
+          0.23,
+          0.45
+        ],
+        [
+          0.19,
+          0.53
+        ],
+        [
+          0,
+          0.53
+        ]
+      ]
+    ],
+    "warnings": [
+      "monitor_and_chair_excluded_no_hidden_torso_reconstruction",
+      "low_resolution_headset_chair_boundary"
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-2355-7603/4d72c23438a77b6c97b4ab2929a07f4b375aa8d1e1853c30eabf5339bc3dcde9.json"
+  },
+  "champions-2022:2406:725": {
+    "exclude_polygons": [
+      [
+        [
+          0.337,
+          0.69
+        ],
+        [
+          1,
+          0.645
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.3,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "monitor_excluded_original_torso_obstructed"
+    ]
+  },
+  "champions-2022:2593:5022": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0.475,
+          0
+        ],
+        [
+          0.474,
+          0.2
+        ],
+        [
+          0.455,
+          0.27
+        ],
+        [
+          0.458,
+          0.345
+        ],
+        [
+          0.43,
+          0.4
+        ],
+        [
+          0.37,
+          0.45
+        ],
+        [
+          0.325,
+          0.51
+        ],
+        [
+          0.28,
+          0.66
+        ],
+        [
+          0.26,
+          0.73
+        ],
+        [
+          0,
+          0.73
+        ]
+      ],
+      [
+        [
+          0.48,
+          0.795
+        ],
+        [
+          0.76,
+          0.795
+        ],
+        [
+          0.76,
+          1
+        ],
+        [
+          0.48,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_excluded_visible_body_only",
+      "foreground_cup_excluded_original_arm_occluded"
+    ]
+  },
+  "champions-2022:533:4004": {
+    "exclude_polygons": [
+      [
+        [
+          0.59,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          0.79,
+          0.7
+        ],
+        [
+          0.745,
+          0.64
+        ],
+        [
+          0.7,
+          0.6
+        ],
+        [
+          0.644,
+          0.58
+        ],
+        [
+          0.65,
+          0.49
+        ],
+        [
+          0.62,
+          0.43
+        ],
+        [
+          0.647,
+          0.35
+        ],
+        [
+          0.65,
+          0.24
+        ],
+        [
+          0.615,
+          0.15
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_excluded_visible_body_only"
+    ]
+  },
+  "champions-2022:474:92": {
+    "crop": [
+      0.385,
+      0,
+      0.6,
+      1
+    ],
+    "framing": "upper_body_crop",
+    "warnings": [
+      "wide_raised_gesture_outside_portrait_crop"
+    ],
+    "notes": "Portrait model preserves the source arms, but elbows exit the 4:5 canvas, leaving disconnected fists. Central upper-body crop follows the existing wide-gesture strategy; never reconstruct arms."
+  },
+  "champions-2022:624:7378": {
+    "exclude_polygons": [
+      [
+        [
+          0.55,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.16
+        ],
+        [
+          0.6,
+          0.16
+        ],
+        [
+          0.58,
+          0.12
+        ],
+        [
+          0.56,
+          0.09
+        ],
+        [
+          0.55,
+          0.07
+        ]
+      ],
+      [
+        [
+          0.595,
+          0.14
+        ],
+        [
+          0.72,
+          0.14
+        ],
+        [
+          0.72,
+          0.215
+        ],
+        [
+          0.595,
+          0.215
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_removed_around_raised_hand_and_below_jaw"
+    ],
+    "mask": "scripts/portraits/masks/champions-2022-624-7378.png",
+    "notes": "Use the human mask only behind the raised hand; retain the portrait model on the worn headset. Remove observed white chair triangle below the left jaw. No RGB edits or invented anatomy.",
+    "mask_source_sha256": "a7b456a1893b5758b655e0987a2c389a685351956d8ff7782d4052d16e627725",
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-624-7378/3ce821225f9321111cc3fc03ee28d4b393988ca47bc165e4bb2fb6f2586c1db7.json"
+  },
+  "champions-2022:628:2858": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0.89
+        ],
+        [
+          0.24,
+          0.88
+        ],
+        [
+          0.4,
+          0.84
+        ],
+        [
+          0.75,
+          0.77
+        ],
+        [
+          1,
+          0.7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "foreground_monitor_excluded_original_torso_obstructed"
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-628-2858/097bbd45a175692088d540b76e1449912735adbe1848b848e683cb7226a751ad.json"
+  },
+  "champions-2022:8185:4462": {
+    "crop": [
+      0,
+      0,
+      1,
+      0.78
+    ],
+    "framing": "upper_body_crop",
+    "warnings": [
+      "foreground_desk_objects_outside_upper_body_crop"
+    ],
+    "notes": "Final review found desk fragments and mouse below the visible jersey. Crop below the available upper body, preserving both visible fists without filling hidden torso."
+  },
+  "champions-2022:5448:1395": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0.4557291666666667
+        ],
+        [
+          0.3229166666666667,
+          0.4557291666666667
+        ],
+        [
+          0.3333333333333333,
+          0.5078125
+        ],
+        [
+          0.3645833333333333,
+          0.546875
+        ],
+        [
+          0.390625,
+          0.5729166666666666
+        ],
+        [
+          0.4166666666666667,
+          0.5944010416666666
+        ],
+        [
+          0.4375,
+          0.6087239583333334
+        ],
+        [
+          0.4166666666666667,
+          0.609375
+        ],
+        [
+          0.4010416666666667,
+          0.6165364583333334
+        ],
+        [
+          0.3958333333333333,
+          0.6315104166666666
+        ],
+        [
+          0.396875,
+          0.6510416666666666
+        ],
+        [
+          0.40625,
+          0.6640625
+        ],
+        [
+          0.4270833333333333,
+          0.6705729166666666
+        ],
+        [
+          0.453125,
+          0.6705729166666666
+        ],
+        [
+          0.4322916666666667,
+          0.6868489583333334
+        ],
+        [
+          0.40625,
+          0.7096354166666666
+        ],
+        [
+          0.390625,
+          0.7421875
+        ],
+        [
+          0.375,
+          0.7747395833333334
+        ],
+        [
+          0.3541666666666667,
+          0.8203125
+        ],
+        [
+          0.3333333333333333,
+          0.87890625
+        ],
+        [
+          0.2864583333333333,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "chair_removed_at_visible_headset_and_jersey_boundary"
+    ],
+    "notes": "Remove observed white chair left of neck and jersey. Preserve worn headset, boom mic, face and original visible chest; do not reconstruct hidden body."
+  },
+  "champions-2022:1120:3017": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.25,
+          0.89
+        ],
+        [
+          0.4,
+          0.87
+        ],
+        [
+          0.52,
+          0.85
+        ],
+        [
+          0.65,
+          0.82
+        ],
+        [
+          0.78,
+          0.79
+        ],
+        [
+          1,
+          0.76
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "warnings": [
+      "blurred_foreground_monitor_removed_no_hidden_jersey_reconstruction"
+    ],
+    "notes": "Remove the blurred foreground monitor along the visible jersey boundary. Preserve pointing hands and existing chest pixels only."
+  },
+  "champions-2022:2593:114": {
+    "exclude_polygons": [
+      [
+        [
+          0.61,
+          0.64
+        ],
+        [
+          0.63,
+          0.7
+        ],
+        [
+          0.64,
+          0.76
+        ],
+        [
+          0.65,
+          0.82
+        ],
+        [
+          0.67,
+          0.9
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0.64
+        ]
+      ]
+    ],
+    "warnings": [
+      "freestanding_microphone_outside_visible_jersey_excluded"
+    ],
+    "notes": "Remove the freestanding microphone and boom outside the visible jersey boundary. Preserve worn headset and real shoulders; no jersey filling."
+  },
+  "champions-2022:2406:1711": {
+    "model": "u2net_human_seg",
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-2406-1711/555cf9b731d8dea467b572a87e4e2f29ed45c53db5b1a8d677b553b9c3579801.json"
+  },
+  "champions-2023:11328:11218": {
+    "subject_point": [
+      0.44,
+      0.4
+    ]
+  },
+  "champions-2023:11328:19530": {
+    "subject_point": [
+      0.5,
+      0.25
+    ]
+  },
+  "champions-2023:11328:7857": {
+    "subject_point": [
+      0.52,
+      0.35
+    ]
+  },
+  "champions-2023:2355:1294": {
+    "subject_point": [
+      0.68,
+      0.33
+    ]
+  },
+  "champions-2023:474:1427": {
+    "subject_point": [
+      0.52,
+      0.29
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-474-1427/809abc1f2b5c132e12d6d26f61976fbf68ae0552aa1bf3c24bafe8541fc599c5.json"
+  },
+  "champions-2023:474:312": {
+    "subject_point": [
+      0.69,
+      0.25
+    ],
+    "crop": [
+      0.4,
+      0.33,
+      0.675,
+      1
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-474-312/272e320916e6cab14957487f5eb19e02ea74afdb7420254f244ffd54765c9ca7.json"
+  },
+  "champions-2023:4915:11": {
+    "crop": [
+      0,
+      0.1,
+      0.55,
+      0.86
+    ]
+  },
+  "champions-2023:5248:3993": {
+    "subject_point": [
+      0.65,
+      0.26
+    ]
+  },
+  "champions-2023:8185:488": {
+    "subject_point": [
+      0.5,
+      0.25
+    ],
+    "exclude_polygons": [
+      [
+        [
+          0.615,
+          0.18
+        ],
+        [
+          1,
+          0.18
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.695,
+          1
+        ],
+        [
+          0.695,
+          0.75
+        ],
+        [
+          0.69,
+          0.67
+        ],
+        [
+          0.67,
+          0.6
+        ],
+        [
+          0.64,
+          0.55
+        ],
+        [
+          0.6,
+          0.51
+        ],
+        [
+          0.585,
+          0.48
+        ],
+        [
+          0.585,
+          0.44
+        ],
+        [
+          0.6,
+          0.36
+        ],
+        [
+          0.61,
+          0.26
+        ]
+      ]
+    ]
+  },
+  "champions-2023:1120:4720": {
+    "exclude_polygons": [
+      [
+        [
+          0.31,
+          0.14
+        ],
+        [
+          0.49,
+          0.14
+        ],
+        [
+          0.49,
+          0.23
+        ],
+        [
+          0.48,
+          0.31
+        ],
+        [
+          0.44,
+          0.35
+        ],
+        [
+          0.4,
+          0.43
+        ],
+        [
+          0.35,
+          0.49
+        ],
+        [
+          0.29,
+          0.49
+        ]
+      ]
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-1120-4720/45f6d9b35df4c309f9930cc06b5415b5c2383270182c29555eb6d1f92e727225.json"
+  },
+  "champions-2023:1184:10125": {
+    "exclude_polygons": [
+      [
+        [
+          0.39,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.47
+        ],
+        [
+          0.73,
+          0.47
+        ],
+        [
+          0.68,
+          0.43
+        ],
+        [
+          0.64,
+          0.38
+        ],
+        [
+          0.57,
+          0.34
+        ],
+        [
+          0.525,
+          0.31
+        ],
+        [
+          0.518,
+          0.26
+        ],
+        [
+          0.507,
+          0.2
+        ],
+        [
+          0.49,
+          0.12
+        ],
+        [
+          0.47,
+          0.07
+        ],
+        [
+          0.44,
+          0.045
+        ],
+        [
+          0.4,
+          0.035
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0.37,
+          0
+        ],
+        [
+          0.37,
+          0.03
+        ],
+        [
+          0.34,
+          0.04
+        ],
+        [
+          0.32,
+          0.06
+        ],
+        [
+          0.307,
+          0.1
+        ],
+        [
+          0.295,
+          0.16
+        ],
+        [
+          0.295,
+          0.23
+        ],
+        [
+          0.295,
+          0.29
+        ],
+        [
+          0.295,
+          0.34
+        ],
+        [
+          0.305,
+          0.38
+        ],
+        [
+          0.32,
+          0.41
+        ],
+        [
+          0.338,
+          0.45
+        ],
+        [
+          0.342,
+          0.49
+        ],
+        [
+          0.345,
+          0.53
+        ],
+        [
+          0.32,
+          0.58
+        ],
+        [
+          0.28,
+          0.62
+        ],
+        [
+          0,
+          0.62
+        ]
+      ]
+    ]
+  },
+  "champions-2023:14:5129": {
+    "exclude_polygons": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0.47,
+          0
+        ],
+        [
+          0.47,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  "champions-2023:624:9800": {
+    "exclude_polygons": [
+      [
+        [
+          0.2,
+          0.1
+        ],
+        [
+          0.38,
+          0.1
+        ],
+        [
+          0.36,
+          0.16
+        ],
+        [
+          0.345,
+          0.25
+        ],
+        [
+          0.35,
+          0.36
+        ],
+        [
+          0.37,
+          0.43
+        ],
+        [
+          0.35,
+          0.45
+        ],
+        [
+          0.24,
+          0.32
+        ]
+      ],
+      [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.29,
+          0.62
+        ],
+        [
+          0.31,
+          0.7
+        ],
+        [
+          0.33,
+          0.8
+        ],
+        [
+          0.36,
+          0.9
+        ],
+        [
+          0.385,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-624-9800/4971f81af43ea716751c5b770e80868d70be8181246f90f5942545f47e4e6625.json"
+  },
+  "champions-2023:1034:817": {
+    "crop": [
+      0,
+      0,
+      0.7,
+      1
+    ]
+  },
+  "champions-2023:2304:10": {},
+  "champions-2023:2593:438": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-2593-438/c75f218ed397bb4adcdc81b61b55c8044459827bbcbc98125ecee5bb1e7ed3bb.json"
+  },
+  "champions-2022:2593:438": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-2593-438/a274c2f42e3b7a8db156941c9c38d9d8b1b093f7211232db49dece1f9e5c3188.json"
+  },
+  "champions-2022:624:9800": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-624-9800/c94ebec94678f013c822b32734fd8f34e8dcd94a7e237a8fe75c9600716c9c3a.json"
+  },
+  "champions-2022:8185:485": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-8185-485/d87b6aabed5757260ec1a621c4ec693517fda774a46649f6ad512a4705ae416d.json"
+  },
+  "champions-2022:8185:772": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-8185-772/5039754622131dc277b03960f6a1c80924f99d650ac095d3e8d2588e3b71f786.json"
+  },
+  "champions-2022:120:3880": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-120-3880/cdc2786f719631d5ffdf16eddabc609771bf6b9ba5ad8d1dcdeef9981303b081.json"
+  },
+  "champions-2022:2355:2468": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-2355-2468/8630d9af14e45d337f5eb0920a78dd17aef6d1e32501d0d34ef565034146e2ad.json"
+  },
+  "champions-2021:188:7873": {
+    "mode": "automatic"
+  },
+  "champions-2023:14:2489": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-14-2489/f5a49eac4b83f5de570b6e548d918cf3a2610c0152c36951fabdabb2d1dd3f28.json"
+  },
+  "champions-2023:2593:1380": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-2593-1380/e1c0b851ea7c1f06422a6bf99d52f1f8a83e45b2e765bcf2ce9331c9043d2159.json"
+  },
+  "champions-2023:474:101": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-474-101/d54360a91363b20c20e194cf13d34c664318dde0e0dd11c1f15616e965d50891.json"
+  },
+  "champions-2023:5248:11225": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-5248-11225/38d32894b44e0f94f468e76cf3b738c33d7d619c59d84827a57e9ca98853829f.json"
+  },
+  "champions-2023:5248:604": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2023-5248-604/2efdb87ea30bbc36d034ce5ba723b8ba263a8fae8ac7fcaca771f88133052a9e.json"
+  },
+  "champions-2022:1120:15559": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2022-1120-15559/a73a321f674969f1140c0689b3287b7086b9b0d2bc13a5c104cea0a612c3d91a.json"
+  },
+  "champions-2024:1001:1144": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:1001:21328": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:1184:6510": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:2059:312": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:2355:24007": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:2359:1818": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:2593:458": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:2593:9810": {
+    "alpha_floor": 0.30196078431372547
+  },
+  "champions-2024:1120:3520": {
+    "subject_point": [
+      0.51,
+      0.225
+    ]
+  },
+  "champions-2024:11328:3028": {
+    "subject_point": [
+      0.5,
+      0.36
+    ]
+  },
+  "champions-2024:11328:37489": {
+    "subject_point": [
+      0.45,
+      0.28
+    ]
+  },
+  "champions-2024:2059:11134": {
+    "face_box": [
+      0.411,
+      0.079,
+      0.535,
+      0.246
+    ]
+  },
+  "champions-2024:8185:4678": {
+    "subject_point": [
+      0.53,
+      0.25
+    ]
+  },
+  "champions-2024:8185:804": {
+    "subject_point": [
+      0.4,
+      0.29
+    ]
+  },
+  "champions-2024:1001:18350": {
+    "exclude_polygons": [
+      [
+        [
+          0.2715894868585732,
+          0.39473684210526316
+        ],
+        [
+          0.3166458072590738,
+          0.39473684210526316
+        ],
+        [
+          0.3191489361702128,
+          0.5023923444976076
+        ],
+        [
+          0.295369211514393,
+          0.5167464114832536
+        ]
+      ]
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2024-1001-18350/5ca70c562f5a89ba262220110d9018e894fba08d5bf5cbbb0fefbd5d6e99857a.json"
+  },
+  "champions-2024:1120:15559": {
+    "crop": [
+      0,
+      0.45,
+      1,
+      1
+    ],
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2024-1120-15559/020b5d475a6be822a697615f6ca2ef50012765108e952790523554e24db48b9a.json"
+  },
+  "champions-2024:2355:8673": {
+    "exclude_polygons": [
+      [
+        [
+          0.5887850467289719,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.5052631578947369
+        ],
+        [
+          0.7102803738317757,
+          0.5052631578947369
+        ],
+        [
+          0.6799065420560748,
+          0.42105263157894735
+        ],
+        [
+          0.6658878504672897,
+          0.28421052631578947
+        ],
+        [
+          0.6121495327102804,
+          0.19649122807017544
+        ],
+        [
+          0.5887850467289719,
+          0.12280701754385964
+        ]
+      ]
+    ]
+  },
+  "champions-2024:2355:1311": {
+    "exclude_polygons": [
+      [
+        [
+          0.675,
+          0.77
+        ],
+        [
+          1,
+          0.77
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.665,
+          1
+        ]
+      ]
+    ]
+  },
+  "champions-2024:12010:4774": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2024-12010-4774/5f57c5f696a6da9375573a1b8d3c421ce1ad08e3808871ad038c57d598b33bdf.json"
+  },
+  "champions-2024:2:729": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2024-2-729/2220bfae558b86fdbb3bdf03c707785a59b17934fae7cbf7245eb3f3cc567b51.json"
+  },
+  "champions-2025:1034:11118": {
+    "subject_point": [
+      0.51,
+      0.36
+    ],
+    "notes": "Explicitly select the foreground trophy holder after inspecting the source; the face at the right edge belongs to a background teammate."
+  },
+  "champions-2025:14419:34684": {
+    "subject_point": [
+      0.49,
+      0.33
+    ],
+    "notes": "Explicitly select the foreground subject in the black cap after inspecting the source; a second person is visible behind him."
+  },
+  "champions-2025:14419:6959": {
+    "subject_point": [
+      0.52,
+      0.32
+    ],
+    "notes": "Explicitly select the foreground subject with glasses after inspecting the source; a second person is visible behind him on the right."
+  },
+  "champions-2025:2593:1369": {
+    "subject_point": [
+      0.51,
+      0.23
+    ],
+    "notes": "Explicitly select the foreground orange-shirted subject after inspecting the source. The supplied low-resolution result graphic includes other people and cuts off the lower torso; retain only authentic available pixels."
+  },
+  "champions-2025:878:24895": {
+    "subject_point": [
+      0.51,
+      0.4
+    ],
+    "notes": "Select the photographed foreground subject with headset; the result graphic also contains an illustrated agent face. Explicit source selection after visual inspection."
+  },
+  "champions-2025:878:4866": {
+    "subject_point": [
+      0.54,
+      0.25
+    ],
+    "notes": "Select the foreground subject waving at the camera; other people are visible behind him. Explicit source selection after visual inspection."
+  },
+  "champions-2025:878:8497": {
+    "subject_point": [
+      0.47,
+      0.27
+    ],
+    "notes": "Select the foreground seated subject with raised left arm; another seated person is visible behind him. Explicit source selection after visual inspection."
+  },
+  "champions-2025:1001:21328": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-1001-21328/bb5c4db0f4ccc9d9e510eecd1b61c865d5e18fb82be9a78ff0720ab9e332c5d6.json"
+  },
+  "champions-2025:1034:11225": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-1034-11225/07e53606ea7436940b5a4932e3d8993008c94033809293ab2dfc6413408b21f2.json"
+  },
+  "champions-2025:1034:2172": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-1034-2172/d4972df3ff20304d66748135ca13c1d4b2af2f7c161bbdf53e44963f13fb775c.json"
+  },
+  "champions-2025:2593:4": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-2593-4/114c070d2698bedd6268d737410500183420af6aedc0d13c141623c4e1b0eb23.json"
+  },
+  "champions-2025:2593:9810": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-2593-9810/5f83af4e677dd4b7e5fd524917466c25f7f03bf857dc729db56e0f6299e5ecb6.json"
+  },
+  "champions-2025:8185:4678": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2025-8185-4678/dd2e31e7159916ad24166b66cdd4104e64f6710b7fc294982ddac7b1e74cf82c.json"
+  },
+  "champions-2026:1034:11225": {
+    "subject_point": [
+      0.5,
+      0.26
+    ],
+    "notes": "Foreground subject in supplied Ethan photo; background audience faces excluded from framing selection."
+  },
+  "champions-2026:1034:5132": {
+    "subject_point": [
+      0.45,
+      0.24
+    ],
+    "notes": "Foreground subject in supplied mada photo; background passerby excluded from framing selection."
+  },
+  "champions-2026:1184:5568": {
+    "subject_point": [
+      0.52,
+      0.27
+    ],
+    "notes": "Foreground subject in supplied sociablEE photo; background spectators excluded from framing selection."
+  },
+  "champions-2026:2059:458": {
+    "subject_point": [
+      0.43,
+      0.16
+    ],
+    "notes": "Foreground subject in supplied Chronicle photo; background staff faces excluded from framing selection."
+  },
+  "champions-2026:8877:2858": {
+    "subject_point": [
+      0.46,
+      0.19
+    ],
+    "notes": "Trophy-holding subject in supplied SUYGETSU photo. Crop supplies a head/shoulder reference below the raised trophy without cropping full-source export pixels. Source-bound erase polygons remove other people outside the player silhouette; visible player and raised trophy retained without reconstruction.",
+    "crop": [
+      0.24,
+      0.41,
+      0.76,
+      1
+    ],
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2026-8877-2858/174f0d716456a77aef6472925f456d994f93edf70291151a9b1c97d2965ccd7b.json",
+    "mode": "manual-mask"
+  },
+  "champions-2026:11058:2170": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2026-11058-2170/bb1ee7b74b269700d196b586bbd0c5f14873355679f77e64e2e6056860e59c5c.json"
+  },
+  "champions-2026:1184:39357": {
+    "mode": "manual-mask",
+    "mask_corrections": "scripts/portraits/masks/corrections/champions-2026-1184-39357/958f0db60d8857cae85b8aa40d338d7343b0416d547b1a8f23af486708030300.json"
+  }
+}

@@ -2,7 +2,7 @@
 
 **Version:** 1.3  
 **Date:** 2026-12-03  
-**Status:** Game requirements and stack finalized; implementation and QA pending.
+**Status:** Playable implementation with the authorized pre-release extension; automated verification recorded in `docs/qa/pre-release.md`.
 
 **Agent contract:** `AGENTS.md` is the execution and verification contract for this specification. Do not expand scope or change locked decisions without owner approval.
 
@@ -71,7 +71,7 @@ A player's primary role is fixed for that historical card. Flex is a game-specif
 2. Reveal three distinct historical **team versions** sampled uniformly from eligible versions. A team version is a team at one Champions edition. An offered team must have at least one legal pick that preserves a path to filling all remaining slots.
 3. Each team card shows its entire participating roster, event year, player handles, primary roles and Flex badges. Grey out every unavailable player name/role (do not remove their row from the team preview). Include a lock icon and a short reason: role filled, Flex filled, already drafted, insufficient data or would block completion. Show an eligible-player count. Greyed rows are non-interactive; use a text label as well as color.
 4. Clicking a team opens its player selection screen. Show only players with at least one legal slot, and only legal slot options. Unavailable players do not appear on this screen. Returning to team selection before confirmation is free. Ratings are hidden until roster review by default.
-5. If one slot is legal, auto-select that slot and show it before confirmation. If both primary and Flex are legal, ask which slot to fill (no default commitment). Confirming locks that slot and player, advances exactly one round and regenerates offers. The same stable `player_id` cannot be selected again from any year or team.
+5. If one slot is legal, auto-select that slot and show it before confirmation. If both primary and Flex are legal, auto-select the primary role while allowing the user to choose Flex before confirmation (owner update, 2026-12-17). A primary role that would block roster completion is not legal; select Flex when it is the only legal slot. Confirming locks that slot and player, advances exactly one round and regenerates offers. The same stable `player_id` cannot be selected again from any year or team.
 6. Reroll replaces all current offers, costs one shared reroll, and never changes locked slots. If at least three alternative eligible versions exist, exclude all current offers; otherwise prefer alternatives and allow overlap to fill the remaining offers. Disable reroll if no different offer set is possible. No reroll after the fifth pick.
 7. When all five slots are filled, reveal historical ratings and overall power. Start tournament only from a valid complete roster.
 
@@ -368,7 +368,7 @@ Persist one versioned object containing seed/RNG state, engine/data versions, cu
 | D3 | Reroll changes offers when alternatives exist, costs exactly 1, preserves locked slots, cannot go below zero; no-op reroll is disabled. |
 | D4 | All five required slots filled transitions to review; no edits; incomplete or invalid roster cannot start tournament. |
 | D5 | Once Duelist is locked, non-Flex Duelists are grey in team previews and absent in the player picker. The same rule applies to every core slot. |
-| D6 | Flex-qualified Duelist can fill open Flex after Duelist is locked; cannot fill it when Flex is locked. A Flex-qualified card with both slots open offers a slot choice. |
+| D6 | Flex-qualified Duelist can fill open Flex after Duelist is locked; cannot fill it when Flex is locked. A Flex-qualified card with both slots legal defaults to the primary role and allows a Flex override before locking. |
 | D7 | The last usable Flex candidate cannot be consumed by a core pick that makes completion impossible. Matching deduplicates stable IDs across years. |
 | D8 | All unavailable names remain visible, greyed and labeled in team cards; none appear in the player picker; keyboard navigation skips unavailable rows. |
 | R1 | Flex eligibility uses >=20% on two roles and >=80% known usage; multiple agents within one role do not qualify. OVR is unchanged between eligible slots. |
@@ -405,4 +405,36 @@ Persist one versioned object containing seed/RNG state, engine/data versions, cu
 
 ### Deferred features
 
-Daily seed, result-image sharing, full lower bracket, map pool/vetoes, player comparison, optional rating visibility, accounts and leaderboards. Do not add these before a playable MVP.
+Daily seed, full lower bracket, manual map vetoes, player comparison, accounts and leaderboards. Result images and debug-only rating visibility are covered by the authorized pre-release extension below. Do not add these before a playable MVP.
+
+## 12. Pre-release experience extension — 2026-12-23
+
+The owner's pre-release feature brief authorizes this extension and supersedes the older deferred image-sharing scope and default rating visibility. It does **not** change the existing outcome-first v1.7 simulation, calibrated win probabilities, frozen broadcast, drafting, exact power calculations or champion MVP rules. Keep all ratings and powers hidden except through the existing debug context. No authentication, service, database or deployment is added.
+
+### Presentation and settings
+
+- Settings schema 2 (`cm:settings`) stores Normal / Fast / Very Fast / Instant, sound enablement, volume and tutorial dismissal. Schema 1 preferences upgrade with safe defaults. Existing run-save schema and v1.6 migration remain unchanged.
+- Normal retains 150 ms group/QF and 600 ms SF/final round reveals. Fast halves and Very Fast quarters these timings. Instant reveals the existing series. Recap/preview transitions retain their existing behavior; only a run explicitly started with Auto play starts subsequent series automatically.
+- One centralized audio manager synthesizes original quiet oscillator cues for picks, rerolls, draft completion, match start, maps, series, championship, MVP and achievements. Default sound is off. Audio initializes on interaction, deduplicates event keys, limits overlapping voices and stops on navigation/restart. No round/commentary sounds, copyrighted recordings or external audio requests.
+- New users receive an optional four-step contextual draft tutorial: roster, five roles, shared rerolls and tournament ladder. Next/Back/Skip never mutate the draft. Dismissal/completion persists; How to Play and Settings can replay it. Existing saved users skip automatic onboarding.
+
+### Completed runs, achievements and Hall of Fame
+
+- Independent progression schema 2 (`cm:progress`) archives full terminal runs with canonical deterministic IDs, completion/recording timestamps and estimated-date flags. Native gzip reduces LocalStorage use without losing frozen scores, actors or commentary. Plain schema 1/2 JSON archives remain importable/exportable. The active game continues using its existing engine save key.
+- Completed runs are processed once. Imported runs are validated against the existing engine/dataset save validator before a whole import is merged. Duplicate imports/refreshes do not count again. Deletion rebuilds collection and achievement credit from retained history; deleting the displayed completed run also retires its active-save copy so refresh cannot resurrect it. Storage failures preserve the previous stored archive and show an error.
+- Backfill the recoverable completed active save and imported completed history. Older versions did not retain an archive of previous tournaments, so unavailable runs cannot be reconstructed. Unknown historical dates display as **Recorded**, never invented completion dates.
+- Eighteen achievements cover Tournament, Drafting, Player Collection and Special Challenges. Definitions (ID/name/description/icon/category/condition/target) are separate from evaluation. Unlock timestamps and associated run IDs derive from the archived completion entries. Group newly earned awards in one non-blocking notification and show awards earned in that run on results. Never award victory achievements for losses.
+- Regional Pride and Global All-Stars are omitted: prepared cards/teams have no VCT region metadata. No region is inferred. The current audit finds 483 obtainable cards and legal, winnable roster witnesses for 2021-only, five-year, five-organization and organization-loyalty challenges. Talent Scout counts unique cards in **completed** runs; Champion Collector counts unique winning cards. Streaks use chronological completed runs, including losses.
+- Collection milestones are cumulative by historical card ID: discovery, championship and champion MVP. Editions of one stable identity are separate collectibles. Opponents and abandoned/active drafts earn no credit. Hall of Fame reuses the existing cards with muted undiscovered portraits and subtle champion/MVP indicators. It provides year, organization, role, status and name filters; name/year/drafts/wins/MVP sorts; batched lazy-loaded cards; details and links to retained completed runs. Region filtering is absent until prepared metadata exists.
+
+### Sharing and feedback
+
+- Completed live/archived runs provide Download Image, Copy Result and native Share when supported. The dedicated 1200×675 canvas renderer loads fonts and local portraits/logos, uses existing portrait camera geometry, preserves transparency and falls back to existing silhouettes. Branding, outcome/elimination stage, five roles/handles/teams/years, champion-only MVP, frozen journey scores and the website URL appear. Powers, debug data, commentary and controls never appear.
+- Text uses one line per role with historical team/year, champion-only MVP, group W/L, completed playoff series scores and URL. Clipboard failure exposes selected text; unsupported/rejected file sharing downloads the PNG; cancellation never claims success. `VITE_SITE_URL` can set the public URL, otherwise the current origin is used.
+- Feedback offers all six requested categories, description, optional contact and historical-card selection. Diagnostics are opt-in, previewed and limited to app/dataset version, browser user agent, screen/viewport size, game screen, selected card and relevant run/seed. No fingerprint, automatic personal information or LocalStorage dump is collected. `VITE_FEEDBACK_URL` accepts a configured HTTPS form or GitHub Issues URL; GitHub opens a prefilled issue for review. Without configuration only Copy Feedback Report appears. No frontend secrets.
+
+### Release layout and QA
+
+Compact touch navigation includes achievements, collection, history, help, settings and feedback. Drafting has a sticky roster summary and accessible lock/reroll controls. Mobile matches put score/map ahead of collapsible rosters and retain visible speed/skip controls. Mobile previews put Play first. Results retain nested journey/map disclosures. Native dialogs, keyboard focus, Escape, safe areas and reduced motion remain supported. Cards reserve geometry during lazy loading.
+
+Validate 320/375/390/430/768/1024/1440 widths and landscape, Chromium desktop/touch, Firefox and WebKit. Run unit, typecheck, lint, production build, prepared-data/achievement/progression audits, existing full tournament regression and large-sample balance/commentary audits. Preserve measured balance; do not retune constants. Evidence and remaining limitations live in `docs/qa/pre-release.md`.

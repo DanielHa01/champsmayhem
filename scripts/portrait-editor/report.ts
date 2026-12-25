@@ -1,0 +1,22 @@
+import { writeFileSync } from 'node:fs';
+import { createPortraitStore } from './store.ts';
+import { qualityReport } from './server.ts';
+import { framePortrait } from '../../src/components/portrait-presentation.ts';
+const year=Number(process.argv[2]??2022);
+const state=createPortraitStore(process.cwd()).collection();
+if(!state.cards.some(c=>c.year===year))throw Error('Unknown Champions year');
+const file=`portrait-reports/quality-report-${year}.md`;
+writeFileSync(file,qualityReport(state,year));
+const measurements=state.cards.filter(c=>c.year===year&&state.framing[c.id]).map(card=>{
+  const metadata=state.framing[card.id],frame=framePortrait(metadata,state.presentation[card.id]);
+  const legacy=framePortrait({...metadata,cameraVersion:undefined});
+  const measurement=(f:typeof frame)=>({faceHeight:(metadata.faceSize?.height??0)*f.height,eyeLevel:(metadata.eyeCenter?.y??0)*f.height+f.offsetY,headroom:(metadata.headTop??0)*f.height+f.offsetY,bottom:f.bottom,fade:f.fade,fadeHeight:f.fadeHeight});
+  const current=measurement(frame),potentialIssues:string[]=[];
+  if(current.bottom<.9)potentialIssues.push('short visible torso');
+  if(current.headroom<.039)potentialIssues.push('head clipping');
+  if(current.faceHeight<.31||current.faceHeight>.46)potentialIssues.push('face size');
+  if(current.eyeLevel<.28||current.eyeLevel>.52)potentialIssues.push('eye alignment');
+  return {card_id:card.id,player:card.handle,team:card.team_name,assetSha256:metadata.sha256,current,legacyCameraOnCurrentAsset:measurement(legacy),potentialIssues,review:state.reviews[card.id]??null};
+});
+writeFileSync(`portrait-reports/correction-audit/measurements-${year}.json`,JSON.stringify(measurements,null,2)+'\n');
+process.stdout.write(`${file}: ${measurements.length} measured cards; ${measurements.filter(m=>m.review&&!['unreviewed'].includes(m.review.status)).length} reviewed; ${measurements.filter(m=>!m.review||!['accepted','fixed'].includes(m.review.status)).length} unresolved.\n`);

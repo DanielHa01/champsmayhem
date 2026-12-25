@@ -10,7 +10,8 @@ export type RunAction =
   | { type: 'CHOOSE_TEAM'; teamId: string }
   | { type: 'PICK'; cardId: string; slot: Slot; pick: number }
   | { type: 'REROLL'; offersKey: string }
-  | { type: 'START_TOURNAMENT' }
+  | { type: 'START_TOURNAMENT'; autoPlay?: boolean }
+  | { type: 'SET_AUTO_PLAY'; enabled: boolean }
   | { type: 'COMMIT_OPPONENT'; ordinal: number; rngStart: number; pending: PendingOpponent | null; error: string | null }
   | { type: 'SIMULATE'; ordinal: number }
   | { type: 'COMMIT_SERIES'; ordinal: number; rngStart: number; series: PlayedSeries | null; error: string | null }
@@ -35,7 +36,7 @@ export function createRun(seed: number, data: GameData): RunState {
     seed: seed >>> 0, rngState: rng.state(), screen: 'draft', roster, offers, selectedTeamId: null, rerolls: 3,
     groupWins: 0, groupLosses: 0, stage: 'group', ordinal: 0, facedSignatures: [],
     history: [], currentSeries: null, revealed: 0, status: 'active', mvpCardId: null,
-    error: offers.length ? null : 'No legal draft offers. The prepared pool cannot complete this roster.',
+    autoPlay: false, error: offers.length ? null : 'No legal draft offers. The prepared pool cannot complete this roster.',
   };
 }
 export const pickCount = (roster: Roster) => SLOTS.filter(slot => roster[slot] !== null).length;
@@ -79,6 +80,9 @@ export function reduceRun(state: RunState, action: RunAction, data: GameData): R
   }
   if (state.status !== 'active') return state;
   switch (action.type) {
+    case 'SET_AUTO_PLAY':
+      return (state.screen === 'review' || state.screen === 'tournament') && !state.error
+        ? { ...state, autoPlay: action.enabled } : state;
     case 'CHOOSE_TEAM':
       return state.screen === 'draft' && !state.selectedTeamId && state.offers.includes(action.teamId)
         ? { ...state, selectedTeamId: action.teamId } : state;
@@ -100,7 +104,7 @@ export function reduceRun(state: RunState, action: RunAction, data: GameData): R
       return { ...state, offers, rerolls: state.rerolls - 1, rngState: rng.state() };
     }
     case 'START_TOURNAMENT':
-      return state.screen === 'review' && isCompleteRoster(state.roster, data) ? { ...state, screen: 'tournament', mapPool: createMapPool(state.seed, 'group') } : state;
+      return state.screen === 'review' && isCompleteRoster(state.roster, data) ? { ...state, screen: 'tournament', autoPlay: action.autoPlay ?? state.autoPlay ?? false, mapPool: createMapPool(state.seed, 'group') } : state;
     case 'SIMULATE': {
       // Convenience for non-React engine callers and reproducible CLI QA.
       if (action.ordinal !== state.ordinal) return state;

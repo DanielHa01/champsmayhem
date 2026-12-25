@@ -227,3 +227,10 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+test-results-*/
+/ui-context.txt
+/portrait-checklist/
+/portrait-reports/**/*.log
+/portrait-reports/*/application/
+/portrait-reports/correction-audit/
+/portrait-reports/restoration/actual-cards/
