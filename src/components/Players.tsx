@@ -10,7 +10,7 @@ export function PlayerPortrait({ card }: { card: PlayerCard }) {
   const portrait = card.portrait_path && /^\/portraits\/[a-zA-Z0-9/_-]+\.(svg|webp|png|jpe?g|avif)$/.test(card.portrait_path)
     ? card.portrait_path : PLAYER_PLACEHOLDER;
   return <span className="player-portrait">
-    <img src={portrait} alt={`${card.handle} portrait`} width={80} height={100} onError={event => {
+    <img src={portrait} alt={`${card.handle} portrait`} width={80} height={100} loading="lazy" onError={event => {
       if (event.currentTarget.getAttribute('src') !== PLAYER_PLACEHOLDER) event.currentTarget.src = PLAYER_PLACEHOLDER;
     }} />
   </span>;
