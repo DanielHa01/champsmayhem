@@ -1,3 +1,4 @@
+import { Dashboard, StreakButton, useDailyStats } from './features/StatsDashboard.tsx';
 import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { ENGINE_VERSION, SLOTS, type CompleteRoster, type GameData, type PlayerCard, type PlayedSeries, type Roster, type RunState, type Slot, type Stage } from './engine/types.ts';
 import { canReroll, getLegalSlots, unavailableReason } from './engine/draft.ts';
@@ -12,16 +13,17 @@ import teamLogos from '../public/team-logos/team-logos.json';
 import { DEFAULT_SETTINGS, ExperienceContext, parseSettings, SETTINGS_KEY, speedDelay, type Settings } from './features/settings.ts';
 import { SettingsPanel, SpeedControl, Tutorial } from './features/Experience.tsx';
 import { audio } from './features/audio.ts';
-import { encodeProgress } from './features/storage.ts';
+import { updateProgress } from './features/storage.ts';
 import { Sharing } from './features/Sharing.tsx';
 import { Feedback } from './features/Feedback.tsx';
-import { Achievements, HallOfFame, RunArchive } from './features/Progression.tsx';
+import { Achievements, HallOfFame } from './features/Progression.tsx';
+import { RunArchive } from './features/RunArchive.tsx';
 import { ACHIEVEMENTS } from './features/achievements.ts';
-import { addCompletedRun, emptyProgress, importProgress, PROGRESS_KEY, rebuildProgress, runId, type ArchivedRun, type ProgressStore } from './features/progression.ts';
+import { addCompletedRun, emptyProgress, importProgress, readLocalProgress, PROGRESS_KEY, rebuildProgress, runId, type ArchivedRun, type ProgressStore } from './features/progression.ts';
 
 const title = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 const stageName: Record<Stage, string> = { group: 'Group stage', qf: 'Quarterfinal', sf: 'Semifinal', final: 'Grand Final' };
-type Page = 'home' | 'game' | 'help' | 'credits' | 'settings' | 'achievements' | 'collection' | 'archive' | 'feedback';
+type Page = 'stats' | 'home' | 'game' | 'help' | 'credits' | 'settings' | 'achievements' | 'collection' | 'archive' | 'feedback';
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -213,7 +215,7 @@ function Tournament({ run, data, dispatch, onSimulate }: { run: RunState; data: 
   const opponentRoster = opponent && <MatchRoster roster={opponent.roster} data={data} opponent power={opponent.power} />;
   const userRoster = <MatchRoster roster={run.roster as CompleteRoster} data={data} power={power} />;
   return <div className="broadcast-dashboard">
-    <div className="section-heading broadcast-heading"><div><h1>Champions</h1></div><span className="muted">Groups {run.groupWins}–{run.groupLosses}</span></div>
+    <div className="section-heading broadcast-heading"><div><h1>Champions</h1></div></div>
     <TournamentProgress run={run} stage={stage} />
     <section className="match-panel" aria-label={current ? 'Match broadcast' : 'Pre-match preview'}>
       <div className="match-top"><span className="eyebrow">{stageName[stage].toUpperCase()} <span className="separator">/</span> BEST OF {stage === 'final' ? '5' : '3'}</span>{debug && <span className="band-label">OPPONENT BAND {band[0].toFixed(2)}–{band[1].toFixed(2)}</span>}</div>
@@ -303,17 +305,20 @@ function AchievementPopup({ awards, onDismiss }: { awards: typeof ACHIEVEMENTS; 
   </dialog>;
 }
 
-function Results({ run, data, onRestart }: { run: RunState; data: GameData; onRestart: () => void; progress: ReturnType<typeof rebuildProgress> }) {
+function Results({ run, data, onRestart, progress }: { run: RunState; data: GameData; onRestart: () => void; progress: ReturnType<typeof rebuildProgress> }) {
   const champion = run.status === 'champion';
+  const id = runId(run);
+  const awards = ACHIEVEMENTS.filter(item => progress.unlocked[item.id]?.runId === id);
   return <div className="results-screen"><section className={`result-hero ${champion ? 'champion' : ''}`}><div><h1>{champion ? <>WORLD <span>CHAMPIONS.</span></> : run.history.at(-1)?.stage === 'final' ? <span>RUNNER-UP.</span> : <span>ELIMINATED.</span>}</h1>{!champion && <p>{stageName[run.history.at(-1)!.stage]}</p>}</div><div className="result-art"><Trophy /></div></section>
     <section className="result-roster" aria-label="Your Team"><div className="roster-heading"><h2>Your Team</h2><span className="muted">{3 - run.rerolls}/3 rerolls used</span></div><RosterStrip roster={run.roster} data={data} mvpCardId={champion ? run.mvpCardId : null} /><TeamStrength roster={run.roster} data={data} /></section>
+    <div className="result-achievements">{awards.map(item => <span key={item.id}>{item.name}</span>)}</div>
     <MatchHistory history={run.history} data={data} />
     <Sharing run={run} data={data} onRestart={onRestart} />
   </div>;
 }
 
-function Help({ onBack, onReplay }: { onBack: () => void; onReplay: () => void }) { return <section className="prose-page help-page"><header className="prose-heading"><p className="eyebrow">The game guide</p><h1>How to <span>Play.</span></h1><button className="outline" onClick={onReplay}>Replay tutorial</button></header><div className="help-grid"><section className="prose-panel"><h2>Draft with a plan.</h2><p>Each pick offers up to three historical Champions team versions. Clicking a team commits you to that team for the pick. Choose one eligible player and permanently lock a slot: Duelist, Initiator, Controller, Sentinel or Flex. You can pick in any order. You have three shared team rerolls for the entire draft, available before committing to a team.</p></section><section className="prose-panel"><h2>Roles are the rules.</h2><p>Core slots use the card’s historical primary role. Flex requires at least 20% event usage in two core roles and at least 80% known-role usage. A Flex-qualified player can fill their primary slot or Flex. The same person cannot appear twice, even from different years. Picks that would prevent a complete roster are unavailable.</p></section><section className="prose-panel"><h2>Survive the run.</h2><p>Win two group series before losing two, then win a quarterfinal, semifinal and best-of-five final. All other series are best of three. A map needs 13 rounds with a two-round lead, with overtime at 12–12. Every series draws a new fantasy opponent that excludes your five identities.</p></section><section className="prose-panel"><h2>Nothing is guaranteed.</h2><p>Draft quality drives your chances of winning. A strong roster is heavily favored, with tougher opponents as you progress. Strong teams can still lose.</p></section><section className="prose-panel"><h2>The moments that matter.</h2><p>Semifinals and finals reveal tactical commentary as rounds play. Skip moves straight to the recorded result.</p></section><section className="prose-panel"><h2>Pick up where you left off.</h2><p>Your browser saves each committed action. Opponents are saved before each preview. Press Play to begin; matches are recorded before animation, so refresh and Skip reveal the same results. Reduced-motion mode shows a static recap. Restart asks before discarding an active run. Completed series briefly show their score, then automatically open the next pre-match preview or your results. Play again returns to the starting screen; choose Play to begin a fresh run. No login or external service is needed.</p></section></div><button className="primary" onClick={onBack}>Back to the game</button></section>; }
-function Credits({ data, onBack }: { data: GameData; onBack: () => void }) { return <section className="prose-page credits-page"><header className="prose-heading"><p className="eyebrow">Independent by design</p><h1>BUILT FOR<br /><span>THE FANS.</span></h1></header><div className="credits-grid"><section className="prose-panel"><h2>Champs Mayhem</h2><p>An independent, free-to-play fan game inspired by the draft-and-tournament loop of LoLdle Worlds Mayhem. Interface, simulation, commentary templates and MVP mechanics are original to this project.</p><p>Not affiliated with or endorsed by Riot Games, VALORANT, the VALORANT Champions Tour, participating teams or players. Team and player names identify historical provenance. Fantasy match results and impact highlights are fictional.</p></section><section className="prose-panel"><h2>The historical pool</h2><p>Prepared Champions main-event cards from 2021–2026. Runtime data is supplied by this repository’s champions.json export, sourced from <a href="https://vct-reference.com/dataset" target="_blank" rel="noreferrer">VCT Reference’s dataset</a>. The game never fetches live esports statistics or recalculates historical ratings.</p><dl className="release-info"><div><dt>Dataset release</dt><dd>{data.data_version}</dd></div><div><dt>Schema / engine</dt><dd>1 / {ENGINE_VERSION}</dd></div><div><dt>Cards / team versions</dt><dd>{data.cards.length} / {data.team_versions.length}</dd></div></dl><p>Flex qualification is a gameplay threshold, not an official player classification.</p></section></div><button className="primary" onClick={onBack}>Back to the game</button></section>; }
+function Help({ onBack, onReplay }: { onBack: () => void; onReplay: () => void }) { return <section className="prose-page help-page"><header className="prose-heading"><p className="eyebrow">The game guide</p><h1>How to <span>Play.</span></h1><button className="outline" onClick={onReplay}>Replay tutorial</button></header><div className="help-grid"><section className="prose-panel"><h2>Draft with a plan.</h2><p>Each pick offers up to three historical Champions team versions. Clicking a team commits you to that team for the pick. Choose one eligible player and permanently lock a slot: Duelist, Initiator, Controller, Sentinel or Flex. You can pick in any order. You have three shared team rerolls for the entire draft, available before committing to a team.</p></section><section className="prose-panel"><h2>Roles are the rules.</h2><p>Core slots use the card’s historical primary role. Flex requires at least 20% event usage in two core roles and at least 80% known-role usage. A Flex-qualified player can fill their primary slot or Flex. The same person cannot appear twice, even from different years. Picks that would prevent a complete roster are unavailable.</p></section><section className="prose-panel"><h2>Survive the run.</h2><p>Win two group series before losing two, then win a quarterfinal, semifinal and best-of-five final. All other series are best of three. A map needs 13 rounds with a two-round lead, with overtime at 12–12. Every series draws a new fantasy opponent that excludes your five identities.</p></section><section className="prose-panel"><h2>Nothing is guaranteed.</h2><p>Draft quality drives your chances of winning. A strong roster is heavily favored, with tougher opponents as you progress. Strong teams can still lose.</p></section><section className="prose-panel"><h2>The moments that matter.</h2><p>Semifinals and finals reveal tactical commentary as rounds play. Skip moves straight to the recorded result.</p></section><section className="prose-panel"><h2>Pick up where you left off.</h2><p>Your browser saves each committed action. Opponents are saved before each preview. Press Play to begin; matches are recorded before animation, so refresh and Skip reveal the same results. Reduced-motion mode shows a static recap. Completed series briefly show their score, then automatically open the next pre-match preview or your results. Play again returns to the starting screen; choose Play to begin a fresh run. No login or external service is needed.</p></section></div><button className="outline game-back" onClick={onBack}>Back to the game</button></section>; }
+function Credits({ data, onBack }: { data: GameData; onBack: () => void }) { return <section className="prose-page credits-page"><header className="prose-heading"><p className="eyebrow">Independent by design</p><h1>BUILT FOR<br /><span>THE FANS.</span></h1></header><div className="credits-grid"><section className="prose-panel"><h2>Champs Mayhem</h2><p>An independent, free-to-play fan game inspired by the draft-and-tournament loop of LoLdle Worlds Mayhem. Interface, simulation, commentary templates and MVP mechanics are original to this project.</p><p>Not affiliated with or endorsed by Riot Games, VALORANT, the VALORANT Champions Tour, participating teams or players. Team and player names identify historical provenance. Fantasy match results and impact highlights are fictional.</p></section><section className="prose-panel"><h2>The historical pool</h2><p>Prepared Champions main-event cards from 2021–2026. Runtime data is supplied by this repository’s champions.json export, sourced from <a href="https://vct-reference.com/dataset" target="_blank" rel="noreferrer">VCT Reference’s dataset</a>. The game never fetches live esports statistics or recalculates historical ratings.</p><dl className="release-info"><div><dt>Dataset release</dt><dd>{data.data_version}</dd></div><div><dt>Schema / engine</dt><dd>1 / {ENGINE_VERSION}</dd></div><div><dt>Cards / team versions</dt><dd>{data.cards.length} / {data.team_versions.length}</dd></div></dl><p>Flex qualification is a gameplay threshold, not an official player classification.</p></section></div><button className="outline game-back" onClick={onBack}>Back to the game</button></section>; }
 
 const resetKey = 'cm:dev:excludedAchievementRuns';
 
@@ -343,13 +348,12 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
     try {
       if (initialProgressError) throw new Error(initialProgressError);
       const raw = initialProgress === undefined ? localStorage.getItem(PROGRESS_KEY) : initialProgress;
-      let store = raw ? importProgress(raw, emptyProgress(), data) : emptyProgress();
-      // Old saves have no completion timestamp. Preserve facts, label the recorded date.
-      if (initial && initial.status !== 'active') store = addCompletedRun(store, initial, data, new Date().toISOString(), true);
-      return { store, error: null };
-    } catch (error) { return { store: emptyProgress(), error: error instanceof Error ? error.message : 'History could not be read.' }; }
+      return { ...readLocalProgress(raw, data), error: null };
+    } catch (error) { return { store: emptyProgress(), skipped: [], error: error instanceof Error ? error.message : 'History could not be read.' }; }
   });
   const [archive, setArchive] = useState<ProgressStore>(archiveState.store);
+  const { entries, streak, celebrate, markWin } = useDailyStats(archive.runs);
+
   const [historyError, setHistoryError] = useState(archiveState.error);
   const [viewedRun, setViewedRun] = useState<ArchivedRun | null>(null);
   const [newAwards, setNewAwards] = useState<typeof ACHIEVEMENTS>([]);
@@ -371,15 +375,28 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
     if (!excludedRuns?.size) return full;
     return { ...achievementProgress(archive.runs), collection: full.collection };
   }, [archive, data, excludedRuns, achievementProgress]);
-  const writeSequence = useRef(0);
-  const persistArchive = useCallback(async (next: ProgressStore) => {
-    const sequence = ++writeSequence.current;
-    const encoded = await encodeProgress(JSON.stringify(next));
-    if (sequence !== writeSequence.current) return false;
-    localStorage.setItem(PROGRESS_KEY, encoded);
-    setArchive(next);
-    return true;
-  }, []);
+  const [skippedCount, setSkippedCount] = useState(archiveState.skipped.length);
+  const persistArchive = useCallback(async (change: (current: ProgressStore) => ProgressStore) => {
+    const { store, skipped } = await updateProgress(localStorage, data, change);
+    setArchive(store);
+    setSkippedCount(skipped.length);
+    setHistoryError(null);
+    return store;
+  }, [data, setHistoryError]);
+  useEffect(() => {
+    const refresh = () => {
+      void persistArchive(current => current).catch(() => setHistoryError('History could not be refreshed. Existing data has been kept.'));
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === PROGRESS_KEY || event.key === null) refresh();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, [persistArchive]);
   const [page, setPage] = useState<Page>(initial ? 'game' : 'home');
   const [returnPage, setReturnPage] = useState<Page>(initial ? 'game' : 'home');
   const [saveError, setSaveError] = useState(initialSaveError);
@@ -430,25 +447,27 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
       setStorageWarning('This browser could not save your run. Keep this tab open to finish.');
     }
   }, [run]);
+  const recordedRun = useRef<string | null>(null);
   useEffect(() => {
-    if (historyError || !run || run.status === 'active' || archive.runs.some(entry => entry.id === runId(run))) return;
-    const next = addCompletedRun(archive, run, data, new Date().toISOString());
-    if (next === archive) return;
-    let cancelled = false;
-    void persistArchive(next).then(saved => {
-      if (!saved || cancelled) return;
-      const previous = achievementProgress(archive.runs).unlocked;
+    if (!run || run.status === 'active') {
+      recordedRun.current = null;
+      return;
+    }
+    const id = runId(run);
+    if (recordedRun.current === id) return;
+    recordedRun.current = id;
+    const estimated = run === initial;
+    const completedAt = new Date().toISOString();
+    void persistArchive(current => addCompletedRun(current, run, data, completedAt, estimated)).then(next => {
+      const entry = next.runs.find(item => item.id === id);
+      if (!entry || estimated || recordedRun.current !== id) return;
+      if (run.status === 'champion') markWin(entry);
+      const previous = achievementProgress(next.runs.filter(item => item.id !== id)).unlocked;
       const updated = achievementProgress(next.runs).unlocked;
-      const awards = ACHIEVEMENTS.filter(item => updated[item.id] && !previous[item.id]);
+      const awards = ACHIEVEMENTS.filter(item => updated[item.id]?.runId === id && !previous[item.id]);
       if (awards.length) setNewAwards(awards);
-    }).catch(() => { if (!cancelled) setHistoryError('History could not be saved. Keep this tab open; result sharing is still available.'); });
-    return () => { cancelled = true; };
-  }, [run, archive, data, historyError, persistArchive, achievementProgress]);
-  useEffect(() => {
-    // Backfill/migrate without discarding the source before a successful write.
-    if (archiveState.error || !archiveState.store.runs.length) return;
-    void persistArchive(archiveState.store).catch(() => setHistoryError('History could not be saved. Existing data has been kept.'));
-  }, [archiveState, persistArchive]);
+    }).catch(() => setHistoryError('History could not be saved. Reload before restarting to retry from the saved result.'));
+  }, [run, initial, data, persistArchive, achievementProgress, markWin]);
   useEffect(() => {
     if (!newAwards.length || page !== 'game' || run?.screen !== 'results') return;
     const sound = setTimeout(() => audio.play('achievement', newAwards.map(item => item.name).join(' · ')), 1100);
@@ -488,9 +507,9 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
     setTutorial(true);
   };
   const backToGame = (
-    <div className="prose-page">
-      <button className="primary" onClick={() => setPage(returnPage)}>Back to the game</button>
-    </div>
+    <>
+      <button className="outline game-back" onClick={() => setPage(returnPage)}>Back to the game</button>
+    </>
   );
   const restart = () => { setMenuOpen(false); setConfirmRestart(true); };
   const returnHome = () => {
@@ -509,10 +528,12 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
       </button>
       <button className="outline" onClick={clearAchievements}>Clear achievements</button>
     </aside>}
-    <div className={`app-shell ${page === 'game' && run?.screen === 'tournament' && !saveError ? 'broadcast-shell' : ''}`}><a className="skip-link" href="#main">Skip to content</a><header className="site-header"><div className="header-identity"><button className="brand" onClick={() => navigate('home')} aria-label="Champs Mayhem home"><Mark /><span>Champs<br /><b>Mayhem</b></span></button><div className="header-edition"><span className="edition-line" />Champions 2021—2026</div></div><button className="mobile-menu outline" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>Menu<span className="menu-icon" aria-hidden="true" /></button><nav id="main-navigation" className={menuOpen ? 'menu-open' : ''} aria-label="Main navigation"><button onClick={() => navigate('help')}>How to play</button><button onClick={() => navigate('credits')}>Credits</button><button onClick={() => navigate('achievements')}>Achievements</button><button onClick={() => navigate('collection')}>Hall of Fame</button><button onClick={() => navigate('archive')}>History</button><button onClick={() => navigate('settings')}>Settings</button><button onClick={() => navigate('feedback')}>Feedback</button>{run && page === 'game' && <button className="restart-button" onClick={restart}>Restart</button>}</nav></header><main id="main" ref={mainRef} tabIndex={-1} className={page === 'home' ? 'home-main' : 'game-main'}>{tutorial && run?.screen !== 'draft' && <p className="notice" role="status">The tutorial will start with your next draft.</p>}{storageWarning && <p className="notice storage-notice" role="status">{storageWarning}</p>}{historyError && <p className="notice history-notice" role="alert">{historyError} Existing stored history has been kept.</p>}{viewedRun ? <><button className="text-button" onClick={() => setViewedRun(null)}>Back to history</button><Results key={viewedRun.id} run={viewedRun.run} data={data} progress={progress} onRestart={() => { if (run?.status === 'active') setConfirmRestart(true); else returnHome(); }} /></> : page === 'achievements' ? <><Achievements progress={progress} />{backToGame}</> : page === 'collection' ? <><HallOfFame data={data} progress={progress} runs={archive.runs} onRun={entry => { setPage('archive'); setViewedRun(entry); }} />{backToGame}</> : page === 'archive' ? <><RunArchive store={archive} onRun={setViewedRun} onImport={async raw => { const next = importProgress(raw, archive, data); await persistArchive(next); setHistoryError(null); }} onDelete={async id => { try { await persistArchive({ version: 2, runs: archive.runs.filter(entry => entry.id !== id) }); if (run && run.status !== 'active' && runId(run) === id) { localStorage.removeItem(SAVE_KEY); baseDispatch({ base: run, next: null }); } } catch { setHistoryError('History deletion could not be saved.'); } }} />{backToGame}</> : page === 'feedback' ? <><Feedback data={data} run={run} screen={run ? `${returnPage}/${run.screen}` : returnPage} />{backToGame}</> : page === 'settings' ? <><SettingsPanel onTutorial={replayTutorial} onFeedback={() => navigate('feedback')} />{backToGame}</> : page === 'help' ? <Help onBack={() => setPage(returnPage)} onReplay={replayTutorial} /> : page === 'credits' ? <Credits data={data} onBack={() => setPage(returnPage)} /> : saveError ? <section className="save-error"><p className="eyebrow">Saved run needs attention</p><h1>LET’S START <span>FRESH.</span></h1><p role="alert">{saveError}</p><p>Your existing save has been kept. Confirm a new run to replace it with a compatible {ENGINE_VERSION} run.</p><button className="primary" onClick={restart}>Start a new run</button></section> : page === 'home' ? <Home data={data} run={run} onPlay={() => run ? setPage('game') : start()} onHelp={() => navigate('help')} /> : run ? <>{run.error && <div className="notice error" role="alert"><strong>We couldn’t continue this run.</strong><p>{run.error}</p><button className="outline" onClick={restart}>Restart draft</button></div>}{run.screen === 'draft' && <Draft key={`${runEpoch}:${pickCount(run.roster)}:${run.offers.join('|')}`} run={run} data={data} dispatch={dispatch} />}{run.screen === 'review' && <Review run={run} data={data} dispatch={dispatch} />}{run.screen === 'tournament' && <Tournament run={run} data={data} dispatch={dispatch} onSimulate={() => dispatch(prepareSeriesAction(run, data))} />}{run.screen === 'results' && <Results run={run} data={data} onRestart={returnHome} progress={progress} />}</> : null}</main>{page === 'game' && run?.screen === 'results' && !saveError && <>
+    <div className={`app-shell ${page === 'game' && run?.screen === 'tournament' && !saveError ? 'broadcast-shell' : ''}`}><a className="skip-link" href="#main">Skip to content</a><header className="site-header"><div className="header-identity"><button className="brand" onClick={() => navigate('home')} aria-label="Champs Mayhem home"><Mark /><span>Champs<br /><b>Mayhem</b></span></button><div className="header-edition"><span className="edition-line" />Champions 2021—2026</div></div><StreakButton streak={streak} celebrate={celebrate} /><button className="mobile-menu outline" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>Menu<span className="menu-icon" aria-hidden="true" /></button><nav id="main-navigation" className={`page-${page} ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation"><button className="nav-help" onClick={() => navigate('help')}>How to play</button><button className="nav-credits" onClick={() => navigate('credits')}>Credits</button><button className="nav-achievements" onClick={() => navigate('achievements')}>Achievements</button><button className="nav-collection" onClick={() => navigate('collection')}>Hall of Fame</button><button className="nav-stats" onClick={() => navigate('stats')}>Stats</button><button className="nav-archive" onClick={() => navigate('archive')}>History</button><button className="nav-settings" onClick={() => navigate('settings')}>Settings</button><button className="nav-feedback" onClick={() => navigate('feedback')}>Feedback</button>{run && page === 'game' && <button className="restart-button" onClick={restart}>Restart</button>}</nav></header><main id="main" ref={mainRef} tabIndex={-1} className={page === 'home' ? 'home-main' : 'game-main'}>{tutorial && run?.screen !== 'draft' && <p className="notice" role="status">The tutorial will start with your next draft.</p>}{storageWarning && <p className="notice storage-notice" role="status">{storageWarning}</p>}{skippedCount > 0 && <p className="notice history-notice" role="status">History contains {skippedCount} unverified {skippedCount === 1 ? 'tournament' : 'tournaments'}. Only validated runs count toward achievements and appear in exports.</p>}{historyError && <p className="notice history-notice" role="alert">{historyError} Existing stored history has been kept.</p>}{viewedRun ? <><button className="text-button" onClick={() => setViewedRun(null)}>Back to history</button><Results key={viewedRun.id} run={viewedRun.run} data={data} progress={progress} onRestart={() => { if (run?.status === 'active') setConfirmRestart(true); else returnHome(); }} /></> : page === 'achievements' ? <><Achievements progress={progress} />{backToGame}</> : page === 'stats' ? <><Dashboard entries={entries} streak={streak} data={data} progress={progress} runs={archive.runs} onRun={entry => { setPage('archive'); setViewedRun(entry); }} />{backToGame}</> : page === 'collection' ? <><HallOfFame data={data} progress={progress} runs={archive.runs} onRun={entry => { setPage('archive'); setViewedRun(entry); }} />{backToGame}</> : page === 'archive' ? <RunArchive store={archive} data={data} onBack={() => setPage(returnPage)}
+      progress={progress} journey={saved => <MatchHistory history={saved.history} data={data} />}
+      onRun={setViewedRun} onImport={async raw => { await persistArchive(current => importProgress(raw, current, data)); }} onDelete={async id => { try { await persistArchive(current => ({ version: 2, runs: current.runs.filter(entry => entry.id !== id) })); if (run && run.status !== 'active' && runId(run) === id) { localStorage.removeItem(SAVE_KEY); baseDispatch({ base: run, next: null }); } } catch { setHistoryError('History deletion could not be saved.'); } }} /> : page === 'feedback' ? <><Feedback data={data} run={run} screen={run ? `${returnPage}/${run.screen}` : returnPage} />{backToGame}</> : page === 'settings' ? <><SettingsPanel onTutorial={replayTutorial} onFeedback={() => navigate('feedback')} />{backToGame}</> : page === 'help' ? <Help onBack={() => setPage(returnPage)} onReplay={replayTutorial} /> : page === 'credits' ? <Credits data={data} onBack={() => setPage(returnPage)} /> : saveError ? <section className="save-error"><p className="eyebrow">Saved run needs attention</p><h1>LET’S START <span>FRESH.</span></h1><p role="alert">{saveError}</p><p>Your existing save has been kept. Confirm a new run to replace it with a compatible {ENGINE_VERSION} run.</p><button className="primary" onClick={restart}>Start a new run</button></section> : page === 'home' ? <Home data={data} run={run} onPlay={() => run ? setPage('game') : start()} onHelp={() => navigate('help')} /> : run ? <>{run.error && <div className="notice error" role="alert"><strong>We couldn’t continue this run.</strong><p>{run.error}</p><button className="outline" onClick={restart}>Restart draft</button></div>}{run.screen === 'draft' && <Draft key={`${runEpoch}:${pickCount(run.roster)}:${run.offers.join('|')}`} run={run} data={data} dispatch={dispatch} />}{run.screen === 'review' && <Review run={run} data={data} dispatch={dispatch} />}{run.screen === 'tournament' && <Tournament run={run} data={data} dispatch={dispatch} onSimulate={() => dispatch(prepareSeriesAction(run, data))} />}{run.screen === 'results' && <Results run={run} data={data} onRestart={returnHome} progress={progress} />}</> : null}</main>{page === 'game' && run?.screen === 'results' && !saveError && <>
       <ResultEffect run={run} />
       {newAwards.length > 0 && <AchievementPopup awards={newAwards} onDismiss={() => setNewAwards([])} />}
-    </>}<footer className="site-footer"><div><Mark small /><span>An independent VALORANT fan game.</span></div><span>Champions 2021–2026</span></footer><dialog ref={dialogRef} className="restart-dialog" aria-labelledby="restart-title" onCancel={() => setConfirmRestart(false)}><p className="eyebrow">A clean slate</p><h2 id="restart-title">Draft a new legacy?</h2><p>Your current run will be replaced. Locked picks, results and rerolls will reset.</p><div className="dialog-actions"><button className="outline" autoFocus onClick={() => setConfirmRestart(false)}>Keep current run</button><button className="primary" onClick={start}>Confirm new run</button></div></dialog>{tutorial && page === 'game' && run?.screen === 'draft' && !saveError && <Tutorial onDone={() => { setTutorial(false); updateSettings({ tutorialDone: true }); }} />}</div>
+    </>}<footer className="site-footer"><div><Mark small /></div><span>Champions 2021–2026</span></footer><dialog ref={dialogRef} className="restart-dialog" aria-labelledby="restart-title" onCancel={() => setConfirmRestart(false)}><p className="eyebrow">A clean slate</p><h2 id="restart-title">Draft a new legacy?</h2><p>Your current run will be replaced. Locked picks, results and rerolls will reset.</p><div className="dialog-actions"><button className="outline" autoFocus onClick={() => setConfirmRestart(false)}>Keep current run</button><button className="primary" onClick={start}>Confirm new run</button></div></dialog>{tutorial && page === 'game' && run?.screen === 'draft' && !saveError && <Tutorial onDone={() => { setTutorial(false); updateSettings({ tutorialDone: true }); }} />}</div>
     </DebugContext.Provider>
   </ExperienceContext.Provider>;
 }

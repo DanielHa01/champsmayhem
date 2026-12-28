@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "pipeline_version": "2.0.0",
+  "dataset_sha256": "14a47d342a616374ccd6f86156b69f828c7b155d30e17d2be6342895040a92ba",
+  "portraits": {
+    "champions-2024:12010:6022": {
+      "file": "/portraits/2024/12010/6022.webp",
+      "sha256": "3527e9be7f958a2705e61baf75781e1ea05af33cc7302241a1a2c29385e1ab46",
+      "width": 450,
+      "height": 663,
+      "status": "success",
+      "usable": true,
+      "warnings": []
+    }
+  }
+}

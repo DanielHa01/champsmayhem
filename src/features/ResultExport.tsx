@@ -51,7 +51,6 @@ export async function renderResultImage(canvas: HTMLCanvasElement, run: RunState
   ctx.fillStyle = '#0c1421'; ctx.fillRect(0, 0, 1200, 675);
   ctx.fillStyle = '#ff6464'; ctx.fillRect(40, 36, 5, 26);
   text(ctx, 'CHAMPS MAYHEM', 58, 57, 21, '#f2efe8', '700');
-  text(ctx, 'HISTORICAL ROSTER. YOUR LEGACY.', 800, 55, 14, '#9eabbf');
   const stages = { group: 'GROUP STAGE', qf: 'QUARTERFINAL', sf: 'SEMIFINAL', final: 'FINAL' };
   const champion = run.status === 'champion';
   text(ctx, champion ? 'WORLD CHAMPION' : run.history.at(-1)?.stage === 'final' ? 'RUNNER-UP' : `ELIMINATED · ${stages[run.history.at(-1)?.stage ?? 'group']}`, 40, 124, 40, champion ? '#ecc36c' : '#b7a1ff', '700');
@@ -96,7 +95,6 @@ export async function renderResultImage(canvas: HTMLCanvasElement, run: RunState
   })];
   items.forEach((item, index) => { ctx.fillStyle = '#131e2f'; ctx.fillRect(40 + index * 283, 546, 271, 46); text(ctx, item, 52 + index * 283, 575, 16, '#f2efe8', '700', 247); });
   text(ctx, websiteUrl().replace(/\/$/, ''), 40, 642, 19, '#ff6464', '700', 900);
-  text(ctx, 'AN INDEPENDENT FAN GAME', 928, 642, 12, '#9eabbf');
   return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('The image could not be generated.')), 'image/png'));
 }
 export interface ExportHandle { image: () => Promise<Blob> }

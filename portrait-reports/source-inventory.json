@@ -1,0 +1,1442 @@
+[
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/EDward Gaming/CHICHOO.jpeg",
+    "relative": "2024/EDward Gaming/CHICHOO.jpeg",
+    "card_ids": [
+      "champions-2024:1120:15559"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 547,
+    "height": 365,
+    "original_size": [
+      547,
+      365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "3bc95f263da55d5d11724b037bb0590c1438d3a951ada520fc1b6a054ea3bb23",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/EDward Gaming/S1Mon.jpg",
+    "relative": "2024/EDward Gaming/S1Mon.jpg",
+    "card_ids": [
+      "champions-2024:1120:13768"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 600,
+    "height": 400,
+    "original_size": [
+      600,
+      400
+    ],
+    "meaningful_alpha": false,
+    "sha256": "6e2d69670c868d25757d2f157ade3827e6ec1302b17d217a1ce4369f347c8a43",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/EDward Gaming/Smoggy.jpeg",
+    "relative": "2024/EDward Gaming/Smoggy.jpeg",
+    "card_ids": [
+      "champions-2024:1120:4742"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 547,
+    "height": 365,
+    "original_size": [
+      547,
+      365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "7ff3a8aa715f8f54ec7ff9c524c0729948a6652b0e2ff1b344a5770686875388",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/EDward Gaming/ZmjjKK.jpg",
+    "relative": "2024/EDward Gaming/ZmjjKK.jpg",
+    "card_ids": [
+      "champions-2024:1120:3520"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 600,
+    "height": 400,
+    "original_size": [
+      600,
+      400
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b4d5782993eb8ec4f183533a51703a5b3e8281b458443f48d06741784b863484",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/EDward Gaming/nobody.jpg",
+    "relative": "2024/EDward Gaming/nobody.jpg",
+    "card_ids": [
+      "champions-2024:1120:3017"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 7912,
+    "height": 5277,
+    "original_size": [
+      7912,
+      5277
+    ],
+    "meaningful_alpha": false,
+    "sha256": "1b8445c810f0ce3c13315514ac1bab3b05857d60a8b2951bb53e6185d1f0e2cb",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FNATIC/Alfajer.webp",
+    "relative": "2024/FNATIC/Alfajer.webp",
+    "card_ids": [
+      "champions-2024:2593:9810"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 380,
+    "height": 481,
+    "original_size": [
+      380,
+      481
+    ],
+    "meaningful_alpha": true,
+    "sha256": "527323b83b63be766b121e950321629648b069132545300ed482119598d23903",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FNATIC/Boaster.png",
+    "relative": "2024/FNATIC/Boaster.png",
+    "card_ids": [
+      "champions-2024:2593:438"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 200,
+    "height": 200,
+    "original_size": [
+      200,
+      200
+    ],
+    "meaningful_alpha": true,
+    "sha256": "55e2d54ddd59351fbac7e63e54b26986785e301bf42efc002523ae215947834b",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FNATIC/Chronicle.webp",
+    "relative": "2024/FNATIC/Chronicle.webp",
+    "card_ids": [
+      "champions-2024:2593:458"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 233,
+    "height": 300,
+    "original_size": [
+      233,
+      300
+    ],
+    "meaningful_alpha": true,
+    "sha256": "180697fdd31b80e8eae1d41ec71fa3cba221125ebacfb7cff1883377ff6057d3",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FNATIC/Derke.jpg",
+    "relative": "2024/FNATIC/Derke.jpg",
+    "card_ids": [
+      "champions-2024:2593:5022"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1600,
+    "height": 900,
+    "original_size": [
+      1600,
+      900
+    ],
+    "meaningful_alpha": false,
+    "sha256": "9b5d9768982f1062e7dff8bd0978f201777506463fbb798838ae2b14d6dfef88",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FNATIC/hiro.jpg",
+    "relative": "2024/FNATIC/hiro.jpg",
+    "card_ids": [
+      "champions-2024:2593:29867"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2048,
+    "height": 1365,
+    "original_size": [
+      2048,
+      1365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "48491f42ec63f4f096930af60344ba220d735f7c0359042e691b8013464af4f6",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FUT Esports/AtaKaptan.webp",
+    "relative": "2024/FUT Esports/AtaKaptan.webp",
+    "card_ids": [
+      "champions-2024:1184:6510"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 500,
+    "height": 538,
+    "original_size": [
+      500,
+      538
+    ],
+    "meaningful_alpha": true,
+    "sha256": "8d71949022852687f0b8f2fb3648f32c11f2d046890bca26c729c9cf1eed8bae",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FUT Esports/MrFaliN.jpeg",
+    "relative": "2024/FUT Esports/MrFaliN.jpeg",
+    "card_ids": [
+      "champions-2024:1184:8044"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 612,
+    "height": 326,
+    "original_size": [
+      612,
+      326
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b0292642bc793bd4b1969e193054364da44c7e613254e02aebc6987caee143fd",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FUT Esports/cNed.jpeg",
+    "relative": "2024/FUT Esports/cNed.jpeg",
+    "card_ids": [
+      "champions-2024:1184:573"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 729,
+    "height": 420,
+    "original_size": [
+      729,
+      420
+    ],
+    "meaningful_alpha": false,
+    "sha256": "7ba42ac3967faa86572d0a9d38c43a50af86285594b5aecf987b885473e4fd91",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FUT Esports/qRaxs.png",
+    "relative": "2024/FUT Esports/qRaxs.png",
+    "card_ids": [
+      "champions-2024:1184:1139"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 200,
+    "height": 200,
+    "original_size": [
+      200,
+      200
+    ],
+    "meaningful_alpha": true,
+    "sha256": "232d5498bc50466868f74284f48e09fdc9f4f4e45de2d3c9a52e34ee15f18d4c",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FUT Esports/yetujey.jpeg",
+    "relative": "2024/FUT Esports/yetujey.jpeg",
+    "card_ids": [
+      "champions-2024:1184:8369"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 596,
+    "height": 335,
+    "original_size": [
+      596,
+      335
+    ],
+    "meaningful_alpha": false,
+    "sha256": "6870cf433ef88ccad8328bc6033b3804611f493c4a3862c179eb24e823765d6f",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FunPlus Phoenix/AAAAY.png",
+    "relative": "2024/FunPlus Phoenix/AAAAY.png",
+    "card_ids": [
+      "champions-2024:11328:19530"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 1910,
+    "height": 1079,
+    "original_size": [
+      1910,
+      1079
+    ],
+    "meaningful_alpha": false,
+    "sha256": "be199399b3978a5f7f2c05568fdc8cf19652672dfa42dec7d74472345f7fc35d",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FunPlus Phoenix/Autumn.avif",
+    "relative": "2024/FunPlus Phoenix/Autumn.avif",
+    "card_ids": [
+      "champions-2024:11328:872"
+    ],
+    "status": "matched",
+    "format": "AVIF",
+    "width": 640,
+    "height": 455,
+    "original_size": [
+      640,
+      455
+    ],
+    "meaningful_alpha": false,
+    "sha256": "1c187e08d39a7b10013e4439791a8596e24471a9d9a2e9ef48c923e7322d1da1",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FunPlus Phoenix/BerLIN.jpeg",
+    "relative": "2024/FunPlus Phoenix/BerLIN.jpeg",
+    "card_ids": [
+      "champions-2024:11328:7857"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 432,
+    "height": 710,
+    "original_size": [
+      432,
+      710
+    ],
+    "meaningful_alpha": false,
+    "sha256": "5caf34f0dfd618b1f2d047872aeb5c0dce8b6bb47feed6beecf8aeac7f15b241",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FunPlus Phoenix/Life.jpg",
+    "relative": "2024/FunPlus Phoenix/Life.jpg",
+    "card_ids": [
+      "champions-2024:11328:3028"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 428,
+    "height": 285,
+    "original_size": [
+      428,
+      285
+    ],
+    "meaningful_alpha": false,
+    "sha256": "0010f8ca63987ac4a196f01f3aa1bfc494e7b6a4dc9a94ba1187f02b5a833133",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/FunPlus Phoenix/Lysoar.jpeg",
+    "relative": "2024/FunPlus Phoenix/Lysoar.jpeg",
+    "card_ids": [
+      "champions-2024:11328:37489"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 547,
+    "height": 365,
+    "original_size": [
+      547,
+      365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "3c730e1f40961d9027c39883e864c8afe0e375861280229348ce9cdc017430cd",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/G2 Esports/JonahP.jpeg",
+    "relative": "2024/G2 Esports/JonahP.jpeg",
+    "card_ids": [
+      "champions-2024:11058:4581"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 400,
+    "height": 400,
+    "original_size": [
+      400,
+      400
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b2a7fa7c5ca3631da5db6c0102c13b7df835b6c758f817048b24827566cdfd86",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/G2 Esports/icy.jpg",
+    "relative": "2024/G2 Esports/icy.jpg",
+    "card_ids": [
+      "champions-2024:11058:8402"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2047,
+    "height": 1365,
+    "original_size": [
+      2047,
+      1365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "8efc92ac48608fd36964d344d20cdeff5080d50f191cdf229d0eb1c26d63c9fe",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/G2 Esports/leaf.webp",
+    "relative": "2024/G2 Esports/leaf.webp",
+    "card_ids": [
+      "champions-2024:11058:7873"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1281,
+    "original_size": [
+      1920,
+      1281
+    ],
+    "meaningful_alpha": false,
+    "sha256": "f8ad3f4ef0807a05230b0cde9449954dd350bc11decbb6d23603254035d89739",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/G2 Esports/trent.jpg",
+    "relative": "2024/G2 Esports/trent.jpg",
+    "card_ids": [
+      "champions-2024:11058:15500"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1280,
+    "height": 720,
+    "original_size": [
+      1280,
+      720
+    ],
+    "meaningful_alpha": false,
+    "sha256": "6abb2fc2004dd72f2ca9e33a03b9c1745bf3b356dd32a37144b2569f5fbab981",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/G2 Esports/valyn.jpg",
+    "relative": "2024/G2 Esports/valyn.jpg",
+    "card_ids": [
+      "champions-2024:11058:3885"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1024,
+    "height": 683,
+    "original_size": [
+      1024,
+      683
+    ],
+    "meaningful_alpha": false,
+    "sha256": "cca5123f8da2163938a55cf2c2f92b196148512d2276eb9d55048c3cc5d854b4",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Gen.G/Karon.png",
+    "relative": "2024/Gen.G/Karon.png",
+    "card_ids": [
+      "champions-2024:17:34974"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 1920,
+    "height": 1080,
+    "original_size": [
+      1920,
+      1080
+    ],
+    "meaningful_alpha": false,
+    "sha256": "83f0acd49c3495050cd4d35752210a497d05e7453aadaf4dcaed9b911e10cc51",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Gen.G/Lakia.jpeg",
+    "relative": "2024/Gen.G/Lakia.jpeg",
+    "card_ids": [
+      "champions-2024:17:773"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "original_size": [
+      1920,
+      1080
+    ],
+    "meaningful_alpha": false,
+    "sha256": "f8e07dc4ce998cd1609e4fe6859dda14a6cc86aa6ff9477a57b8150d4aa0357d",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Gen.G/Meteor.avif",
+    "relative": "2024/Gen.G/Meteor.avif",
+    "card_ids": [
+      "champions-2024:17:13039"
+    ],
+    "status": "matched",
+    "format": "AVIF",
+    "width": 1200,
+    "height": 1200,
+    "original_size": [
+      1200,
+      1200
+    ],
+    "meaningful_alpha": false,
+    "sha256": "000517c8144babb5d486dce7fc18a9b5dedda1898989042cfc22974fcde28a39",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Gen.G/Munchkin.jpeg",
+    "relative": "2024/Gen.G/Munchkin.jpeg",
+    "card_ids": [
+      "champions-2024:17:2489"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "original_size": [
+      1920,
+      1080
+    ],
+    "meaningful_alpha": false,
+    "sha256": "65a374ef5f3fcf5e1de5f0eff1765bf6be9b1e42ba2db13b704943848373e868",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Gen.G/t3xture.jpeg",
+    "relative": "2024/Gen.G/t3xture.jpeg",
+    "card_ids": [
+      "champions-2024:17:9196"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "original_size": [
+      1920,
+      1080
+    ],
+    "meaningful_alpha": false,
+    "sha256": "a6cd2d3ae8f6bc3a544e1e0327a5d41115787edf2de79e9c12c161cce31bf58a",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/Flex1n.jpg",
+    "relative": "2024/Guangzhou Huadu Bilibili Gaming/Flex1n.jpg",
+    "card_ids": [
+      "champions-2024:12010:4705"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2048,
+    "height": 1366,
+    "original_size": [
+      2048,
+      1366
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b4ca8d11e4607384153a8f6fe2c48d62959cff5d29349f10e069de75d44e6ff8",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/Knight.jpeg",
+    "relative": "2024/Guangzhou Huadu Bilibili Gaming/Knight.jpeg",
+    "card_ids": [
+      "champions-2024:12010:4774"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2000,
+    "height": 1334,
+    "original_size": [
+      2000,
+      1334
+    ],
+    "meaningful_alpha": false,
+    "sha256": "204c0eb171ccc50982b52545ce0febba40765b60679661e4ecbd749a577bb650",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/nephh.jpeg",
+    "relative": "2024/Guangzhou Huadu Bilibili Gaming/nephh.jpeg",
+    "card_ids": [
+      "champions-2024:12010:10698"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 447,
+    "height": 447,
+    "original_size": [
+      447,
+      447
+    ],
+    "meaningful_alpha": false,
+    "sha256": "9479c11f7ee98a37d345093e4ad8dee939aa12900dff7def1df7b2ad0581a9b4",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/whzy.jpeg",
+    "relative": "2024/Guangzhou Huadu Bilibili Gaming/whzy.jpeg",
+    "card_ids": [
+      "champions-2024:12010:4885"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 452,
+    "height": 678,
+    "original_size": [
+      452,
+      678
+    ],
+    "meaningful_alpha": false,
+    "sha256": "3ef745aa2eef710346c8f4589084eec882f2e383891997ec7e8685a26db4d011",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/yosemite.webp",
+    "relative": "2024/Guangzhou Huadu Bilibili Gaming/yosemite.webp",
+    "card_ids": [
+      "champions-2024:12010:6022"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 1200,
+    "height": 675,
+    "original_size": [
+      1200,
+      675
+    ],
+    "meaningful_alpha": false,
+    "sha256": "9a74aca99e4ff1eeaf4e654e68c9cab3755ff850f558c01e8cd640e0efbf1ed7",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KIWOOM DRX/BeYN.jpg",
+    "relative": "2024/KIWOOM DRX/BeYN.jpg",
+    "card_ids": [
+      "champions-2024:8185:4678"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1024,
+    "height": 683,
+    "original_size": [
+      1024,
+      683
+    ],
+    "meaningful_alpha": false,
+    "sha256": "390191fc751b877a0ba45c225033130dc24be2e4c4757ebd9b2b5a8177dbd8ac",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KIWOOM DRX/BuZz.jpg",
+    "relative": "2024/KIWOOM DRX/BuZz.jpg",
+    "card_ids": [
+      "champions-2024:8185:804"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1536,
+    "original_size": [
+      1920,
+      1536
+    ],
+    "meaningful_alpha": false,
+    "sha256": "3fbe772adfc5af805203a3dd0ccceb15e0e4320aef930fd346cb5609fe2b3d72",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KIWOOM DRX/Flashback.jpeg",
+    "relative": "2024/KIWOOM DRX/Flashback.jpeg",
+    "card_ids": [
+      "champions-2024:8185:35013"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 678,
+    "height": 452,
+    "original_size": [
+      678,
+      452
+    ],
+    "meaningful_alpha": false,
+    "sha256": "89546b61a3800273661da6638c592dce4267d5db7676e69aeeb32aa12d23789d",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KIWOOM DRX/Foxy9.jpeg",
+    "relative": "2024/KIWOOM DRX/Foxy9.jpeg",
+    "card_ids": [
+      "champions-2024:8185:11600"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 200,
+    "height": 200,
+    "original_size": [
+      200,
+      200
+    ],
+    "meaningful_alpha": false,
+    "sha256": "35d1ccc58a7c694efebd9c52172d31329597f178ecb8aa27dd95beb051817735",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KIWOOM DRX/MaKo.jpg",
+    "relative": "2024/KIWOOM DRX/MaKo.jpg",
+    "card_ids": [
+      "champions-2024:8185:4462"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1200,
+    "height": 630,
+    "original_size": [
+      1200,
+      630
+    ],
+    "meaningful_alpha": false,
+    "sha256": "04b264f98eb71b367606be1343671842d440b7add1b9215888fe5ce4a2dd74c2",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KRÜ Esports/Melser.jpeg",
+    "relative": "2024/KRÜ Esports/Melser.jpeg",
+    "card_ids": [
+      "champions-2024:2355:1311"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 739,
+    "height": 415,
+    "original_size": [
+      739,
+      415
+    ],
+    "meaningful_alpha": false,
+    "sha256": "709223b5bb4a0634c2c986ab3db666d45ed81742016922423f06ed428e9c7386",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KRÜ Esports/Shyy.webp",
+    "relative": "2024/KRÜ Esports/Shyy.webp",
+    "card_ids": [
+      "champions-2024:2355:24007"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 300,
+    "height": 402,
+    "original_size": [
+      300,
+      402
+    ],
+    "meaningful_alpha": true,
+    "sha256": "27cdc08b8c0fe580732b13e41b5acc6e1d04c9d403b0a6381a182a47b098fd63",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KRÜ Esports/heat.jpg",
+    "relative": "2024/KRÜ Esports/heat.jpg",
+    "card_ids": [
+      "champions-2024:2355:8673"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 428,
+    "height": 285,
+    "original_size": [
+      428,
+      285
+    ],
+    "meaningful_alpha": false,
+    "sha256": "fb881a6c07609678a8b4b76c8fa767ebd2c2087fa65fe8a5a85827084a470c43",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KRÜ Esports/keznit.avif",
+    "relative": "2024/KRÜ Esports/keznit.avif",
+    "card_ids": [
+      "champions-2024:2355:2462"
+    ],
+    "status": "matched",
+    "format": "AVIF",
+    "width": 640,
+    "height": 427,
+    "original_size": [
+      640,
+      427
+    ],
+    "meaningful_alpha": false,
+    "sha256": "fea0bd9be0b87ec9b4aea44c05bced162ab1ac2462ded4faefa68d0064670f1d",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/KRÜ Esports/mta.jpg",
+    "relative": "2024/KRÜ Esports/mta.jpg",
+    "card_ids": [
+      "champions-2024:2355:36169"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 400,
+    "height": 400,
+    "original_size": [
+      400,
+      400
+    ],
+    "meaningful_alpha": false,
+    "sha256": "dbdd9516ba5266f971ab8a720f4f023bdbca60c7a71d505d961eca94c06f69c4",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/LEVIATÁN/C0M.webp",
+    "relative": "2024/LEVIATÁN/C0M.webp",
+    "card_ids": [
+      "champions-2024:2359:619"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1279,
+    "original_size": [
+      1920,
+      1279
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b121c84b08c9a70146a14267095441c7e2c81e93960efb3ccd85657f822d5f60",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/LEVIATÁN/Mazino.jpg",
+    "relative": "2024/LEVIATÁN/Mazino.jpg",
+    "card_ids": [
+      "champions-2024:2359:7603"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 828,
+    "height": 552,
+    "original_size": [
+      828,
+      552
+    ],
+    "meaningful_alpha": false,
+    "sha256": "02fc6ee053591086f7d62b9ba5764858273f6aa1ecb1835fc2407229c2ff66fd",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/LEVIATÁN/aspas.webp",
+    "relative": "2024/LEVIATÁN/aspas.webp",
+    "card_ids": [
+      "champions-2024:2359:8480"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1080,
+    "original_size": [
+      1920,
+      1080
+    ],
+    "meaningful_alpha": false,
+    "sha256": "d902a9b0e43240ebfb91fb9f35c9f208c4fd23c1d79add7d2c2e7188b36a58c2",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/LEVIATÁN/kiNgg.jpg",
+    "relative": "2024/LEVIATÁN/kiNgg.jpg",
+    "card_ids": [
+      "champions-2024:2359:8549"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1600,
+    "height": 1067,
+    "original_size": [
+      1600,
+      1067
+    ],
+    "meaningful_alpha": false,
+    "sha256": "55ee5218c09a19efb824b8f839c992818bff279922ccbb78794b476d1e602cfc",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/LEVIATÁN/tex.webp",
+    "relative": "2024/LEVIATÁN/tex.webp",
+    "card_ids": [
+      "champions-2024:2359:1818"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 300,
+    "height": 375,
+    "original_size": [
+      300,
+      375
+    ],
+    "meaningful_alpha": true,
+    "sha256": "909d2fc6f08459c6c8293c9a78ecd5d23392ea87f44b9f77900dbae04ab93621",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Paper Rex/Jinggg.png",
+    "relative": "2024/Paper Rex/Jinggg.png",
+    "card_ids": [
+      "champions-2024:624:7378"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 800,
+    "height": 534,
+    "original_size": [
+      800,
+      534
+    ],
+    "meaningful_alpha": false,
+    "sha256": "68939a5d08760cf912d034c19d084330042728fc3af741d8eacef6d3f75555f6",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Paper Rex/d4v41.jpg",
+    "relative": "2024/Paper Rex/d4v41.jpg",
+    "card_ids": [
+      "champions-2024:624:9803"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 800,
+    "height": 800,
+    "original_size": [
+      800,
+      800
+    ],
+    "meaningful_alpha": false,
+    "sha256": "1542646168d494dbd66d8c55b9e52c898ee908bef4ad38a7765e19eabb2e3c00",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Paper Rex/f0rsakeN.jpg",
+    "relative": "2024/Paper Rex/f0rsakeN.jpg",
+    "card_ids": [
+      "champions-2024:624:9801"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 800,
+    "height": 800,
+    "original_size": [
+      800,
+      800
+    ],
+    "meaningful_alpha": false,
+    "sha256": "07a90819c101f8ac487413d8aca268cd827c225f862e69b1deaba99c45b7f1fe",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Paper Rex/mindfreak.jpg",
+    "relative": "2024/Paper Rex/mindfreak.jpg",
+    "card_ids": [
+      "champions-2024:624:9800"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 800,
+    "height": 800,
+    "original_size": [
+      800,
+      800
+    ],
+    "meaningful_alpha": false,
+    "sha256": "0a40a3c7a4cd86f93567292f68c6d18ff2bb2d34e107de0d443d41dfc2870f20",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Paper Rex/something.jpg",
+    "relative": "2024/Paper Rex/something.jpg",
+    "card_ids": [
+      "champions-2024:624:17086"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 800,
+    "height": 800,
+    "original_size": [
+      800,
+      800
+    ],
+    "meaningful_alpha": false,
+    "sha256": "c2c5636b93f8fbd90f52637cd031a5afc56c966c0b4591bc8ef811214292ef70",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Sentinels/Sacy.jpeg",
+    "relative": "2024/Sentinels/Sacy.jpeg",
+    "card_ids": [
+      "champions-2024:2:659"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 631,
+    "height": 486,
+    "original_size": [
+      631,
+      486
+    ],
+    "meaningful_alpha": false,
+    "sha256": "bd731f4a0475b5c52c4034d5d5f4d58d9ecc74525849ba04b9284399d898948a",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Sentinels/TenZ.jpeg",
+    "relative": "2024/Sentinels/TenZ.jpeg",
+    "card_ids": [
+      "champions-2024:2:9"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 678,
+    "height": 452,
+    "original_size": [
+      678,
+      452
+    ],
+    "meaningful_alpha": false,
+    "sha256": "358bfebbb915e1d251f2eddfaf56fdbb75689c3e4cc7865f9207ecc64c0483fa",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Sentinels/Zellsis.jpeg",
+    "relative": "2024/Sentinels/Zellsis.jpeg",
+    "card_ids": [
+      "champions-2024:2:729"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 515,
+    "height": 388,
+    "original_size": [
+      515,
+      388
+    ],
+    "meaningful_alpha": false,
+    "sha256": "52eb4372896b1f3654ff48848e237c9a53bb8891c170951acae547c6c381aaea",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Sentinels/johnqt.jpeg",
+    "relative": "2024/Sentinels/johnqt.jpeg",
+    "card_ids": [
+      "champions-2024:2:1265"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1536,
+    "height": 2048,
+    "original_size": [
+      1536,
+      2048
+    ],
+    "meaningful_alpha": false,
+    "sha256": "9cf6ba29b43d723c861adc912056cf3737f7aa826e3290c652816cce8093f2a2",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Sentinels/zekken.webp",
+    "relative": "2024/Sentinels/zekken.webp",
+    "card_ids": [
+      "champions-2024:2:4004"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 950,
+    "height": 633,
+    "original_size": [
+      950,
+      633
+    ],
+    "meaningful_alpha": false,
+    "sha256": "098cbc19b9c4c2c0a69490640a1bd921ea8d56aa4043a798b10ef3b3450c632f",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/TALON/Crws.avif",
+    "relative": "2024/TALON/Crws.avif",
+    "card_ids": [
+      "champions-2024:8304:3977"
+    ],
+    "status": "matched",
+    "format": "AVIF",
+    "width": 640,
+    "height": 427,
+    "original_size": [
+      640,
+      427
+    ],
+    "meaningful_alpha": false,
+    "sha256": "e25a430a8b60f7126ffe9ecc607fde5bf79bb3298c6ae5cde9444409393ad3a3",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/TALON/Governor.avif",
+    "relative": "2024/TALON/Governor.avif",
+    "card_ids": [
+      "champions-2024:8304:3980"
+    ],
+    "status": "matched",
+    "format": "AVIF",
+    "width": 1920,
+    "height": 1280,
+    "original_size": [
+      1920,
+      1280
+    ],
+    "meaningful_alpha": false,
+    "sha256": "b8ecd80ad09ece39458ceb1eadbf1ccda0aab307a8e4d75d0df3b44724acb599",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/TALON/JitBoyS.webp",
+    "relative": "2024/TALON/JitBoyS.webp",
+    "card_ids": [
+      "champions-2024:8304:13788"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 450,
+    "height": 253,
+    "original_size": [
+      450,
+      253
+    ],
+    "meaningful_alpha": false,
+    "sha256": "91a56a54718606a7ef07969f43290d0c063389ace943fb2cb6c7737e3b7359db",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/TALON/ban.jpg",
+    "relative": "2024/TALON/ban.jpg",
+    "card_ids": [
+      "champions-2024:8304:5129"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2047,
+    "height": 1365,
+    "original_size": [
+      2047,
+      1365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "de358eaaf386fdac9c6baf5a3577ceb189d1f934ef0668fc153453ea2b9515c4",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/TALON/primmie.jpeg",
+    "relative": "2024/TALON/primmie.jpeg",
+    "card_ids": [
+      "champions-2024:8304:25255"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 619,
+    "height": 495,
+    "original_size": [
+      619,
+      495
+    ],
+    "meaningful_alpha": false,
+    "sha256": "6115ba0defb9ee05dc880031918ddf4c1ad29fd3f1ad306ad792f7f5b11c2419",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Heretics/Boo.webp",
+    "relative": "2024/Team Heretics/Boo.webp",
+    "card_ids": [
+      "champions-2024:1001:1144"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 480,
+    "height": 620,
+    "original_size": [
+      480,
+      620
+    ],
+    "meaningful_alpha": true,
+    "sha256": "9e3bde27df13ffbf3f96a59d3112e8e2607e336436b1a12eb2de739a8653c7c7",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Heretics/MiniBoo.png",
+    "relative": "2024/Team Heretics/MiniBoo.png",
+    "card_ids": [
+      "champions-2024:1001:18350"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 799,
+    "height": 418,
+    "original_size": [
+      799,
+      418
+    ],
+    "meaningful_alpha": false,
+    "sha256": "1abb3ec6065e1d63d2215cd31c6c8b46c4be9da6d33dd023c0f540aa8b2acaf9",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Heretics/RieNs.jpg",
+    "relative": "2024/Team Heretics/RieNs.jpg",
+    "card_ids": [
+      "champions-2024:1001:10971"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 2048,
+    "height": 1365,
+    "original_size": [
+      2048,
+      1365
+    ],
+    "meaningful_alpha": false,
+    "sha256": "e0283a7a99cfa1493063a3b9a2f2c4e242d7c5e320fdfb4d25e37801a15eff53",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Heretics/Wo0t.webp",
+    "relative": "2024/Team Heretics/Wo0t.webp",
+    "card_ids": [
+      "champions-2024:1001:21328"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 480,
+    "height": 630,
+    "original_size": [
+      480,
+      630
+    ],
+    "meaningful_alpha": true,
+    "sha256": "a6139aa052bde35b93d153715c288792f865189c2fe1e1af266ae8bacd6f687b",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Heretics/benjyfishy.jpg",
+    "relative": "2024/Team Heretics/benjyfishy.jpg",
+    "card_ids": [
+      "champions-2024:1001:29873"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 1150,
+    "height": 550,
+    "original_size": [
+      1150,
+      550
+    ],
+    "meaningful_alpha": false,
+    "sha256": "be20da93640d4cc0b57099b37291bf0c747155ab5df07034ddc2043890ecf699",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Vitality/Kicks.jpeg",
+    "relative": "2024/Team Vitality/Kicks.jpeg",
+    "card_ids": [
+      "champions-2024:2059:11134"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 447,
+    "height": 447,
+    "original_size": [
+      447,
+      447
+    ],
+    "meaningful_alpha": false,
+    "sha256": "d24bd4b2fbed40c16f5fc3d01d4b20a4152ed9730cfad913a9e5080968a7d4f7",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Vitality/Sayf.webp",
+    "relative": "2024/Team Vitality/Sayf.webp",
+    "card_ids": [
+      "champions-2024:2059:312"
+    ],
+    "status": "matched",
+    "format": "WEBP",
+    "width": 300,
+    "height": 360,
+    "original_size": [
+      300,
+      360
+    ],
+    "meaningful_alpha": true,
+    "sha256": "0a028e71d548050a7513c9b3cea55becb451b172528035af2bfbab3b02928dd6",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Vitality/ceNder.jpeg",
+    "relative": "2024/Team Vitality/ceNder.jpeg",
+    "card_ids": [
+      "champions-2024:2059:4321"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 300,
+    "height": 300,
+    "original_size": [
+      300,
+      300
+    ],
+    "meaningful_alpha": false,
+    "sha256": "d719f9cf94dde0537f67944226d025c56cda10d054376a9bf173996bbf65e5da",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Vitality/runneR.png",
+    "relative": "2024/Team Vitality/runneR.png",
+    "card_ids": [
+      "champions-2024:2059:21610"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 200,
+    "height": 200,
+    "original_size": [
+      200,
+      200
+    ],
+    "meaningful_alpha": true,
+    "sha256": "4c5df9f503734edb2bec544f694bd14dac342b7f087642aa908cd6eb010cccc1",
+    "orientation": "square"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Team Vitality/trexx.jpg",
+    "relative": "2024/Team Vitality/trexx.jpg",
+    "card_ids": [
+      "champions-2024:2059:2168"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 428,
+    "height": 285,
+    "original_size": [
+      428,
+      285
+    ],
+    "meaningful_alpha": false,
+    "sha256": "2c916310ba71d2706be8afa035140fdd387cca9dda176293a4ff7e3e2f053efa",
+    "orientation": "landscape"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Trace Esports/Biank.jpeg",
+    "relative": "2024/Trace Esports/Biank.jpeg",
+    "card_ids": [
+      "champions-2024:12685:3021"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 365,
+    "height": 547,
+    "original_size": [
+      365,
+      547
+    ],
+    "meaningful_alpha": false,
+    "sha256": "6a321b9b4d90c5d944eaf67eeb5fe6f5cd756907fa104713968d455c56637bf4",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Trace Esports/FengF.png",
+    "relative": "2024/Trace Esports/FengF.png",
+    "card_ids": [
+      "champions-2024:12685:4770"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 667,
+    "height": 1000,
+    "original_size": [
+      667,
+      1000
+    ],
+    "meaningful_alpha": true,
+    "sha256": "e32341d25dc153d99e4ccb8042304917c6993df2714bfd6f9eb1a8d9d3fe5497",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Trace Esports/Kai.png",
+    "relative": "2024/Trace Esports/Kai.png",
+    "card_ids": [
+      "champions-2024:12685:37494"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 667,
+    "height": 1000,
+    "original_size": [
+      667,
+      1000
+    ],
+    "meaningful_alpha": true,
+    "sha256": "b3385cbfdb41b166ffd5668ae5441c36e833c935a88cc24dc1fd078d6bcc1f9c",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Trace Esports/LuoK1ng.jpeg",
+    "relative": "2024/Trace Esports/LuoK1ng.jpeg",
+    "card_ids": [
+      "champions-2024:12685:3045"
+    ],
+    "status": "matched",
+    "format": "JPEG",
+    "width": 365,
+    "height": 547,
+    "original_size": [
+      365,
+      547
+    ],
+    "meaningful_alpha": false,
+    "sha256": "085f149cb5636f63a699ddfba52310f001d289255d475d960a60b56e4f98dff8",
+    "orientation": "portrait"
+  },
+  {
+    "path": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Trace Esports/heybay.png",
+    "relative": "2024/Trace Esports/heybay.png",
+    "card_ids": [
+      "champions-2024:12685:4712"
+    ],
+    "status": "matched",
+    "format": "PNG",
+    "width": 667,
+    "height": 1000,
+    "original_size": [
+      667,
+      1000
+    ],
+    "meaningful_alpha": true,
+    "sha256": "29b32b748aa073c051f2fc1c100e7dbf31137d2aea65a3b48094a0abfce29cb3",
+    "orientation": "portrait"
+  }
+]

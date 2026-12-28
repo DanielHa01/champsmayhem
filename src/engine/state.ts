@@ -1,5 +1,7 @@
 import { ENGINE_VERSION, SLOTS, type BroadcastConfig, type GameData, type PendingOpponent, type PlayedSeries, type Roster, type RunState, type Slot } from './types.ts';
 import { consumeMaps, createMapPool, validateMapCapacity } from './maps.ts';
+import { groupPowers, groupWinner, sampleGroup, type GroupPowers } from './group.ts';
+import { teamPower } from './power.ts';
 import { emptyRoster, getLegalSlots, isCompleteRoster, makeOffers } from './draft.ts';
 import { createRng } from './random.ts';
 import { draftOpponent } from './opponent.ts';
@@ -62,8 +64,27 @@ export function prepareSeriesAction(state: RunState, data: GameData, commentary:
   const prepared = state.pendingOpponent ? { pending: state.pendingOpponent, error: null } : prepareOpponentAction(state, data);
   if (!prepared.pending) return { ...action, error: prepared.error };
   const { opponent, rngStart, rngSimulation } = prepared.pending;
+  const roster = state.roster;
   const rng = createRng(rngSimulation);
-  const simulation = simulateSeries(state.stage, state.roster, opponent.roster, data, rng);
+  let forecast: GroupPowers | undefined;
+  let winner;
+  if (state.stage === 'group') {
+    const opener = state.history[0];
+    if (!opener) {
+      const ids = SLOTS.map(slot => data.cardById.get(roster[slot])!.player_id);
+      try {
+        forecast = groupPowers(data, ids, opponent, rngSimulation);
+      } catch (error) {
+        return { ...action, error: error instanceof Error ? error.message : 'Group generation failed.' };
+      }
+    }
+    const powers = opener?.groupPowers ?? forecast;
+    if (powers) {
+      const power = teamPower(SLOTS.map(slot => data.cardById.get(roster[slot])!.overall_rating!)).power;
+      winner = groupWinner(sampleGroup(power, powers, opener?.rngSimulation ?? rngSimulation), state.history.length);
+    }
+  }
+  const simulation = simulateSeries(state.stage, state.roster, opponent.roster, data, rng, undefined, winner);
   try {
     const assigned = consumeMaps(state.mapPool ?? createMapPool(state.seed, state.stage), simulation.maps.length);
     simulation.maps = simulation.maps.map((map, index) => ({ ...map, mapId: assigned.ids[index] }));
@@ -71,7 +92,7 @@ export function prepareSeriesAction(state: RunState, data: GameData, commentary:
     return { ...action, error: error instanceof Error ? error.message : 'Map configuration error.' };
   }
   simulation.broadcast = buildBroadcast(simulation, state.roster, data, rngSimulation, commentary);
-  return { ...action, series: { ...simulation, opponent, rngStart, rngSimulation, rngEnd: rng.state() } };
+  return { ...action, series: { ...simulation, ...(forecast && { groupPowers: forecast }), opponent, rngStart, rngSimulation, rngEnd: rng.state() } };
 }
 
 export function reduceRun(state: RunState, action: RunAction, data: GameData): RunState {

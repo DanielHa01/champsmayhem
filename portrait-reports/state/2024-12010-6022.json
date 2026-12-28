@@ -1,0 +1,174 @@
+{
+  "card_id": "champions-2024:12010:6022",
+  "year": 2024,
+  "team": "Guangzhou Huadu Bilibili Gaming",
+  "player": "yosemite",
+  "draft_eligible": true,
+  "original_file": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-originals/2024/Guangzhou Huadu Bilibili Gaming/yosemite.webp",
+  "original_format": "WEBP",
+  "original_width": 1200,
+  "original_height": 675,
+  "category": "landscape_unclassified",
+  "strategy": "extract_subject_face_eye_alignment",
+  "model": "birefnet-portrait",
+  "face_detection": "detected",
+  "face_count": 1,
+  "original_face_size": [
+    120.29,
+    166.35
+  ],
+  "normalized_face_size": [
+    120.29097747802734,
+    166.3502655029297
+  ],
+  "output_file": "/Users/duongha/Documents/GitHub/champsmayhem/public/portraits/2024/12010/6022.webp",
+  "output_dimensions": "450x663",
+  "output_bytes": 44374,
+  "status": "success",
+  "exported": true,
+  "quality_warnings": [],
+  "error": "",
+  "override_applied": false,
+  "source_sha256": "9a74aca99e4ff1eeaf4e654e68c9cab3755ff850f558c01e8cd640e0efbf1ed7",
+  "output_sha256": "3527e9be7f958a2705e61baf75781e1ea05af33cc7302241a1a2c29385e1ab46",
+  "fingerprint": "c300a8ddaa73d46603d74722f5323527b940cea08c68b67f454ed4f5cde4c9da",
+  "reused": false,
+  "previous_source_sha256": null,
+  "previous_mask": null,
+  "automatic_mask": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-reports/masks/champions-2024-12010-6022/automatic.png",
+  "base_mask": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-reports/masks/champions-2024-12010-6022/automatic.png",
+  "current_mask": "/Users/duongha/Documents/GitHub/champsmayhem/portrait-reports/masks/champions-2024-12010-6022/current.png",
+  "output_width": 450,
+  "output_height": 663,
+  "diagnostics": {
+    "source_face_box": [
+      538.0590209960938,
+      70.01078796386719,
+      658.3499984741211,
+      236.36105346679688
+    ],
+    "source_eyes": [
+      [
+        567.91259765625,
+        131.2152557373047
+      ],
+      [
+        629.3859252929688,
+        133.43014526367188
+      ]
+    ],
+    "face_box_output": [
+      163.05902099609375,
+      58.01078796386719,
+      283.3499984741211,
+      224.36105346679688
+    ],
+    "face_size": [
+      120.29097747802734,
+      166.3502655029297
+    ],
+    "scale": 1,
+    "offset": [
+      -375,
+      -12
+    ],
+    "foreground": [
+      0,
+      0,
+      450,
+      663
+    ],
+    "eyes_output": [
+      223.64926147460938,
+      120.32270050048828
+    ],
+    "head_top_output": 2.9995549138386792,
+    "shoulder_y": 303,
+    "shoulder_span": [
+      439,
+      760
+    ],
+    "available_torso": 438.64,
+    "reference_frame": {
+      "width": 512,
+      "height": 640,
+      "subjectBounds": {
+        "x": 0.02734375,
+        "y": 0.0609375,
+        "width": 0.947265625,
+        "height": 0.9390625
+      },
+      "method": "pipeline",
+      "lowResolution": false,
+      "faceSize": {
+        "width": 0.25421875,
+        "height": 0.28125
+      },
+      "eyeCenter": {
+        "x": 0.5,
+        "y": 0.259375
+      },
+      "headTop": 0.061015625,
+      "faceBounds": {
+        "x": 0.371953125,
+        "y": 0.15403125,
+        "width": 0.25421875000000005,
+        "height": 0.28125
+      },
+      "cameraVersion": 2
+    },
+    "reference_transform": {
+      "scale": 1.0820541792091694,
+      "x": 13.77031720343848,
+      "y": 35.984650150510035
+    },
+    "trim_bounds": [
+      375,
+      12,
+      825,
+      675
+    ],
+    "source_size": [
+      1200,
+      675
+    ]
+  },
+  "provenance": {
+    "source": "9a74aca99e4ff1eeaf4e654e68c9cab3755ff850f558c01e8cd640e0efbf1ed7",
+    "override": {},
+    "model": "birefnet-portrait",
+    "weights": {
+      "yunet": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+      "birefnet-portrait": "1ba1c8ff5a7bbfadc8d8d13fb11d7be793f91f23d9d466549e37a854f6668f99"
+    },
+    "config": {
+      "export": "full-source-v1",
+      "quality": 90,
+      "provider": "auto",
+      "category": "landscape_unclassified",
+      "observation_warnings": [],
+      "output_size": [
+        512,
+        640
+      ]
+    },
+    "version": "2.0.0",
+    "code": {
+      "core.py": "173414280df9f16d1d2f12a511221027b361fb28a4f77f0be069f561b8510300",
+      "process.py": "8d2d2e2f538bca93781bd31e0e537533faac61422ff1df3209f3790230057b87",
+      "inventory.py": "25d7c32ea43380c40500ac26cdde4fba78582ba3183c4b6ad9fed4e89d8e3f60",
+      "masking.py": "8e574d2afa58e62900c8c065478c3858b7af41b97f29c71843524c85ac934d54"
+    },
+    "dependencies": {
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "opencv-python-headless": "5.1.0.95",
+      "onnxruntime": "1.32.0"
+    }
+  },
+  "seconds": 16.809,
+  "backend": [
+    "CPUExecutionProvider"
+  ],
+  "visual_review": "pending"
+}

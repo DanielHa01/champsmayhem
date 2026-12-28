@@ -81,4 +81,4 @@ npm run build
 .venv/bin/python scripts/portraits/qa_nondestructive.py
 ```
 
-The last command stages six representative real-photo cases without accepting them or running full batches. See [verification evidence and limitations](qa/portrait-masks/README.md). Earlier [restoration evidence](../portrait-reports/restoration/README.md) documents the previous fixed-canvas pipeline and remains historical evidence, not the current export contract.
+The last command stages six representative real-photo cases without accepting them or running full batches.

@@ -1,6 +1,6 @@
 # AGENTS.md — Champs Mayhem game implementation contract
 
-**Baseline:** `champsmayhem-spec.md` v1.3. **Mission:** deliver the playable, tested game using the prepared `champions.json`. The data preparation tooling is a separate workflow and is not part of the website implementation.
+**Baseline:** `docs/champsmayhem-spec.md` v1.3. **Mission:** deliver the playable, tested game using the prepared `champions.json`. The data preparation tooling is a separate workflow and is not part of the website implementation.
 
 ## 1. Authority and boundaries
 
@@ -69,7 +69,7 @@ Deliver functional screens using canonical engine functions. Playwright coverage
 A playable MVP requires valid prepared data, all game acceptance criteria passing, deterministic save/replay, five locked roles, randomized stage-band opponents, legal match progression, late-round highlights, champion-only MVP, responsive UI, passing clean build and tests, and measured gameplay balance. If only fixture-based checks have passed, mark the implementation as fixture-tested, not fully validated. No new product scope or deployment without owner approval.
 
 ## UI overhaul rules
-Read DESIGN_SYSTEM.md and UI_MAP.md before editing.
+Read docs/DESIGN_SYSTEM.md and docs/UI_MAP.md before editing.
 
 Presentation only. You may change CSS, classNames, wrapper markup and SVG/canvas styling.
 Do not change: useReducer, dispatch calls or payloads, useState, effects, timers, refs,

@@ -1,6 +1,6 @@
 # Champs Mayhem
 
-A static, browser-only VALORANT fantasy draft and tournament game implementing [specification v1.3](champsmayhem-spec.md) with outcome-first engine v1.7 and [performance-driven commentary](docs/performance-commentary.md). Draft five historical Champions cards into Duelist, Initiator, Controller, Sentinel and Flex, then play through groups and the knockout ladder. No accounts, runtime server, live statistics requests or external services.
+A static, browser-only VALORANT fantasy draft and tournament game implementing [specification v1.3](docs/champsmayhem-spec.md) with outcome-first engine v1.7 and performance-driven commentary. Draft five historical Champions cards into Duelist, Initiator, Controller, Sentinel and Flex, then play through groups and the knockout ladder. No accounts, runtime server, live statistics requests or external services.
 
 ## Run locally
 
@@ -35,11 +35,11 @@ The extraction tool retains the global 80% ACS coverage requirement. Its only do
 Reproduce the eligible-only export from the unchanged local source database and run its independent synthetic regression tests:
 
 ```sh
-.venv/bin/python extract_champions_v2.py --db data/source/vct-0f1d3a7b.duckdb --out data
-python3 -m unittest discover -s tests -p test_extraction.py -v
+.venv/bin/python scripts/extract_champions_v2.py --db data/source/vct-0f1d3a7b.duckdb --out data
+PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_extraction.py -v
 ```
 
-The exporter requires the Python `duckdb` package and opens the database read-only. The regression tests need only Python's standard library. Ratings retain the existing role/year percentile normalization and `v3-decimal` power formula; restoring the ten cards recalculates the 2023 peer population. One-map Lakia (2021) remains excluded. See [recovery verification and measurements](docs/qa/bind-2023-recovery.md).
+The exporter requires the Python `duckdb` package and opens the database read-only. The regression tests need only Python's standard library. Ratings retain the existing role/year percentile normalization and `v3-decimal` power formula; restoring the ten cards recalculates the 2023 peer population. One-map Lakia (2021) remains excluded.
 
 ## Checks
 
@@ -51,8 +51,8 @@ npx playwright install chromium
 npm run test:e2e
 npm run build
 npm run qa:mvp
-npm run --silent qa:commentary > docs/qa/performance-commentary.json
-npm run --silent qa:balance > docs/qa/fair-mvp-balance.json
+npm run --silent qa:commentary
+npm run --silent qa:balance
 ```
 
 Playwright runs the production build on desktop and at a 360px mobile viewport. An installed Google Chrome can be selected with `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. Browser installation is needed only once. CI uses Node 24, `npm ci` and Chromium.
@@ -86,8 +86,6 @@ Each series forks domain-separated outcome, score and contribution streams from 
 
 Map selection uses another independent stream keyed by run seed and stage. The eligible pool comes from the existing local map asset mapping, shuffled with Fisher–Yates. Its saved cursor advances only for played maps; all group series share one pool, and a new stage resets it. Configuration requires nine unique maps for groups, three for QF/SF and five for the final. No map selection draw changes gameplay or MVP randomness.
 
-See [threshold and map-pool verification](docs/qa/threshold-maps.md) for current boundary trials, prepared/synthetic tournament rates, map uniqueness and save compatibility. Earlier [outcome-first measurements](docs/qa/outcome-first.md) describe the previous odds and remain historical evidence.
-
 ## Contributions, commentary and portraits
 
 All played stages feed the impact ledger with stage units 4 / 4 / 5 / 6. Only champions receive MVP: total units, final units, semifinal units and credited rounds rank performance; a separate run-seeded uniform draw resolves full ties. Stable identities canonicalize random contributor populations so reassignment cannot change individual credit. Canonical IDs in a tied candidate list establish enumeration only, never a priority or winning tie-break.
@@ -104,10 +102,6 @@ Every player-card variant uses `PlayerPortrait` with a fixed 4:5 frame and one t
 
 Saves use `champs-mayhem:v1.7`. Valid v1.6 runs upgrade while preserving frozen results, RNG states, map IDs, commentary and MVP. New series use the threshold rules. A resumed stage excludes all known previously assigned eligible maps; unknown or missing historical artwork stays neutral. The old save key is retired only after the upgraded copy is written successfully. Versions v1.3–v1.5 remain incompatible and require confirmed restart.
 
-## Verification evidence
-
-See [current commentary verification](docs/qa/performance-commentary.md), [commentary measurements](docs/qa/performance-commentary.json) and [balance regression](docs/qa/performance-commentary-balance.json). Earlier [threshold/map verification](docs/qa/threshold-maps.md), [fair MVP verification](docs/qa/fair-mvp.md) and [implementation status](docs/qa/status.md) preserve historical evidence. This revision changes commentary selection and wording; simulation, power, map assignment, contribution/MVP scoring, opponent bands and UI timing are preserved.
-
 ## Hosting
 
 `vercel.json` configures a Vite static build with output `dist`. There are no server functions. The built site uses only its own static HTML, JavaScript, CSS, JSON chunk and icon. No deployment has been performed; publication requires the owner’s approval.
@@ -118,7 +112,7 @@ Champs Mayhem is an independent fan game, unaffiliated with Riot Games or partic
 
 The portrait processor uses **BiRefNet Portrait** and the existing alpha preservation, cleanup, face detection and head/shoulder camera. New exports retain the complete cutout at its original resolution and aspect ratio, trimming only fully transparent padding. The former 512 × 640 framing is a virtual presentation reference; cards clip the oversized image with their existing overflow and retain their watermark, role header, dimensions and footer.
 
-Existing public portraits are unchanged by this implementation. Reprocess individual examples and review candidates before running a selected-year or full batch yourself. See [mask/editor verification](docs/qa/portrait-masks/README.md).
+Existing public portraits are unchanged by this implementation. Reprocess individual examples and review candidates before running a selected-year or full batch yourself.
 
 ```sh
 python3.12 -m venv .venv
@@ -211,6 +205,6 @@ npm run test:e2e:release
 RELEASE_SCREENSHOTS=1 npm run test:e2e -- tests/e2e/pre-release.spec.ts
 ```
 
-The browser suite covers tutorial persistence/replay, speed changes and frozen outcomes, audio preferences/failure, backfill/import/deletion, export dimensions/fallbacks, feedback privacy and viewport layouts. [Release verification and limitations](docs/qa/pre-release.md) includes measured balance and [desktop/mobile screenshots](docs/qa/pre-release/).
+The browser suite covers tutorial persistence/replay, speed changes and frozen outcomes, audio preferences/failure, backfill/import/deletion, export dimensions/fallbacks, feedback privacy and viewport layouts.
 
 Sound effects are original synthesized Web Audio oscillator cues in `src/features/audio.ts`; no third-party audio files, Riot music, voices or game effects are used. Historical portrait/team/map provenance and existing fan-game credits continue to apply. The development portrait editor remains excluded from public production routes and write APIs.

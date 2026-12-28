@@ -1,4 +1,5 @@
 import { canCompleteRoster, getEligibleTeams, isCompleteRoster } from './draft.ts';
+import { groupWinner, sampleGroup } from './group.ts';
 import { BANDS, opponentSignature } from './opponent.ts';
 import { POWER_UNITS, teamPower } from './power.ts';
 import { createRng, seriesStreams } from './random.ts';
@@ -61,7 +62,20 @@ function validateFrozenSeries(
   const rng = createRng(series.rngSimulation);
   const { outcome } = seriesStreams(rng);
   const userPower = teamPower(SLOTS.map(slot => data.cardById.get(roster[slot])!.overall_rating!)).power;
-  assert(series.winner === (legacy ? legacySeriesWinner : selectSeriesWinner)(userPower, series.opponent.power, series.stage, outcome.next()), 'Invalid saved predetermined winner.');
+  const opener = progression.history[0] ?? series;
+  if (series.groupPowers !== undefined) {
+    assert(progression.ordinal === 0 && Array.isArray(series.groupPowers) && series.groupPowers.length === 3 &&
+      series.groupPowers.every(power => Number.isFinite(power) && power >= BANDS.group[0] && power <= BANDS.group[1] &&
+        Math.round(power * 100) / 100 === power), 'Invalid saved group powers.');
+  }
+  if (!legacy && series.stage === 'group' && opener.groupPowers) {
+    assert(opener.groupPowers[progression.ordinal] === series.opponent.power, 'Invalid saved group opponent power.');
+    const path = sampleGroup(userPower, opener.groupPowers, opener.rngSimulation);
+    assert(series.winner === groupWinner(path, progression.ordinal), 'Invalid saved group winner.');
+  } else {
+    const select = legacy ? legacySeriesWinner : selectSeriesWinner;
+    assert(series.winner === select(userPower, series.opponent.power, series.stage, outcome.next()), 'Invalid saved predetermined winner.');
+  }
   assert(rng.state() === series.rngEnd, 'Invalid saved series generator end.');
 }
 

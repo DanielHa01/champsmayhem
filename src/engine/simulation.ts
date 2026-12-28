@@ -47,19 +47,19 @@ function mapWinner([user, opponent]: Score): Side | null {
   return null;
 }
 
-function winsNeeded(stage: Stage): number {
+export function winsNeeded(stage: Stage): number {
   return stage === 'final' ? 3 : 2;
 }
 
 export function simulateSeries(
   stage: Stage, user: CompleteRoster, opponent: CompleteRoster, data: GameData, rng: Rng,
-  distributions?: ScoreDistributions,
+  distributions?: ScoreDistributions, groupWinner?: Side,
 ): SeriesResult {
   const rosters = { user, opponent };
   const ratings = { user: ratingsFor(user, data), opponent: ratingsFor(opponent, data) };
   const base = { user: teamPower(ratings.user).power, opponent: teamPower(ratings.opponent).power };
   const streams = seriesStreams(rng);
-  const plan = planSeries(stage, base.user, base.opponent, streams.outcome, streams.scores, distributions);
+  const plan = planSeries(stage, base.user, base.opponent, streams.outcome, streams.scores, distributions, groupWinner);
   const maps: SimMap[] = [];
   const performance = streams.contributions;
   const order = { user: contributorOrder(user, data), opponent: contributorOrder(opponent, data) };

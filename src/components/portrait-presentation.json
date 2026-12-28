@@ -348,7 +348,8 @@
     "offsetX": -0.21
   },
   "champions-2023:624:9800": {
-    "offsetX": 0.085
+    "offsetX": 0.02,
+    "offsetY": -0.02
   },
   "champions-2023:624:9801": {
     "offsetX": -0.045
@@ -439,7 +440,7 @@
     "offsetX": 0.06
   },
   "champions-2024:12010:6022": {
-    "offsetX": -0.11
+    "offsetX": 0
   },
   "champions-2024:2:1265": {
     "offsetY": -0.1
@@ -899,5 +900,10 @@
   },
   "champions-2026:918:872": {
     "offsetY": -0.05
+  },
+  "champions-2022:2593:1457": {
+    "scale": 1.195,
+    "offsetX": -0.01,
+    "offsetY": 0.09
   }
 }

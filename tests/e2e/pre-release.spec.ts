@@ -127,6 +127,15 @@ test('history backfills collection and achievements once and deletion removes al
   await navigate(page, 'Achievements');
   await expect(page.getByText('World Champion', { exact: true })).toBeVisible();
   await expect(page.locator('.achievement-card.unlocked')).not.toHaveCount(0);
+  const filtersByCategory = page.getByRole('group', { name: 'Achievement categories' });
+  await filtersByCategory.getByRole('button', { name: 'Player Collection' }).click();
+  await expect(page.locator('.achievement-section')).toHaveText(['Discovery', 'Champion', 'MVP']);
+  await expect(page.getByRole('progressbar', { name: 'Complete Archive progress' })).toHaveAttribute('value', '5');
+  await expect(page.getByRole('progressbar', { name: 'Star Player progress' })).toHaveAttribute('value', '1');
+  await filtersByCategory.getByRole('button', { name: 'Daily Streak' }).click();
+  await expect(page.locator('.achievement-card')).toHaveCount(5);
+  await fit(page);
+  await filtersByCategory.getByRole('button', { name: 'All', exact: true }).click();
   await navigate(page, 'Hall of Fame');
   const filters = page.locator('.collection-filters');
   if (!await filters.evaluate(node => (node as HTMLDetailsElement).open)) await filters.getByText('Filter collection', { exact: true }).click();
@@ -139,6 +148,7 @@ test('history backfills collection and achievements once and deletion removes al
   await page.reload();
   await navigate(page, 'History');
   await expect(page.locator('.archive-list article')).toHaveCount(1);
+  await page.getByRole('button', { name: `Run actions ${run.seed}` }).click();
   await page.getByRole('button', { name: `Delete run ${run.seed}` }).click();
   await page.getByRole('button', { name: 'Confirm deletion' }).click();
   await expect(page.locator('.archive-list article')).toHaveCount(0);
@@ -159,7 +169,8 @@ test('import merges historical cards once, allows archived result export and pre
   await page.getByLabel('Import history').setInputFiles(file);
   await expect(page.locator('.archive-list article')).toHaveCount(1);
   await page.reload(); await navigate(page, 'History');
-  await page.locator('.archive-open').click();
+  await page.getByRole('button', { name: 'Run actions' }).click();
+  await page.getByRole('button', { name: 'Share result' }).click();
   await expect(page.locator('.mvp-badge')).toHaveCount(1);
   const downloading = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download Image' }).click();
   const download = await downloading;
@@ -280,13 +291,232 @@ test('archived result navigation returns home and replay preserves an active dra
   const store = addCompletedRun(emptyProgress(), completed(), data, '2026-12-01T00:00:00.000Z');
   await page.addInitScript(raw => { localStorage.setItem('cm:progress', raw); }, JSON.stringify(store));
   await init(page, active);
-  await navigate(page, 'History'); await page.locator('.archive-open').click();
+  await navigate(page, 'History'); await page.getByRole('button', { name: 'Run actions' }).click();
+  await page.getByRole('button', { name: 'Share result' }).click();
   await page.getByRole('button', { name: 'Champs Mayhem home' }).click();
   await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Download Image' })).toHaveCount(0);
-  await navigate(page, 'History'); await page.locator('.archive-open').click();
+  await navigate(page, 'History'); await page.getByRole('button', { name: 'Run actions' }).click();
+  await page.getByRole('button', { name: 'Share result' }).click();
   await page.getByRole('button', { name: 'Play Again' }).click();
   await expect(page.getByRole('dialog', { name: 'Draft a new legacy?' })).toBeVisible();
   await page.getByRole('button', { name: 'Keep current run' }).click();
   expect(await saved(page)).toEqual(active);
+});
+
+
+test('Stats follows imported history, player details and deletion', async ({ page }) => {
+  await init(page);
+  await navigate(page, 'Stats');
+  await expect(page.locator('.stat-tiles strong').first()).toHaveText('0');
+  await fit(page);
+  await page.locator('.daily-button').click();
+  await expect(page.locator('.daily-popup .week > span')).toHaveCount(7);
+  await page.keyboard.press('Escape');
+  const win = completed(144);
+  expect(win.status).toBe('champion');
+  let store = addCompletedRun(emptyProgress(), win, data, new Date().toISOString());
+  for (const seed of [11,12]) {
+    store = addCompletedRun(store, completed(seed), data, new Date().toISOString());
+  }
+  await navigate(page, 'History');
+  const file = { name:'stats.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(store)) };
+  await page.getByLabel('Import history').setInputFiles(file);
+  await expect(page.locator('.archive-list article')).toHaveCount(3);
+  await navigate(page, 'Stats');
+  await expect(page.locator('.daily-button')).toHaveText('1');
+  await expect(page.locator('.daily-button .ignite')).toHaveCount(0);
+  await expect(page.locator('.stat-tiles strong').first()).toHaveText('3');
+  if (page.viewportSize()!.width > 1000) {
+    for (const width of [320,375,430,768,1024,1201,1440]) {
+      await page.setViewportSize({width,height:900});
+      await page.evaluate(() => scrollTo({ top:0, behavior:'instant' }));
+      await fit(page);
+      await expect(page.locator('.daily-button'), 'header at '+width+'px').toBeInViewport({ratio:0.99});
+    }
+  }
+  await page.getByLabel('Time range').selectOption('7');
+  await page.getByRole('button', { name:'Players', exact:true }).click();
+  await fit(page);
+  const table = page.locator('.dashboard table');
+  await expect(table.locator('tbody tr')).toHaveCount(10);
+  await table.getByRole('button', { name:/Pick rate/ }).click();
+  await expect(table.locator('th[aria-sort=descending]')).toContainText('Pick rate');
+  await page.locator('.stat-pages button').last().click();
+  await expect(page.locator('.stat-pages')).toContainText('2 / 2');
+  const player = data.cardById.get(win.roster.flex!)!;
+  await page.getByRole('searchbox').fill(player.handle);
+  await table.locator('.stat-player').first().click();
+  await expect(page.locator('.album-detail')).toContainText(player.handle);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Player versions').selectOption({index:1});
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await page.getByLabel('Role', {exact:true}).selectOption('flex');
+  await page.getByLabel('Champions year').selectOption(String(player.year));
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await page.getByRole('button', { name:'Drafting', exact:true }).click();
+  await expect(page.locator('.dashboard tbody tr')).toHaveCount(10);
+  await page.locator('.dashboard thead button').last().click();
+  await expect(page.locator('.dashboard tbody tr')).toHaveCount(0);
+  await page.getByRole('spinbutton').fill('1');
+  await expect(page.locator('.dashboard tbody tr')).toHaveCount(10);
+  await fit(page);
+  await navigate(page, 'History');
+  await page.getByRole('button', { name: `Run actions ${win.seed}` }).click();
+  await page.getByRole('button', { name:'Delete run '+win.seed }).click();
+  await page.getByRole('button', { name:'Confirm deletion' }).click();
+  await expect(page.locator('.archive-list article')).toHaveCount(2);
+  await page.reload();
+  await navigate(page, 'Stats');
+  await expect(page.locator('.stat-tiles strong').first()).toHaveText('2');
+});
+
+
+test('Stats celebrates only the first live championship of a local day', async ({ page }) => {
+  const time = new Date('2026-12-01T12:00:00Z'); await page.clock.install({ time }); await page.clock.pauseAt(new Date(time.valueOf() + 1000));
+  function beforeFinal(seed:number) {
+    let run = apply(review(seed), { type: 'START_TOURNAMENT' });
+    while (run.stage !== 'final' && run.status === 'active') {
+      run = apply(run, { type: 'SIMULATE', ordinal: run.ordinal }); run = apply(apply(run, { type: 'SKIP' }), { type: 'ADVANCE', ordinal: run.ordinal });
+    }
+    expect(run.stage).toBe('final');
+    return run;
+  }
+  const run = beforeFinal(144);
+  await init(page, run, { tutorialDone: true, speed: 'instant' });
+  await expect(page.locator('.mvp-badge')).toHaveCount(0);
+  const pending = await saved(page);
+  await page.locator('.daily-button').click();
+  await expect(page.locator('.daily-popup')).toBeVisible();
+  await page.keyboard.press('Escape');
+  expect(await saved(page)).toEqual(pending);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(async () => (await saved(page)).status).toBe('champion');
+  await page.clock.runFor(1500);
+  const flame = page.locator('.daily-button');
+  await expect(flame).toHaveText('1');
+  await expect(flame.locator('.ignite')).toHaveCount(1);
+  await page.reload();
+  await expect(flame).toHaveText('1');
+  await expect(flame.locator('.ignite')).toHaveCount(0);
+  // Play a different championship from the same calendar day.
+  await page.evaluate(({ run, key }) => localStorage.setItem(key, JSON.stringify(run)),
+    { run:beforeFinal(360), key:SAVE_KEY });
+  await page.reload();
+  await page.getByRole('button', { name:'Play', exact:true }).click();
+  await expect.poll(async () => (await saved(page)).status).toBe('champion');
+  await page.clock.runFor(1500);
+  await expect(flame).toHaveText('1');
+  await expect(flame.locator('.ignite')).toHaveCount(0);
+  await page.clock.fastForward(86400000);
+  await expect(flame).toHaveText('1');
+  await page.keyboard.press('Escape');
+  await flame.click();
+  await expect(page.locator('.daily-popup p')).toContainText('No championship');
+  await page.keyboard.press('Escape');
+  await page.clock.fastForward(86400000);
+  await expect(flame).toHaveText('0');
+  await navigate(page,'Stats');
+  await expect(page.locator('.stat-tiles strong').first()).toHaveText('2');
+  await expect(page.locator('.daily-numbers strong').last()).toHaveText('1');
+});
+
+test('archive groups, filters and pages completed runs and reads the frozen journey inline', async ({ page }) => {
+  const win = completed();
+  expect(win.status).toBe('champion');
+  let store = emptyProgress();
+  for (let seed = 1; seed <= 10; seed++) {
+    store = addCompletedRun(store, completed(seed), data, new Date(2026, 11, 24, 10, seed).toISOString());
+  }
+  store = addCompletedRun(store, win, data, new Date(2026, 11, 25, 12).toISOString());
+  await page.addInitScript(raw => localStorage.setItem('cm:progress', raw), JSON.stringify(store));
+  await init(page);
+  await navigate(page, 'History');
+  const rows = page.locator('.run-record');
+  await expect(rows).toHaveCount(10);
+  await expect(page.locator('.archive-list h2')).toHaveCount(2);
+  await expect(page.getByText('Showing 1–10 of 11 runs')).toBeVisible();
+  await expect(rows.first().locator('.run-tile b')).toHaveText(Object.values(win.roster).map(id => data.cardById.get(id!)!.handle));
+  await expect(rows.first().locator('.awarded')).toHaveCount(1);
+  await fit(page);
+  const summary = rows.first().locator('.archive-open');
+  const scores = rows.first().locator('.run-scores strong');
+  await expect(scores).toHaveText([`${win.groupWins}–${win.groupLosses}`, ...win.history.filter(series => series.stage !== 'group').map(series => series.score.join('–'))]);
+  await expect(rows.first().locator('.run-tile b').first()).toHaveCSS('grid-row-start', '2');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.run-details .mvp-badge')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Player details for' }).first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Close player details' }).click();
+  await expect(summary).toHaveAttribute('aria-expanded', 'true');
+  const series = win.history.at(-1)!;
+  const final = page.locator('.journey-heading').last();
+  await expect(final.locator('.journey-score')).toHaveText(series.score.join('–'));
+  await final.click();
+  await expect(page.locator('.journey-map-score')).toHaveText(series.maps.map(map => map.score.join(' : ')));
+  const map = page.locator('button.journey-map-card').first();
+  await map.click();
+  const line = series.broadcast!.maps.flat().find(round => round.line)?.line;
+  await expect(page.locator('.journey-commentary')).toContainText(line!);
+  await fit(page);
+  await rows.nth(1).locator('.run-toggle').click();
+  await expect(page.locator('.run-details')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Last page' }).click();
+  await expect(rows).toHaveCount(1);
+  await page.getByRole('button', { name: 'Champions', exact: true }).click();
+  await page.getByLabel('Search by player').fill(data.cardById.get(win.roster.duelist!)!.handle.toUpperCase());
+  await page.locator('.run-dates summary').click();
+  await page.locator('.run-dates input').first().fill('2026-12-25');
+  await page.locator('.run-dates summary').click();
+  await page.getByLabel('Sort runs').selectOption({ label:'Oldest first' });
+  await expect(rows).toHaveCount(1);
+  await page.getByLabel('Search by player').fill('144');
+  await expect(rows.first()).toContainText('Seed 144');
+  await page.getByRole('button', { name: 'Eliminated', exact: true }).click();
+  await expect(page.getByText('No tournaments match these filters.')).toBeVisible();
+  await page.getByRole('button', { name: 'All runs' }).click();
+  await page.getByLabel('Search by player').clear();
+  await page.locator('.run-dates summary').click();
+  await page.getByRole('button', { name:'All dates' }).click();
+  await expect(rows.first()).toContainText('Seed 1');
+  await page.getByRole('button', { name: 'Next page' }).click();
+  await page.getByRole('button', { name:'Run actions 144' }).click();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
+  await page.getByRole('button', { name: 'Copy seed' }).click();
+  await expect(page.getByLabel('Seed to copy')).toHaveValue('144');
+  await page.getByRole('button', { name:'Run actions 144' }).click();
+  await page.getByRole('button', { name:'Delete run 144' }).click();
+  await expect(page.locator('.run-details')).toHaveCount(0);
+  await page.getByRole('button', { name:'Confirm deletion' }).click();
+  await expect(page.getByText('Showing 1–10 of 10 runs')).toBeVisible();
+  await page.getByRole('button', { name: 'Eliminated', exact: true }).click();
+  await expect(page.locator('.awarded')).toHaveCount(0);
+  await expect(page.locator('.run-scores .lost').first()).toBeVisible();
+  await page.setViewportSize({ width: 768, height: 900 });
+  await fit(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await fit(page);
+});
+
+test('history and achievements survive a bad record, a second tab save and reload', async ({ page, context }) => {
+  const store = addCompletedRun(emptyProgress(), completed(), data, '2026-12-01T00:00:00.000Z');
+  await init(page);
+  await page.evaluate(entries => {
+    localStorage.setItem('cm:progress', JSON.stringify({ version: 2, runs: [{ run: null }, ...entries] }));
+  }, store.runs);
+  await page.reload();
+  await navigate(page, 'History');
+  await expect(page.locator('.archive-list article')).toHaveCount(1);
+  await expect(page.locator('.history-notice')).toBeVisible();
+  const other = await context.newPage();
+  await init(other, completed(145));
+  await expect(page.locator('.archive-list article')).toHaveCount(2);
+  await other.close();
+  await page.reload();
+  await navigate(page, 'History');
+  await expect(page.locator('.archive-list article')).toHaveCount(2);
+  await expect(page.locator('.history-notice')).toBeVisible();
+  await navigate(page, 'Achievements');
+  await expect(page.locator('.achievement-card.unlocked')).not.toHaveCount(0);
 });
