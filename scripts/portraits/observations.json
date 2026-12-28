@@ -1,0 +1,1906 @@
+{
+  "champions-2021:188:474": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "plain_studio",
+    "warnings": [
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:188:612": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:188:7870": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:188:7871": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:188:7873": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:198:4462": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:198:485": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:198:488": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:198:771": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:198:804": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2:45": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2:454": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2:46": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2:47": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2:9": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2112:2452": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2112:3342": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2112:3977": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2112:4382": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2112:6723": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2355:1294": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct",
+      "strong_stage_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2355:2462": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2355:2468": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2355:2610": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2355:7603": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2406:1575": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2406:1711": {
+    "category": "closeup",
+    "pose": "standing_or_upper_body",
+    "framing": "head_and_shoulders",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "limited_torso_or_close_framing",
+      "strong_stage_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2406:681": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "editorial_graphic_or_text_in_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2406:725": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2406:8872": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "other_people_visible_explicit_subject_selection"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2593:1369": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2593:1457": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2593:2173": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2593:438": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:2593:5022": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:1026": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:1046": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:1970": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:2489": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review",
+      "strong_stage_lighting_preserved",
+      "raised_arm_or_gesture_may_require_wider_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:805": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "editorial_graphic_or_text_in_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:277:993": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:3531:2894": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:3531:3672": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "transparent",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:3531:562": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:3531:565": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:3531:573": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4050:3401": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "orange_blue_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4050:4375": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "orange_blue_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4050:4376": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "orange_blue_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4050:4377": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "orange_blue_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4050:4378": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [
+      "orange_blue_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:420:1585": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:420:5244": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:420:651": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "editorial_graphic_or_text_in_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:420:659": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:420:727": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "raised_arm_or_gesture_may_require_wider_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:427:261": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:427:263": {
+    "category": "seated_portrait",
+    "pose": "seated",
+    "framing": "seated_full_body",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "other_people_visible_explicit_subject_selection",
+      "strong_stage_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:427:4": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "editorial_graphic_or_text_in_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:427:817": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "editorial_graphic_or_text_in_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:427:881": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:474:101": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:474:14669": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "complex_or_editorial",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:474:92": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:474:9780": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:474:99": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4894:1219": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4894:783": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct",
+      "strong_stage_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4894:8673": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "plain_studio",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4894:937": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "existing_alpha_has_disconnected_white_flecks"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:4894:939": {
+    "category": "seated_portrait",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "strong_stage_lighting_preserved"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:6199:10782": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "waist_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct",
+      "raised_arm_or_gesture_may_require_wider_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:6199:2333": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "waist_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:6199:2334": {
+    "category": "landscape_candid_or_graphic",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "complex_or_editorial",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:6199:2335": {
+    "category": "closeup",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:6199:2679": {
+    "category": "studio_upper_body",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "plain_studio",
+    "warnings": [],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:682:1427": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:682:1428": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source",
+      "equipment_or_chair_requires_visual_review",
+      "other_people_visible_explicit_subject_selection"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:682:252": {
+    "category": "existing_cutout",
+    "pose": "standing_or_upper_body",
+    "framing": "chest_up",
+    "background": "transparent",
+    "warnings": [
+      "low_resolution_source",
+      "limited_torso_or_close_framing"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:682:457": {
+    "category": "match_seated_headset",
+    "pose": "seated",
+    "framing": "chest_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "equipment_or_chair_requires_visual_review",
+      "body_occluded_by_equipment_do_not_reconstruct"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2021:682:458": {
+    "category": "long_body_low_resolution",
+    "pose": "standing_or_upper_body",
+    "framing": "thigh_or_hip_up",
+    "background": "complex_or_editorial",
+    "warnings": [
+      "low_resolution_source"
+    ],
+    "visual_review": "original_team_contact_sheet_inspected"
+  },
+  "champions-2022:1120:15559": {
+    "category": "in_game",
+    "description": "side-on seated, fist extended, headset, monitor hides torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:1120:3017": {
+    "category": "candid",
+    "description": "leaning, foreshortened fist near face, foreground desk",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:1120:3028": {
+    "category": "candid",
+    "description": "standing, hand at glasses, stage background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:1120:3520": {
+    "category": "candid",
+    "description": "tilted head, peace sign, stage lights",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:1120:4720": {
+    "category": "candid",
+    "description": "standing chest-up, haze and stage lights",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:1120:4742": {
+    "category": "in_game",
+    "description": "seated side angle, headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:120:1411": {
+    "category": "in_game",
+    "description": "seated, headset, monitor and desk in foreground",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:120:1533": {
+    "category": "in_game",
+    "description": "leaning forward, clasped hands, headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:120:3880": {
+    "category": "in_game",
+    "description": "seated side angle, headset, monitor and desk obscure lower torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:120:601": {
+    "category": "existing_cutout",
+    "description": "standing chest-up, clear face and white jersey",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:120:733": {
+    "category": "media_day",
+    "description": "standing waist-up, plain white background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2355:1294": {
+    "category": "in_game",
+    "description": "seated, headset and peace sign, chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2355:2462": {
+    "category": "candid",
+    "description": "standing, raised fist, Champions wall",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2355:2468": {
+    "category": "in_game",
+    "description": "seated, headset, peace sign, stage and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2355:2610": {
+    "category": "existing_cutout",
+    "description": "chest-up, defective nonzero alpha floor",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2355:7603": {
+    "category": "in_game",
+    "description": "seated, headset, fist, monitor and desk obscure torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2359:1311": {
+    "category": "in_game",
+    "description": "seated, headset, peace sign, monitor and keyboard",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2359:24007": {
+    "category": "existing_cutout",
+    "description": "standing thigh-up, hands in pockets",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2359:3826": {
+    "category": "existing_cutout",
+    "description": "waist-up with extended arms, purple stage lighting",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2359:3828": {
+    "category": "existing_cutout",
+    "description": "standing thigh-up, hands behind back; source filename transposes letters",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2359:8549": {
+    "category": "candid",
+    "description": "standing arms extended, headset, stage and chair",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2406:1575": {
+    "category": "in_game",
+    "description": "tight close-up, headset, hand and monitor at lower edge",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2406:1711": {
+    "category": "in_game",
+    "description": "seated three-quarter angle, glasses, headset, chair and foreground monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2406:725": {
+    "category": "in_game",
+    "description": "head and shoulders visible above monitor; torso obstructed",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2406:8872": {
+    "category": "in_game",
+    "description": "tight seated close-up, headset, hand and monitor at lower edge",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2406:8873": {
+    "category": "multiple_person",
+    "description": "main player seated pointing, background screen faces; monitor obscures torso",
+    "warnings": [
+      "multiple_people_source_explicit_selection_required"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2593:114": {
+    "category": "in_game",
+    "description": "seated, chair, boom microphones across torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction",
+      "source_event_date_and_jersey_edition_unverified"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2593:1457": {
+    "category": "in_game",
+    "description": "tight chest-up, headset, foreground monitor edge",
+    "warnings": [
+      "source_equipment_or_torso_obstruction",
+      "source_event_date_and_jersey_edition_unverified"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2593:438": {
+    "category": "in_game",
+    "description": "seated side angle, headset, foreground monitor and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction",
+      "source_event_date_and_jersey_edition_unverified"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2593:5022": {
+    "category": "in_game",
+    "description": "seated profile, headset, bottle and desk foreground",
+    "warnings": [
+      "source_equipment_or_torso_obstruction",
+      "source_event_date_and_jersey_edition_unverified"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:2593:9810": {
+    "category": "multiple_person",
+    "description": "main player reclining with both hands behind head; two background teammates",
+    "warnings": [
+      "multiple_people_source_explicit_selection_required",
+      "source_event_date_and_jersey_edition_unverified"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:466:1743": {
+    "category": "media_day",
+    "description": "standing crossed arms, plain beige background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:466:2348": {
+    "category": "candid",
+    "description": "tilted camera, hand gesture, event background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:466:4871": {
+    "category": "media_day",
+    "description": "standing crossed arms, plain beige background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:466:4874": {
+    "category": "candid",
+    "description": "standing waist-up, hand at glasses, event lights",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:466:7045": {
+    "category": "media_day",
+    "description": "standing crossed arms, plain beige background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:474:101": {
+    "category": "candid",
+    "description": "waist-up leaning arm on stone rail, foliage",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:474:14669": {
+    "category": "graphic_portrait",
+    "description": "waist-up hand at glasses; THANK YOU text to left of player",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:474:320": {
+    "category": "in_game",
+    "description": "seated profile, headset, desk, cups and monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:474:92": {
+    "category": "media_day",
+    "description": "standing arms flexed, blue forest lighting",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:474:9780": {
+    "category": "existing_cutout",
+    "description": "waist-up, crossed arms",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:533:4004": {
+    "category": "in_game",
+    "description": "seated with headset, both fists raised, stage and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:533:4147": {
+    "category": "candid",
+    "description": "standing hand gesture, tilted stage photo",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:533:824": {
+    "category": "candid",
+    "description": "standing pointing forward, stage landscape",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:533:864": {
+    "category": "candid",
+    "description": "standing arms raised, low-resolution landscape",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:533:882": {
+    "category": "candid",
+    "description": "standing tilted pose, stage, sliver of teammate at right",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:5448:1000": {
+    "category": "media_day",
+    "description": "chest-up, grey background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:5448:1395": {
+    "category": "in_game",
+    "description": "seated chest-up, headset, stage lighting",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:5448:424": {
+    "category": "existing_cutout",
+    "description": "chest-up, defective nonzero alpha floor",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:5448:6668": {
+    "category": "existing_cutout",
+    "description": "chest-up, defective nonzero alpha floor",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:5448:999": {
+    "category": "media_day",
+    "description": "chest-up, grey background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:624:7378": {
+    "category": "in_game",
+    "description": "seated waving, headset, chair and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:624:9800": {
+    "category": "in_game",
+    "description": "seated raised fist, headset, monitor and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:624:9801": {
+    "category": "media_day",
+    "description": "standing waist-up, hand gesture, red lights",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:624:9802": {
+    "category": "in_game",
+    "description": "seated smiling, glasses, headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:624:9803": {
+    "category": "in_game",
+    "description": "seated profile, glasses, headset, monitor hides torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:628:109": {
+    "category": "existing_cutout",
+    "description": "standing thigh-up, crossed arms, black jacket",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:628:11": {
+    "category": "existing_cutout",
+    "description": "standing thigh-up, crossed arms, black jacket",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:628:2858": {
+    "category": "in_game",
+    "description": "seated with headset, peace sign, monitor obscures lower torso",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:628:384": {
+    "category": "existing_cutout",
+    "description": "standing thigh-up, crossed arms",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:628:98": {
+    "category": "media_day",
+    "description": "standing thigh-up, plain grey background, pointing to logo",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:6961:659": {
+    "category": "candid",
+    "description": "seated in decorative throne, hands together, warm room",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:6961:683": {
+    "category": "candid",
+    "description": "standing holding large trophy across lower torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:6961:727": {
+    "category": "candid",
+    "description": "waist-up holding large trophy at shoulder and torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:6961:8447": {
+    "category": "candid",
+    "description": "standing waist-up, pointing, stage lights",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:6961:8480": {
+    "category": "candid",
+    "description": "standing chest-up, peace sign, tilted stage photo",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:7397:23062": {
+    "category": "existing_cutout",
+    "description": "standing crossed arms, low-resolution source",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:7397:3342": {
+    "category": "multiple_person",
+    "description": "main player peace sign; teammate at right and equipment in hands",
+    "warnings": [
+      "multiple_people_source_explicit_selection_required"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:7397:3977": {
+    "category": "media_day",
+    "description": "standing waist-up, plain white background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:7397:4382": {
+    "category": "multiple_person",
+    "description": "main player with peace sign; masked teammate behind left",
+    "warnings": [
+      "multiple_people_source_explicit_selection_required"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:7397:6723": {
+    "category": "media_day",
+    "description": "standing waist-up, plain white background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8127:261": {
+    "category": "candid",
+    "description": "standing pulling jersey; large face graphic on screen behind",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8127:263": {
+    "category": "candid",
+    "description": "standing pulling jersey, stage backdrop",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8127:4": {
+    "category": "candid",
+    "description": "standing, raised fist, tilted post-match backdrop",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8127:817": {
+    "category": "media_day",
+    "description": "tight chest-up profile, crossed arms, white background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8127:881": {
+    "category": "media_day",
+    "description": "standing crossed arms, green-black studio background",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8185:4462": {
+    "category": "in_game",
+    "description": "seated, headset, fists, chair and foreground monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8185:485": {
+    "category": "in_game",
+    "description": "seated leaning, headset; blurred background person and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8185:488": {
+    "category": "in_game",
+    "description": "seated chest-up, headset and chair, bright stage backlight",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8185:772": {
+    "category": "in_game",
+    "description": "seated side angle, headset, hand and foreground monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2022:8185:804": {
+    "category": "candid",
+    "description": "standing waist-up holding bottle against press wall",
+    "warnings": [],
+    "visual_audit": "original team contact sheet inspected 2026-12-15; historical identity follows owner labels, not facial recognition"
+  },
+  "champions-2023:1120:15559": {
+    "category": "existing_cutout",
+    "description": "existing cutout, raised hand",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1120:3017": {
+    "category": "candid",
+    "description": "seated holding cable, chair",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1120:3520": {
+    "category": "in_game",
+    "description": "seated shout, headset, monitors",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1120:4720": {
+    "category": "in_game",
+    "description": "seated headset and monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1120:4742": {
+    "category": "graphic_portrait",
+    "description": "promotional graphic with text, foreground player",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:11328:11218": {
+    "category": "graphic_portrait",
+    "description": "farewell poster, second face above right, foreground player",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:11328:19530": {
+    "category": "candid",
+    "description": "standing backpack, background person",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:11328:37489": {
+    "category": "candid",
+    "description": "standing peace sign, stage",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:11328:4880": {
+    "category": "existing_cutout",
+    "description": "existing cutout with visible AG shirt rather than FPX",
+    "warnings": [
+      "source_game_or_team_edition_mismatch"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:11328:7857": {
+    "category": "graphic_portrait",
+    "description": "farewell poster with background face and text",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1184:10125": {
+    "category": "in_game",
+    "description": "seated headset and chair, peace sign",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1184:1139": {
+    "category": "candid",
+    "description": "standing outdoor hand gesture",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1184:3604": {
+    "category": "in_game",
+    "description": "seated headset and chair, peace sign",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1184:6510": {
+    "category": "existing_cutout",
+    "description": "standing hands behind back, existing cutout",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1184:8044": {
+    "category": "existing_cutout",
+    "description": "standing existing cutout",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:12010:3021": {
+    "category": "candid",
+    "description": "seated close shot with glasses, finger near face",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:12010:3024": {
+    "category": "existing_cutout",
+    "description": "existing cutout, low resolution",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:12010:4774": {
+    "category": "in_game",
+    "description": "both fists raised, headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:12010:4885": {
+    "category": "candid",
+    "description": "standing hoodie, orange backdrop",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:12010:6022": {
+    "category": "in_game",
+    "description": "seated peace sign, headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:14:2489": {
+    "category": "in_game",
+    "description": "seated headset, blue SKT jersey, different game/era source",
+    "warnings": [
+      "source_equipment_or_torso_obstruction",
+      "source_game_or_team_edition_mismatch"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:14:31207": {
+    "category": "studio",
+    "description": "studio purple SKT T1 jersey, different game/era source",
+    "warnings": [
+      "source_game_or_team_edition_mismatch"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:14:4545": {
+    "category": "studio",
+    "description": "studio black SK telecom T1 jersey, different game/era source",
+    "warnings": [
+      "source_game_or_team_edition_mismatch"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:14:474": {
+    "category": "in_game",
+    "description": "seated headset, hand gesture and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:14:5129": {
+    "category": "in_game",
+    "description": "tight headset seated shot",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2304:10": {
+    "category": "studio",
+    "description": "standing studio portrait on white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2304:2690": {
+    "category": "studio",
+    "description": "standing studio portrait on white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2304:292": {
+    "category": "studio",
+    "description": "standing studio portrait on white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2304:3070": {
+    "category": "studio",
+    "description": "standing studio portrait on white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2304:4181": {
+    "category": "studio",
+    "description": "standing studio portrait on white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2355:1294": {
+    "category": "graphic_portrait",
+    "description": "farewell graphic with background face and text",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2355:1311": {
+    "category": "existing_cutout",
+    "description": "existing cutout with nonzero alpha background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2355:2462": {
+    "category": "in_game",
+    "description": "seated headset and chair, hand gesture",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2355:2610": {
+    "category": "studio",
+    "description": "standing studio white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2355:2764": {
+    "category": "candid",
+    "description": "outdoor upper body, hand gesture",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2593:1380": {
+    "category": "in_game",
+    "description": "tight seated headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2593:438": {
+    "category": "candid",
+    "description": "profile kissing trophy",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2593:458": {
+    "category": "candid",
+    "description": "standing holding trophy",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2593:5022": {
+    "category": "candid",
+    "description": "standing holding trophy",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:2593:9810": {
+    "category": "candid",
+    "description": "raised fist holding trophy",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:474:101": {
+    "category": "candid",
+    "description": "holding trophy across torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:474:1427": {
+    "category": "candid",
+    "description": "holding trophy, background teammates",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:474:312": {
+    "category": "candid",
+    "description": "holding trophy, background teammates",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:474:457": {
+    "category": "candid",
+    "description": "holding trophy and plush toy",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:474:9780": {
+    "category": "candid",
+    "description": "holding trophy across torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:4915:109": {
+    "category": "candid",
+    "description": "standing peace sign, branded backdrop",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:4915:11": {
+    "category": "graphic_portrait",
+    "description": "video thumbnail, second person inset, foreground left player",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:4915:2858": {
+    "category": "candid",
+    "description": "standing crossed arms orange backdrop",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:4915:384": {
+    "category": "existing_cutout",
+    "description": "low resolution cutout",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:4915:573": {
+    "category": "in_game",
+    "description": "seated headset, chair and desk",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:5248:11225": {
+    "category": "candid",
+    "description": "trophy portrait, large cup across torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:5248:26171": {
+    "category": "candid",
+    "description": "trophy portrait, raised finger",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:5248:3993": {
+    "category": "candid",
+    "description": "trophy portrait with background person",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:5248:604": {
+    "category": "candid",
+    "description": "trophy portrait, US flag over shoulder",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:5248:619": {
+    "category": "candid",
+    "description": "trophy portrait, hand and trophy across torso",
+    "warnings": [
+      "trophy_occludes_original_torso"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:624:17086": {
+    "category": "candid",
+    "description": "seated on chair at event",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:624:7378": {
+    "category": "in_game",
+    "description": "seated leaning headset and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:624:9800": {
+    "category": "in_game",
+    "description": "seated arm extended, headset and equipment",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:624:9801": {
+    "category": "candid",
+    "description": "standing stage hand gesture",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:624:9803": {
+    "category": "in_game",
+    "description": "headset and hand gesture, orange background",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:6961:2408": {
+    "category": "existing_cutout",
+    "description": "closeup existing cutout, low resolution",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:6961:6193": {
+    "category": "studio",
+    "description": "studio hand gesture, dark background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:6961:727": {
+    "category": "candid",
+    "description": "seated candid, foreground chair edge",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:6961:8447": {
+    "category": "candid",
+    "description": "standing crossed arms outdoor at night",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:6961:8480": {
+    "category": "candid",
+    "description": "standing holding plush toy",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:8185:4462": {
+    "category": "in_game",
+    "description": "seated headset, keyboard and monitor",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:8185:485": {
+    "category": "studio",
+    "description": "standing studio white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:8185:488": {
+    "category": "candid",
+    "description": "seated thumbs up, chair and background person",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:8185:772": {
+    "category": "studio",
+    "description": "standing studio white background",
+    "warnings": [],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:8185:804": {
+    "category": "in_game",
+    "description": "tight seated closeup, headset, hand and chair",
+    "warnings": [
+      "source_equipment_or_torso_obstruction"
+    ],
+    "visual_audit": "Original team contact sheet inspected 2026-12-15. Identity mapping follows owner labels; photograph date/person not independently authenticated."
+  },
+  "champions-2023:1034:261": {
+    "category": "existing_cutout",
+    "description": "standing upper-body white NRG jersey, nonzero alpha background",
+    "warnings": [],
+    "visual_audit": "Original NRG team contact sheet inspected 2026-12-16 after new sources appeared. Owner filename mapping; photo dates unverified."
+  },
+  "champions-2023:1034:4": {
+    "category": "existing_cutout",
+    "description": "standing studio portrait, black NRG jersey, existing cutout",
+    "warnings": [],
+    "visual_audit": "Original NRG team contact sheet inspected 2026-12-16 after new sources appeared. Owner filename mapping; photo dates unverified."
+  },
+  "champions-2023:1034:4164": {
+    "category": "existing_cutout",
+    "description": "standing studio portrait, black NRG jersey, existing cutout",
+    "warnings": [],
+    "visual_audit": "Original NRG team contact sheet inspected 2026-12-16 after new sources appeared. Owner filename mapping; photo dates unverified."
+  },
+  "champions-2023:1034:817": {
+    "category": "multiple_person",
+    "description": "standing clapping foreground person with teammate to right",
+    "warnings": [],
+    "visual_audit": "Original NRG team contact sheet inspected 2026-12-16 after new sources appeared. Owner filename mapping; photo dates unverified."
+  },
+  "champions-2023:1034:98": {
+    "category": "candid",
+    "description": "seated stage portrait in white NRG jersey, hand on chair",
+    "warnings": [],
+    "visual_audit": "Original NRG team contact sheet inspected 2026-12-16 after new sources appeared. Owner filename mapping; photo dates unverified."
+  },
+  "champions-2023:5448:1000": {
+    "category": "candid",
+    "description": "standing interview profile, orange backdrop and microphone at lower edge",
+    "warnings": [],
+    "visual_audit": "Original ZETA team contact sheet inspected 2026-12-16 after new sources appeared. Owner label mapping; source dates unverified."
+  },
+  "champions-2023:5448:1395": {
+    "category": "graphic_portrait",
+    "description": "promotional team graphic with text around player",
+    "warnings": [
+      "source_contains_promotional_graphics"
+    ],
+    "visual_audit": "Original ZETA team contact sheet inspected 2026-12-16 after new sources appeared. Owner label mapping; source dates unverified."
+  },
+  "champions-2023:5448:424": {
+    "category": "candid",
+    "description": "standing thumbs up, stage background",
+    "warnings": [],
+    "visual_audit": "Original ZETA team contact sheet inspected 2026-12-16 after new sources appeared. Owner label mapping; source dates unverified."
+  },
+  "champions-2023:5448:6668": {
+    "category": "existing_cutout",
+    "description": "studio close portrait, existing cutout",
+    "warnings": [],
+    "visual_audit": "Original ZETA team contact sheet inspected 2026-12-16 after new sources appeared. Owner label mapping; source dates unverified."
+  },
+  "champions-2023:5448:999": {
+    "category": "candid",
+    "description": "seated outdoors, hand gesture, sky and palm trees",
+    "warnings": [],
+    "visual_audit": "Original ZETA team contact sheet inspected 2026-12-16 after new sources appeared. Owner label mapping; source dates unverified."
+  }
+}

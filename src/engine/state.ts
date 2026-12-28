@@ -1,5 +1,7 @@
 import { ENGINE_VERSION, SLOTS, type BroadcastConfig, type GameData, type PendingOpponent, type PlayedSeries, type Roster, type RunState, type Slot } from './types.ts';
 import { consumeMaps, createMapPool, validateMapCapacity } from './maps.ts';
+import { groupPowers, groupWinner, sampleGroup, type GroupPowers } from './group.ts';
+import { teamPower } from './power.ts';
 import { emptyRoster, getLegalSlots, isCompleteRoster, makeOffers } from './draft.ts';
 import { createRng } from './random.ts';
 import { draftOpponent } from './opponent.ts';
@@ -10,7 +12,8 @@ export type RunAction =
   | { type: 'CHOOSE_TEAM'; teamId: string }
   | { type: 'PICK'; cardId: string; slot: Slot; pick: number }
   | { type: 'REROLL'; offersKey: string }
-  | { type: 'START_TOURNAMENT' }
+  | { type: 'START_TOURNAMENT'; autoPlay?: boolean }
+  | { type: 'SET_AUTO_PLAY'; enabled: boolean }
   | { type: 'COMMIT_OPPONENT'; ordinal: number; rngStart: number; pending: PendingOpponent | null; error: string | null }
   | { type: 'SIMULATE'; ordinal: number }
   | { type: 'COMMIT_SERIES'; ordinal: number; rngStart: number; series: PlayedSeries | null; error: string | null }
@@ -35,7 +38,7 @@ export function createRun(seed: number, data: GameData): RunState {
     seed: seed >>> 0, rngState: rng.state(), screen: 'draft', roster, offers, selectedTeamId: null, rerolls: 3,
     groupWins: 0, groupLosses: 0, stage: 'group', ordinal: 0, facedSignatures: [],
     history: [], currentSeries: null, revealed: 0, status: 'active', mvpCardId: null,
-    error: offers.length ? null : 'No legal draft offers. The prepared pool cannot complete this roster.',
+    autoPlay: false, error: offers.length ? null : 'No legal draft offers. The prepared pool cannot complete this roster.',
   };
 }
 export const pickCount = (roster: Roster) => SLOTS.filter(slot => roster[slot] !== null).length;
@@ -61,8 +64,27 @@ export function prepareSeriesAction(state: RunState, data: GameData, commentary:
   const prepared = state.pendingOpponent ? { pending: state.pendingOpponent, error: null } : prepareOpponentAction(state, data);
   if (!prepared.pending) return { ...action, error: prepared.error };
   const { opponent, rngStart, rngSimulation } = prepared.pending;
+  const roster = state.roster;
   const rng = createRng(rngSimulation);
-  const simulation = simulateSeries(state.stage, state.roster, opponent.roster, data, rng);
+  let forecast: GroupPowers | undefined;
+  let winner;
+  if (state.stage === 'group') {
+    const opener = state.history[0];
+    if (!opener) {
+      const ids = SLOTS.map(slot => data.cardById.get(roster[slot])!.player_id);
+      try {
+        forecast = groupPowers(data, ids, opponent, rngSimulation);
+      } catch (error) {
+        return { ...action, error: error instanceof Error ? error.message : 'Group generation failed.' };
+      }
+    }
+    const powers = opener?.groupPowers ?? forecast;
+    if (powers) {
+      const power = teamPower(SLOTS.map(slot => data.cardById.get(roster[slot])!.overall_rating!)).power;
+      winner = groupWinner(sampleGroup(power, powers, opener?.rngSimulation ?? rngSimulation), state.history.length);
+    }
+  }
+  const simulation = simulateSeries(state.stage, state.roster, opponent.roster, data, rng, undefined, winner);
   try {
     const assigned = consumeMaps(state.mapPool ?? createMapPool(state.seed, state.stage), simulation.maps.length);
     simulation.maps = simulation.maps.map((map, index) => ({ ...map, mapId: assigned.ids[index] }));
@@ -70,7 +92,7 @@ export function prepareSeriesAction(state: RunState, data: GameData, commentary:
     return { ...action, error: error instanceof Error ? error.message : 'Map configuration error.' };
   }
   simulation.broadcast = buildBroadcast(simulation, state.roster, data, rngSimulation, commentary);
-  return { ...action, series: { ...simulation, opponent, rngStart, rngSimulation, rngEnd: rng.state() } };
+  return { ...action, series: { ...simulation, ...(forecast && { groupPowers: forecast }), opponent, rngStart, rngSimulation, rngEnd: rng.state() } };
 }
 
 export function reduceRun(state: RunState, action: RunAction, data: GameData): RunState {
@@ -79,6 +101,9 @@ export function reduceRun(state: RunState, action: RunAction, data: GameData): R
   }
   if (state.status !== 'active') return state;
   switch (action.type) {
+    case 'SET_AUTO_PLAY':
+      return (state.screen === 'review' || state.screen === 'tournament') && !state.error
+        ? { ...state, autoPlay: action.enabled } : state;
     case 'CHOOSE_TEAM':
       return state.screen === 'draft' && !state.selectedTeamId && state.offers.includes(action.teamId)
         ? { ...state, selectedTeamId: action.teamId } : state;
@@ -100,7 +125,7 @@ export function reduceRun(state: RunState, action: RunAction, data: GameData): R
       return { ...state, offers, rerolls: state.rerolls - 1, rngState: rng.state() };
     }
     case 'START_TOURNAMENT':
-      return state.screen === 'review' && isCompleteRoster(state.roster, data) ? { ...state, screen: 'tournament', mapPool: createMapPool(state.seed, 'group') } : state;
+      return state.screen === 'review' && isCompleteRoster(state.roster, data) ? { ...state, screen: 'tournament', autoPlay: action.autoPlay ?? state.autoPlay ?? false, mapPool: createMapPool(state.seed, 'group') } : state;
     case 'SIMULATE': {
       // Convenience for non-React engine callers and reproducible CLI QA.
       if (action.ordinal !== state.ordinal) return state;

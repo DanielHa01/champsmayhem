@@ -71,10 +71,11 @@ function planMap(winner: Side, advantage: number, rng: Rng, table: Distribution)
 
 export function planSeries(
   stage: Stage, userPower: number, opponentPower: number, outcome: Rng, scores: Rng,
-  distributions: ScoreDistributions = SCORE_DISTRIBUTIONS,
+  distributions: ScoreDistributions = SCORE_DISTRIBUTIONS, groupWinner?: Side,
 ): SeriesPlan {
   const probability = targetSeriesProbability(userPower, opponentPower, stage);
-  const winner = selectSeriesWinner(userPower, opponentPower, stage, outcome.next());
+  const winner = stage === 'group' && groupWinner ? groupWinner
+    : selectSeriesWinner(userPower, opponentPower, stage, outcome.next());
   const advantage = winner === 'user' ? userPower - opponentPower : opponentPower - userPower;
   const target = stage === 'final' ? 3 : 2;
   const lost = category(stage === 'final' ? distributions.bo5 : distributions.bo3, advantage, scores);

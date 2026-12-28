@@ -1,4 +1,5 @@
 import { canCompleteRoster, getEligibleTeams, isCompleteRoster } from './draft.ts';
+import { groupWinner, sampleGroup } from './group.ts';
 import { BANDS, opponentSignature } from './opponent.ts';
 import { POWER_UNITS, teamPower } from './power.ts';
 import { createRng, seriesStreams } from './random.ts';
@@ -61,7 +62,20 @@ function validateFrozenSeries(
   const rng = createRng(series.rngSimulation);
   const { outcome } = seriesStreams(rng);
   const userPower = teamPower(SLOTS.map(slot => data.cardById.get(roster[slot])!.overall_rating!)).power;
-  assert(series.winner === (legacy ? legacySeriesWinner : selectSeriesWinner)(userPower, series.opponent.power, series.stage, outcome.next()), 'Invalid saved predetermined winner.');
+  const opener = progression.history[0] ?? series;
+  if (series.groupPowers !== undefined) {
+    assert(progression.ordinal === 0 && Array.isArray(series.groupPowers) && series.groupPowers.length === 3 &&
+      series.groupPowers.every(power => Number.isFinite(power) && power >= BANDS.group[0] && power <= BANDS.group[1] &&
+        Math.round(power * 100) / 100 === power), 'Invalid saved group powers.');
+  }
+  if (!legacy && series.stage === 'group' && opener.groupPowers) {
+    assert(opener.groupPowers[progression.ordinal] === series.opponent.power, 'Invalid saved group opponent power.');
+    const path = sampleGroup(userPower, opener.groupPowers, opener.rngSimulation);
+    assert(series.winner === groupWinner(path, progression.ordinal), 'Invalid saved group winner.');
+  } else {
+    const select = legacy ? legacySeriesWinner : selectSeriesWinner;
+    assert(series.winner === select(userPower, series.opponent.power, series.stage, outcome.next()), 'Invalid saved predetermined winner.');
+  }
   assert(rng.state() === series.rngEnd, 'Invalid saved series generator end.');
 }
 
@@ -94,6 +108,8 @@ export function validateSave(input: unknown, data: GameData): RunState {
   const legacyCount = state.legacySeriesCount ?? 0;
   assert(Number.isInteger(legacyCount) && legacyCount >= 0 && legacyCount <= state.history.length + Number(!!state.currentSeries), 'Invalid legacy series prefix.');
   assert(state.recap === undefined || typeof state.recap === 'boolean', 'Invalid recap state.');
+  assert(state.autoPlay === undefined || typeof state.autoPlay === 'boolean', 'Invalid auto play preference.');
+  assert(state.screen !== 'draft' || !state.autoPlay, 'Auto play is unavailable during the draft.');
   assert(state.pendingOpponent === undefined || state.pendingOpponent === null || isObject(state.pendingOpponent), 'Invalid opponent preview.');
   if (state.recap) assert(state.screen === 'tournament' && state.history.length > 0 && !state.currentSeries && !state.pendingOpponent && state.revealed === 0 && state.error === null, 'Invalid series recap.');
   if (state.pendingOpponent) assert(state.screen === 'tournament' && state.status === 'active' && !state.currentSeries && !state.recap && state.revealed === 0 && state.error === null, 'Invalid opponent preview state.');

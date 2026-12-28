@@ -1,0 +1,91 @@
+import {test,expect} from '@playwright/test';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const id='champions-2021:188:7873';
+const sha=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex');
+test('mask workflow restores original pixels, previews, persists, and leaves public assets untouched',async({page,request})=>{
+  test.setTimeout(120000);
+  const before=await (await request.get('/api/portrait-editor/collection')).json();
+  const asset='public/portraits/2021/188/7873.webp',assetHash=sha(asset),raw=before.reports[id].original_file,rawHash=sha(raw);
+  await page.goto(`/__portrait-editor?card=${encodeURIComponent(id)}`);
+  await page.getByRole('combobox',{name:'Processing mode',exact:true}).selectOption('manual-mask');
+  await page.getByRole('button',{name:'Load original mask',exact:true}).click();
+  const canvas=page.getByLabel('Source mask canvas',{exact:true});await expect(canvas).toBeVisible({timeout:60000});
+  await page.getByLabel('Mask view').selectOption('cutout');
+  const original=await canvas.evaluate((c:HTMLCanvasElement)=>Array.from(c.getContext('2d')!.getImageData(Math.floor(c.width*.5),Math.floor(c.height*.5),1,1).data));
+  expect(original[3]).toBeGreaterThan(0);
+  const totalAlpha=()=>canvas.evaluate((c:HTMLCanvasElement)=>{const data=c.getContext('2d')!.getImageData(0,0,c.width,c.height).data;let sum=0;for(let i=3;i<data.length;i+=4)sum+=data[i];return sum;});
+  const beforePixel=await totalAlpha();
+  await page.getByLabel('Mask tool').selectOption('erase');await page.getByLabel('Brush hardness').fill('1');await page.getByLabel('Brush size (original pixels)').fill('1');
+  await canvas.focus();await canvas.press('Space');expect(beforePixel-await totalAlpha()).toBe(255);
+  await page.getByRole('button',{name:'Undo mask',exact:true}).click();await page.getByLabel('Brush size (original pixels)').fill('30');
+  await page.getByLabel('Mask tool').selectOption('erase');await page.getByLabel('Brush hardness').fill('1');await page.getByLabel('Mask opacity').fill('1');
+  await canvas.focus();await canvas.press('Space');
+  await expect(page.getByRole('button',{name:'Save corrections',exact:true})).toBeDisabled();
+  expect(await canvas.evaluate((c:HTMLCanvasElement)=>c.getContext('2d')!.getImageData(Math.floor(c.width*.5),Math.floor(c.height*.5),1,1).data[3])).toBe(0);
+  await page.getByRole('button',{name:'Undo mask',exact:true}).click();
+  expect(await canvas.evaluate((c:HTMLCanvasElement)=>c.getContext('2d')!.getImageData(Math.floor(c.width*.5),Math.floor(c.height*.5),1,1).data[3])).toBe(original[3]);
+  await page.getByRole('button',{name:'Redo mask',exact:true}).click();
+  await page.getByLabel('Mask tool').selectOption('restore');await canvas.focus();await canvas.press('Space');
+  expect(await canvas.evaluate((c:HTMLCanvasElement)=>Array.from(c.getContext('2d')!.getImageData(Math.floor(c.width*.5),Math.floor(c.height*.5),1,1).data))).toEqual(original);
+  await page.getByLabel('Mask zoom').fill('3');await page.getByLabel('Mask tool').selectOption('pan');
+  await expect(page.getByRole('button',{name:'Finish polygon',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Apply mask and preview candidate',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Replace asset with candidate',exact:true})).toBeVisible({timeout:60000});
+  await expect(page.locator('.processed-compare img')).toHaveCount(2);
+  expect(sha(asset)).toBe(assetHash);expect(sha(raw)).toBe(rawHash);
+  try {
+    await page.getByRole('button',{name:'Save processing settings',exact:true}).click();
+    await expect(page.locator('.editor-actions [role=status]')).toHaveText('Saved processing settings only.');
+    await page.reload();await expect(page.getByRole('combobox',{name:'Processing mode',exact:true})).toHaveValue('manual-mask');
+    await expect(page.getByLabel('Processing overrides (JSON)')).toHaveValue(/mask_corrections/);
+    const saved=await (await request.get('/api/portrait-editor/collection')).json();
+    const doc=JSON.parse(readFileSync(saved.processing[id].mask_corrections,'utf8'));
+    expect(doc.card_id).toBe(id);expect(doc.source_sha256).toBe(rawHash);expect(doc.operations).toHaveLength(2);
+    await page.getByRole('button',{name:'Load original mask',exact:true}).click();await expect(page.getByText(/2 corrections/)).toBeVisible({timeout:60000});
+    await page.getByRole('button',{name:'Reset to original automatic mask',exact:true}).click();
+    await expect(page.getByText(/0 corrections/)).toBeVisible();
+    await page.getByRole('button',{name:'Discard mask edits',exact:true}).click();await expect(page.getByText(/2 corrections/)).toBeVisible({timeout:60000});
+  } finally {
+    const current=await (await request.get('/api/portrait-editor/collection')).json();
+    await request.post('/api/portrait-editor/undo',{headers:{'X-Portrait-Token':current.token},data:{cardId:id,revision:current.revision}});
+  }
+  expect(sha(asset)).toBe(assetHash);expect(sha(raw)).toBe(rawHash);
+});
+
+test('automatic remains default; object and polygon selections are available without predefined categories',async({page})=>{
+  await page.goto(`/__portrait-editor?card=${encodeURIComponent(id)}`);
+  await expect(page.getByRole('combobox',{name:'Processing mode',exact:true})).toHaveValue('automatic');
+  await page.getByRole('combobox',{name:'Processing mode',exact:true}).selectOption('include-objects');
+  await page.getByRole('button',{name:'Load original mask',exact:true}).click();
+  await expect(page.getByLabel('Mask tool')).toBeVisible({timeout:60000});
+  await page.getByLabel('Mask tool').selectOption('object-box');
+  await page.getByLabel('Mask tool').selectOption('polygon-restore');
+  const canvas=page.getByLabel('Source mask canvas');await canvas.focus();
+  await canvas.press('Space');await canvas.press('ArrowRight');await canvas.press('Space');await canvas.press('ArrowDown');await canvas.press('Space');
+  await expect(page.getByRole('button',{name:'Finish polygon',exact:true})).toBeEnabled();await canvas.press('Enter');
+  await expect(page.getByText(/1 corrections/)).toBeVisible();
+  await page.getByLabel('Mask view').selectOption('overlay');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test('legacy manual PNG remains the editing baseline and undo restores it after an automatic reset',async({page,request})=>{
+  test.setTimeout(120000);const legacyId='champions-2022:624:7378';
+  const before=await (await request.get('/api/portrait-editor/collection')).json();
+  const manual=before.processing[legacyId].mask;expect(manual).toBeTruthy();const originalHash=sha(manual);
+  await page.goto(`/__portrait-editor?card=${encodeURIComponent(legacyId)}`);
+  await page.getByRole('combobox',{name:'Processing mode',exact:true}).selectOption('manual-mask');
+  await page.getByRole('button',{name:'Load original mask',exact:true}).click();
+  const canvas=page.getByLabel('Source mask canvas');await expect(canvas).toBeVisible({timeout:60000});
+  await page.getByLabel('Mask view').selectOption('cutout');
+  const signature=()=>canvas.evaluate((c:HTMLCanvasElement)=>{const p=c.getContext('2d')!.getImageData(0,0,c.width,c.height).data;let sum=0;for(let i=3;i<p.length;i+=4)sum+=p[i];return sum;});
+  const legacy=await signature();
+  await page.getByRole('button',{name:'Reset to original automatic mask',exact:true}).click();
+  expect(await signature()).not.toBe(legacy);
+  await page.getByRole('button',{name:'Undo mask',exact:true}).click();expect(await signature()).toBe(legacy);
+  await page.getByRole('button',{name:'Apply mask and preview candidate',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Replace asset with candidate',exact:true})).toBeVisible({timeout:60000});
+  const processing=JSON.parse(await page.getByLabel('Processing overrides (JSON)').inputValue());
+  expect(processing.mask).toBe(manual);expect(processing.mask_corrections).toBeTruthy();expect(sha(manual)).toBe(originalHash);
+  const after=await (await request.get('/api/portrait-editor/collection')).json();expect(after.processing[legacyId]).toEqual(before.processing[legacyId]);
+});

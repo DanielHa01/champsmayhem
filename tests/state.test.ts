@@ -8,6 +8,7 @@ import { shareText } from '../src/engine/share.ts';
 import { createRng } from '../src/engine/random.ts';
 import * as opponents from '../src/engine/opponent.ts';
 import * as simulation from '../src/engine/simulation.ts';
+import * as group from '../src/engine/group.ts';
 import * as balance from '../src/engine/balance.ts';
 import { createMapPool } from '../src/engine/maps.ts';
 import * as scores from '../src/engine/scores.ts';
@@ -29,12 +30,42 @@ function pending(seed = 14): RunState {
   return reduceRun(active, { type: 'SIMULATE', ordinal: 0 }, data);
 }
 describe('committed run state and strict saves', () => {
+  it('persists auto play as a boolean preference without changing outcomes or RNG', () => {
+    const state = reviewed(144);
+    const enabled = reduceRun(state, { type: 'SET_AUTO_PLAY', enabled: true }, data);
+    expect(enabled).toEqual({ ...state, autoPlay: true });
+    expect(restoreSave(JSON.stringify(enabled), data)).toEqual({ ok: true, state: enabled });
+    const withoutPreference = { ...state };
+    delete withoutPreference.autoPlay;
+    expect(restoreSave(JSON.stringify(withoutPreference), data).ok).toBe(true);
+    for (const invalid of ['true', 1, null, {}]) {
+      expect(restoreSave(JSON.stringify({ ...state, autoPlay: invalid }), data).ok).toBe(false);
+    }
+    const draft = createRun(144, data);
+    expect(reduceRun(draft, { type: 'SET_AUTO_PLAY', enabled: true }, data)).toBe(draft);
+    expect(restoreSave(JSON.stringify({ ...draft, autoPlay: true }), data).ok).toBe(false);
+    let manual = reduceRun(state, { type: 'START_TOURNAMENT' }, data);
+    let automatic = reduceRun(enabled, { type: 'START_TOURNAMENT' }, data);
+    while (manual.status === 'active') {
+      for (const action of [
+        { type: 'SIMULATE', ordinal: manual.ordinal }, { type: 'SKIP' }, { type: 'ADVANCE', ordinal: manual.ordinal + 1 },
+      ] as const) {
+        manual = reduceRun(manual, action, data);
+        automatic = reduceRun(automatic, action, data);
+      }
+      expect(automatic).toEqual({ ...manual, autoPlay: true });
+    }
+    expect(restoreSave(JSON.stringify(automatic), data).ok).toBe(true);
+    expect(reduceRun(automatic, { type: 'SET_AUTO_PLAY', enabled: false }, data)).toBe(automatic);
+    const failed = { ...enabled, screen: 'tournament' as const, error: 'Opponent unavailable.' };
+    expect(reduceRun(failed, { type: 'SET_AUTO_PLAY', enabled: false }, data)).toBe(failed);
+  });
   it('freezes map artwork assignments without changing simulation or RNG', () => {
     const state = pending();
     const series = state.currentSeries!;
     expect(series.maps.map(map => map.mapId)).toEqual(createMapPool(state.seed, 'group').ids.slice(0, series.maps.length));
     const rng = createRng(series.rngSimulation);
-    const reference = simulation.simulateSeries(series.stage, state.roster as CompleteRoster, series.opponent.roster, data, rng);
+    const reference = simulation.simulateSeries(series.stage, state.roster as CompleteRoster, series.opponent.roster, data, rng, undefined, series.winner);
     const unassigned = structuredClone(series.maps);
     for (const map of unassigned) delete map.mapId;
     expect(unassigned).toEqual(reference.maps);
@@ -103,9 +134,10 @@ describe('committed run state and strict saves', () => {
   });
   it('consumes nine distinct group maps across three BO3s and resets only on the next stage', () => {
     const plan = scores.planSeries;
-    const scorePlan = vi.spyOn(scores, 'planSeries').mockImplementation((stage, user, opponent, outcome, rng) =>
-      plan(stage, user, opponent, outcome, rng, { ...scores.SCORE_DISTRIBUTIONS, bo3: [[0, [0, 1]]] }));
-    const path = ['user', 'opponent', 'user', 'user', 'user', 'user'] as const;
+    const scorePlan = vi.spyOn(scores, 'planSeries').mockImplementation((stage, user, opponent, outcome, rng, _table, planned) =>
+      plan(stage, user, opponent, outcome, rng, { ...scores.SCORE_DISTRIBUTIONS, bo3: [[0, [0, 1]]] }, planned));
+    const groups = vi.spyOn(group, 'sampleGroup').mockReturnValue('WLW');
+    const path = ['user', 'user', 'user'] as const;
     const outcomes = new Map<string, 'user' | 'opponent'>();
     const winner = vi.spyOn(balance, 'selectSeriesWinner').mockImplementation((...inputs) => {
       const key = JSON.stringify(inputs);
@@ -133,10 +165,10 @@ describe('committed run state and strict saves', () => {
       }
       const allIds = state.history.flatMap(series => series.maps.map(map => map.mapId));
       expect(new Set(allIds).size).toBeLessThan(allIds.length); // repeats across stages are allowed.
-    } finally { scorePlan.mockRestore(); winner.mockRestore(); }
+    } finally { groups.mockRestore(); scorePlan.mockRestore(); winner.mockRestore(); }
   });
   it('changing only the map pool order leaves the full tournament, ledger and MVP unchanged', () => {
-    let original = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let original = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let changed = original;
     const withoutArtwork = (series: PlayedSeries) => ({ ...series, maps: series.maps.map(map => {
       const { mapId, ...simulation } = map; void mapId; return simulation;
@@ -178,7 +210,9 @@ describe('committed run state and strict saves', () => {
       const started = reduceRun(preview, play, data);
       expect(started.currentSeries?.opponent).toEqual(preview.pendingOpponent!.opponent);
       expect(started.pendingOpponent).toBeNull();
-      expect(draw).not.toHaveBeenCalled();
+      // Only the two private power forecasts run after preview.
+      expect(draw).toHaveBeenCalledTimes(2);
+      expect(draw.mock.calls[0][3]).toEqual([started.currentSeries!.opponent.signature]);
       expect(reduceRun(started, play, data)).toBe(started);
       expect(restoreSave(JSON.stringify(started), data)).toEqual({ ok: true, state: started });
       expect(started.currentSeries).toEqual(pending().currentSeries);
@@ -216,7 +250,7 @@ describe('committed run state and strict saves', () => {
     expect(active.mvpCardId).toBeNull();
   });
   it('preview and automatic recap preserve every seeded result and champion MVP', () => {
-    let direct = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let direct = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let previewed = direct;
     while (direct.status === 'active') {
       direct = reduceRun(direct, { type: 'SIMULATE', ordinal: direct.ordinal }, data);
@@ -261,7 +295,7 @@ describe('committed run state and strict saves', () => {
     expect(restoreSave(JSON.stringify(state), data).ok).toBe(false);
   });
   it('commentary actor proportions preserve the opponent, every outcome, RNG chain and MVP', () => {
-    let quiet = reduceRun(reviewed(461), { type: 'START_TOURNAMENT' }, data);
+    let quiet = reduceRun(reviewed(144), { type: 'START_TOURNAMENT' }, data);
     let verbose = quiet;
     while (quiet.status === 'active') {
       const quietAction = prepareSeriesAction(quiet, data, { positiveIndividual: 0, negativeIndividual: 0,
@@ -327,7 +361,7 @@ describe('committed run state and strict saves', () => {
     const draw = vi.spyOn(opponents, 'draftOpponent');
     const simulate = vi.spyOn(simulation, 'simulateSeries');
     const action = prepareSeriesAction(state, data);
-    expect(draw).toHaveBeenCalledTimes(1);
+    expect(draw).toHaveBeenCalledTimes(3);
     expect(simulate).toHaveBeenCalledTimes(1);
     draw.mockClear(); simulate.mockClear();
     const next = reduceRun(state, action, data);
@@ -440,7 +474,8 @@ describe('committed run state and strict saves', () => {
   ] as const)('scripted path %s / %s reaches %s at %s without loss awards', (groups, playoffs, status, stage) => {
     // Synthetic trial overrides cover rare progression paths. Bind each result
     // to its actual trial inputs so save validation checks the same selection.
-    const outcomes = [...groups, ...playoffs];
+    const route = vi.spyOn(group, 'sampleGroup').mockReturnValue(groups);
+    const outcomes = [...playoffs];
     const winners = new Map<string, 'user' | 'opponent'>();
     const streams = vi.spyOn(balance, 'selectSeriesWinner').mockImplementation((...inputs) => {
       const key = JSON.stringify(inputs);
@@ -466,6 +501,6 @@ describe('committed run state and strict saves', () => {
       expect(text).not.toMatch(/power|rating|OVR/i);
       if (state.status === 'champion') expect(text).toContain('MVP:');
       else { expect(state.mvpCardId).toBeNull(); expect(text).not.toContain('MVP'); }
-    } finally { streams.mockRestore(); }
+    } finally { route.mockRestore(); streams.mockRestore(); }
   });
 });

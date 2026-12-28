@@ -1,0 +1,214 @@
+/* One broadcast card: role header / camera viewport / historical identity. */
+.player-card[data-density] {
+  --card-header-height:32px;
+  --portrait-stage-height:140px;
+  --card-footer-height:60px;
+  --card-padding:10px;
+  --card-name-size:18px;
+  --card-meta-size:12px;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--card-header-height) var(--portrait-stage-height) var(--card-footer-height);
+  gap:0;
+  width:auto;
+  height:calc(var(--card-header-height) + var(--portrait-stage-height) + var(--card-footer-height) + 4px);
+  min-width:0;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-top:3px solid var(--color-mint);
+  border-radius:0;
+  background:var(--panel);
+  color:var(--cream);
+  text-align:left;
+  align-content:start;
+  align-items:stretch;
+  justify-items:stretch;
+  overflow-wrap:normal;
+}
+.player-card .player-card-header {
+  font-family:var(--font-data); font-variant-numeric:tabular-nums;
+  grid-row:1; grid-column:1;
+  display:flex; align-items:center; gap:8px; min-width:0; width:100%;
+  padding:0 var(--card-padding); margin:0;
+  font-size:12px; line-height:1; color:var(--muted);
+}
+.player-card .player-card-header .role-icon { display:block; flex-shrink:0; width:14px; height:14px }
+.player-card .role-flex { color:var(--coral) }
+.player-card .picker-role { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:inherit; font:inherit }
+.player-card .player-card-indicators { display:flex; align-items:center; gap:6px; margin-left:auto; flex-shrink:0 }
+.player-card .flex-badge { display:inline-block; position:static; width:auto; margin:0; padding:2px 4px; border:1px solid color-mix(in srgb,var(--coral) 35%,transparent); border-radius:2px; background:color-mix(in srgb,var(--coral) 10%,transparent); color:var(--coral); font:600 10px/1 var(--font-data); font-variant-numeric:tabular-nums }
+.player-card .slot-state { display:inline-flex; align-items:center; gap:4px; margin:0; font-size:10px; color:var(--muted) }
+.player-card.locked .slot-state { color:var(--green) }
+.result-roster .player-card.locked .slot-state { display:none }
+.player-card .select-dot { position:relative; margin:0; flex-shrink:0; width:10px; height:10px; border:1px solid var(--line); border-radius:0 }
+.player-card.selected .select-dot { background:var(--coral); border-color:var(--coral) }
+
+.player-card .player-portrait-stage {
+  grid-row:2; grid-column:1;
+  container-type:size;
+  position:relative; isolation:isolate; display:block;
+  width:100%; height:100%; min-width:0; min-height:0;
+  overflow:hidden; padding:0; border:0;
+  background:var(--color-raised);
+}
+.player-card .player-team-watermark {
+  position:absolute; z-index:0; inset:0; margin:auto; width:96%; height:96%;
+  object-fit:contain; opacity:.23; pointer-events:none; user-select:none;
+}
+.player-card .player-team-watermark[data-treatment=monochrome] { filter:invert(.8) }
+.player-card .player-team-watermark[data-treatment=dark-color] { filter:brightness(2.8) saturate(.7) }
+.player-card .player-portrait-image {
+  position:absolute; z-index:1; display:block;
+  width:var(--portrait-width); height:var(--portrait-height);
+  left:var(--portrait-left); top:var(--portrait-top);
+  max-width:none; max-height:none; margin:0;
+  transform:none; transform-origin:top left;
+  pointer-events:none; user-select:none;
+}
+/* Only the short source edge fades; normal torso crops remain crisp. */
+.player-card .portrait-edge-fade { mask-image:linear-gradient(to bottom,#000 var(--portrait-fade-start),rgb(0 0 0 / var(--portrait-fade-opacity,0)) var(--portrait-fade-end)) }
+.player-card .player-portrait-stage[data-placeholder=true]>.player-portrait-image {
+  width:80cqh; height:100cqh; left:calc(50% - 40cqh); top:0;
+}
+.player-card .player-card-footer {
+  grid-row:3; grid-column:1;
+  display:flex; flex-direction:column; justify-content:center; gap:5px;
+  width:100%; min-width:0; height:100%; padding:0 var(--card-padding);
+  border-top:1px solid var(--line); background:var(--panel);
+}
+.player-card .player-card-footer>strong {
+  display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; color:var(--cream); font-family:var(--font-display); font-size:var(--card-name-size);
+  line-height:1.15; font-weight:700; letter-spacing:-.025em;
+}
+.player-card .player-provenance {
+  display:flex; flex-direction:row; justify-content:space-between; align-items:center;
+  min-width:0; gap:8px; color:var(--muted); font:var(--card-meta-size)/1.2 var(--font-data);
+}
+.player-card .player-team-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.player-card .player-year { flex-shrink:0; width:4ch; text-align:right; font-variant-numeric:tabular-nums }
+.player-card .card-strength,.player-card .broadcast-power {
+  position:absolute; left:0; right:0; bottom:var(--card-footer-height); z-index:2;
+  display:flex; flex-direction:column; gap:2px; margin:0; padding:4px var(--card-padding);
+  background:color-mix(in srgb,var(--color-bg) 91%,transparent); color:var(--cream); font:10px/1.3 var(--font-data); font-variant-numeric:tabular-nums;
+}
+.player-card .broadcast-power { flex-direction:row; align-items:center }
+.player-card .broadcast-power small { margin:0; font-size:10px }
+
+/* Draft choices: fixed equal cards regardless of the number of eligible choices. */
+.player-card[data-density=draft] {
+  --card-header-height:32px; --portrait-stage-height:160px; --card-footer-height:64px;
+  --card-padding:12px; --card-name-size:22px; --card-meta-size:13px;
+  flex:0 0 200px; width:200px; border-top-color:var(--line);
+}
+.player-card--draft:hover { border-color:var(--color-coral) }
+.player-card--draft:focus-visible { outline:2px solid var(--coral); outline-offset:-5px; border-color:var(--coral) }
+.player-card--draft.selected { border-color:var(--coral) }
+.player-card--draft.selected .player-card-footer { background:color-mix(in srgb,var(--coral) 6%,var(--panel)) }
+.player-card--draft.selected .select-dot::after { content:"✓"; position:absolute; inset:-1px; color:var(--bg); font:700 10px/10px var(--font-data); text-align:center }
+.player-card--draft:active { transform:none }
+.player-card--draft.selected .player-card-header { color:var(--coral); background:color-mix(in srgb,var(--color-coral) 10%,transparent) }
+
+/* Drafting, review and results use exactly the same five-column geometry. */
+.roster-strip,.roster-table { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; border:0; background:transparent }
+.player-card .empty-portrait-stage { grid-row:2; grid-column:1; display:grid; place-items:center; background:var(--color-bg); color:var(--color-muted) }
+.empty-portrait-stage>span { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--color-line); font-size:20px; font-weight:400 }
+.player-card.empty-slot { border:1px dashed var(--line); background:var(--bg) }
+.player-card.empty-slot .player-card-header,.player-card.empty-slot .player-card-footer { background:var(--bg) }
+.player-card.empty-slot .player-card-footer { border-top-style:dashed }
+.player-card.locked .player-card-header { color:var(--color-mint) }
+.roster-strip .player-card[data-density=standard] { --portrait-stage-height:140px; --card-footer-height:60px; --card-padding:10px }
+.player-card.empty-slot .player-card-footer>strong { color:var(--muted); font-size:15px; font-weight:400 }
+.player-card .empty-slot-label { color:var(--color-muted); font-size:11px; line-height:1.2 }
+.player-card.roster-mvp { border-top-color:var(--color-gold) }
+.player-card.roster-mvp .player-card-header,.player-card.roster-mvp .slot-state { color:var(--color-gold) }
+.player-card.roster-mvp .player-card-header { background:color-mix(in srgb,var(--color-gold) 4%,transparent) }
+.player-card .mvp-badge { display:inline-flex; align-items:center; gap:3px; color:var(--color-gold); font:700 10px var(--font-data); font-variant-numeric:tabular-nums }
+
+/* Both sides of a live match and expanded journey entries share compact cards. */
+.player-card[data-density=compact] {
+  border-top-width:1px; height:calc(var(--card-header-height) + var(--portrait-stage-height) + var(--card-footer-height) + 2px);
+  --card-header-height:26px; --portrait-stage-height:100px; --card-footer-height:48px;
+  --card-padding:8px; --card-name-size:15px; --card-meta-size:11px;
+}
+.player-card[data-density=compact] .player-card-header { font-size:10px; gap:4px }
+.player-card[data-density=compact] .player-card-header .role-icon { width:12px; height:12px }
+.opponent-roster .player-card,.history .player-card { border-top-color:var(--color-rival) }
+.broadcast-roster { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px }
+.broadcast-dashboard .match-body { grid-template-columns:minmax(0,62fr) minmax(0,38fr) }
+.broadcast-dashboard .match-rosters { gap:10px; padding:12px }
+.broadcast-dashboard .match-rosters h3 { margin-bottom:6px; line-height:16px }
+.broadcast-dashboard .map-preview { min-height:52px; max-height:160px }
+
+/* Team previews retain every historical player, including unavailable rows. */
+.player-card[data-density=list] {
+  display:grid; grid-template-columns:44px 16px minmax(0,1fr) auto;
+  grid-template-rows:minmax(44px,auto); align-items:center; gap:8px;
+  height:auto; min-height:52px; padding:4px 0; border:0;
+  border-bottom:1px solid var(--line); background:transparent;
+}
+.player-card--list>.player-portrait-stage { grid-row:1; height:44px; align-self:center }
+.player-card--list>.role-icon { width:16px; height:16px; margin:0; color:var(--muted) }
+.player-card--list .preview-identity { display:flex; flex-direction:column; min-width:0; align-self:center; gap:2px }
+.player-card--list .preview-identity>strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 16px/1.2 var(--font-display); color:var(--cream) }
+.player-card--list .preview-identity>span { font-size:11px; line-height:1.25; color:var(--muted) }
+.player-card--list>.flex-badge { margin-left:auto; font-size:10px }
+.player-card--list.unavailable .player-portrait-stage { opacity:.35; filter:grayscale(1) }
+.player-card--list.unavailable .preview-identity>strong { color:var(--muted) }
+.player-card--list.unavailable>.flex-badge { color:var(--muted); border-color:var(--line); background:transparent }
+.player-card--list .preview-identity>.unavailable-reason { display:flex; align-items:center; gap:4px; color:var(--muted); font-size:10px; line-height:1.3; overflow-wrap:anywhere }
+.unavailable-reason svg { flex-shrink:0 }
+.player-card--list>.card-strength { bottom:0; left:80px; width:auto; font-size:10px }
+
+/* First-overhaul list and picker sizes; standard cards share the same scale. */
+.draft-screen .player-card[data-density=list] {
+  grid-template-columns:76px 18px minmax(0,1fr) auto;
+  grid-template-rows:76px;
+  height:85px;
+  min-height:85px;
+}
+.draft-screen .player-card--list>.player-portrait-stage { height:76px }
+.draft-screen .player-card--list>.role-icon { width:18px; height:18px }
+.draft-screen .player-card--list>.card-strength { left:102px }
+@media(min-width:761px) {
+  .draft-screen .player-card[data-density=draft] {
+    --card-header-height:34px;
+    --portrait-stage-height:200px;
+    --card-footer-height:70px;
+  }
+}
+
+@media(min-width:1100px) and (min-height:700px) {
+  .broadcast-dashboard .match-rosters { justify-content:space-between }
+  .broadcast-dashboard .map-preview { flex:1 1 52px }
+}
+@media(min-width:1100px) and (min-height:700px) and (max-height:850px) {
+  .player-card--simulation[data-density] { --portrait-stage-height:78px; --card-header-height:24px }
+  .broadcast-dashboard .match-rosters { padding:6px; gap:4px }
+  .broadcast-dashboard .match-rosters h3 { line-height:14px; margin-bottom:2px }
+  .broadcast-dashboard .map-preview { min-height:44px; flex-basis:44px }
+  .broadcast-dashboard .match-actions { min-height:48px; padding:0 12px }
+}
+@media(max-width:1099px) {
+  .roster-strip,.roster-table { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .journey-content>.broadcast-roster { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .broadcast-dashboard .match-body { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:760px) {
+  .player-card[data-density=draft] { --portrait-stage-height:156px; --card-header-height:32px; --card-footer-height:60px; --card-padding:8px; --card-name-size:18px; --card-meta-size:11px; flex-basis:calc((100% - 12px)/2); width:calc((100% - 12px)/2); max-width:180px }
+  .player-card[data-density=draft] .player-card-header { font-size:10px; gap:4px }
+  .player-card[data-density=draft] .player-card-header .role-icon { width:12px; height:12px }
+  .player-card .player-card-indicators { gap:4px }
+  .player-card .flex-badge { font-size:10px }
+  .picker-players { gap:12px }
+  .roster-strip,.roster-table { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .player-card[data-density=standard] { --portrait-stage-height:120px; --card-name-size:17px; --card-padding:8px; --card-meta-size:11px }
+  .roster-strip .player-card[data-density=standard] { --portrait-stage-height:120px; --card-padding:8px }
+}
+@media(max-width:600px) {
+  .broadcast-roster,.journey-content>.broadcast-roster { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .player-card[data-density=compact] { --portrait-stage-height:100px }
+}
