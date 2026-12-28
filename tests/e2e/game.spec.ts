@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadDataset } from '../../src/engine/data.ts';
 import { getLegalSlots } from '../../src/engine/draft.ts';
 import { restoreSave, SAVE_KEY } from '../../src/engine/save.ts';
@@ -9,21 +9,43 @@ import mapAssets from '../../public/maps/maps.json' with { type: 'json' };
 import { commentaryForMap } from '../../src/engine/commentary.ts';
 import { createRun, reduceRun, totalRounds, type RunAction } from '../../src/engine/state.ts';
 import { SLOTS, type PlayedSeries, type PlayerCard, type RunState, type Slot, type Stage } from '../../src/engine/types.ts';
+import { portraitFraming } from '../../src/components/portrait-presentation.ts';
 
 const data = loadDataset(JSON.parse(readFileSync(new URL('../../data/champions.json', import.meta.url), 'utf8')));
 const label = (slot: Slot) => `${slot[0].toUpperCase()}${slot.slice(1)}`;
 const apply = (run: RunState, action: RunAction) => reduceRun(run, action, data);
 
-const championShare = `🏆 Champs Mayhem — CHAMPIONS
-Roster: Yuicaw '23 / trent '26 / LuoK1ng '24 / Less '22 / Demon1 '23
-Groups 2–0 | QF 2–1 | SF 2–1 | Final 3–2
-Rerolls used: 0/3
-MVP: trent '26`;
+const championShare = `🏆 Champs Mayhem — World Champion
 
-const runnerUpShare = `Champs Mayhem — RUNNER-UP
-Roster: kiNgg '22 / AAAAY '24 / Melser '22 / mitch '21 / Rb '21
-Groups 2–0 | QF 2–1 | SF 2–0 | Final 1–3
-Rerolls used: 0/3`;
+Duelist: gtn (Team Vikings 2021)
+Initiator: doma (FNATIC 2021)
+Controller: Redgar (Gambit Esports 2021)
+Sentinel: Less (LOUD 2022)
+Flex: Will (100 Thieves 2022)
+
+MVP: Less (2022)
+
+Group Stage: 2W–0L
+Quarterfinal: 2–0
+Semifinal: 2–1
+Final: 3–2
+
+http://127.0.0.1:4173`;
+
+const runnerUpShare = `Champs Mayhem — Runner-up
+
+Duelist: UdoTan (Global Esports 2026)
+Initiator: RieNs (Team Heretics 2024)
+Controller: xenom (MIBR 2025)
+Sentinel: Knight (Guangzhou Huadu Bilibili Gaming 2023)
+Flex: Melser (LEVIATÁN 2022)
+
+Group Stage: 2W–0L
+Quarterfinal: 2–1
+Semifinal: 2–1
+Final: 1–3
+
+http://127.0.0.1:4173`;
 
 function offeredCards(run: RunState): PlayerCard[] {
   return run.offers.flatMap(id => data.teamById.get(id)!.player_card_ids).map(id => data.cardById.get(id)!);
@@ -59,6 +81,7 @@ function atStage(seed: number, stage: Stage): RunState {
 
 async function visit(page: Page, initial?: RunState, clipboardUnavailable = false): Promise<void> {
   await page.addInitScript(({ saveKey, run, disableClipboard }) => {
+    if (!localStorage.getItem('cm:settings')) localStorage.setItem('cm:settings', JSON.stringify({ version: 2, tutorialDone: true }));
     if (run && !sessionStorage.getItem('e2e-save-seeded')) {
       localStorage.setItem(saveKey, JSON.stringify(run));
       sessionStorage.setItem('e2e-save-seeded', '1');
@@ -70,6 +93,12 @@ async function visit(page: Page, initial?: RunState, clipboardUnavailable = fals
     }
   }, { saveKey: SAVE_KEY, run: initial, disableClipboard: clipboardUnavailable });
   await page.goto('/');
+}
+
+async function openMenu(page: Page) {
+  await page.locator('.site-header').waitFor();
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible() && await menu.getAttribute('aria-expanded') === 'false') await menu.click();
 }
 
 async function saved(page: Page): Promise<RunState> {
@@ -145,6 +174,34 @@ function legacyPresentation(run: RunState): RunState {
 }
 const mapName = (id?: string) => mapAssets[id as keyof typeof mapAssets].name;
 
+for (const [teamId, seed, handle] of [
+  ['champions-2023:1034', 4, 'Victor'],
+  ['champions-2023:5448', 3, 'Dep'],
+] as const) {
+  test(`recovered ${teamId} cards are available to draft and survive refresh`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const initial = createRun(seed, data);
+    expect(initial.offers).toContain(teamId);
+    await visit(page, initial);
+    const team = teamButton(page, teamId);
+    await expect(team.locator('.preview-player.unavailable')).toHaveCount(0);
+    await team.click();
+    await expect(page.locator('.picker-player')).toHaveCount(5);
+    await page.reload();
+    await expect(page.locator('.picker-player')).toHaveCount(5);
+    const player = playerButton(page, handle);
+    await expect(player).toBeEnabled();
+    await player.click();
+    const card = data.teamById.get(teamId)!.player_card_ids.map(id => data.cardById.get(id)!).find(card => card.handle === handle)!;
+    const slots = getLegalSlots(card, initial.roster, data);
+    if (slots.length > 1) await page.getByRole('radio', { name: label(slots[0]), exact: true }).check();
+    await page.getByRole('button', { name: `Lock ${handle}`, exact: true }).click();
+    await expect.poll(async () => Object.values((await saved(page)).roster)).toContain(card.id);
+    await page.reload();
+    expect(Object.values((await saved(page)).roster)).toContain(card.id);
+  });
+}
+
 test('picker cards keep their size and centered rows for one through five legal players', async ({ page }) => {
   const scenarios = new Map<number, RunState>();
   for (let seed = 1; seed <= 100 && scenarios.size < 5; seed++) {
@@ -174,7 +231,7 @@ test('picker cards keep their size and centered rows for one through five legal 
       const box = (await card.boundingBox())!;
       expect(box.width).toBeCloseTo(reference.width, 1);
       expect(box.height).toBeCloseTo(reference.height, 1);
-      for (const selector of ['.player-portrait', ':scope > .role-icon', 'strong', '.picker-role']) {
+      for (const selector of ['.player-portrait', '.player-card-header > .role-icon', 'strong', '.picker-role']) {
         const child = (await card.locator(selector).boundingBox())!;
         const offset = { x: child.x - box.x, y: child.y - box.y };
         const first = offsets.get(selector);
@@ -193,16 +250,15 @@ test('picker cards keep their size and centered rows for one through five legal 
     await page.evaluate(({ key, run }) => localStorage.setItem(key, JSON.stringify(run)), { key: SAVE_KEY, run: scenarios.get(count)! });
     await page.reload();
     await checkLayout(count);
-    await page.locator('.picker-player>strong').first().evaluate(element => { element.textContent = 'LongPlayerHandleWithoutBreaksForLayoutCoverage'; });
+    await page.locator('.picker-player .player-card-footer>strong').first().evaluate(element => { element.textContent = 'LongPlayerHandleWithoutBreaksForLayoutCoverage'; });
     await checkLayout(count);
-    await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
-    await checkLayout(count);
+    await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
     await page.locator('.picker-player').first().click();
     await checkLayout(count);
   }
 });
 
-for (const [scenario, initial] of [['champion', completed(461)], ['runner-up', completed(6)], ['group decider', completed(32)], ['group elimination', completed(44)]] as const) {
+for (const [scenario, initial] of [['champion', completed(144)], ['runner-up', completed(10)], ['group decider', completed(32)], ['group elimination', completed(5)]] as const) {
   test(`results show the persisted ${scenario} journey and inline champion-only MVP`, async ({ page }) => {
     expect(initial).toBeTruthy();
     await visit(page, initial, true);
@@ -253,7 +309,8 @@ for (const [scenario, initial] of [['champion', completed(461)], ['runner-up', c
         await expect(opponent.locator('strong')).toHaveText(card.handle);
         await expect(opponent.locator('.broadcast-role')).toHaveText(label(slot));
         await expect(opponent.locator('.broadcast-provenance')).toContainText(String(card.year));
-        await expect(opponent.getByRole('img', { name: card.team_name, exact: true })).toBeVisible();
+        await expect(opponent.getByText(card.team_name, { exact: true })).toBeVisible();
+        await expect(opponent.locator('.player-card-footer img')).toHaveCount(0);
         const box = (await opponent.boundingBox())!;
         expect(box.height).toBeLessThan(mainCard.height);
       }
@@ -268,9 +325,9 @@ for (const [scenario, initial] of [['champion', completed(461)], ['runner-up', c
     expect(journeyBox.y + journeyBox.height).toBeLessThanOrEqual(actionBox.y);
     await expect(page.locator('main')).not.toContainText(/\b(power|ratings?|PWR|band|probability)\b/i);
     await fitViewport(page);
-    await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
-    await expect(roster.locator('.card-strength')).toHaveCount(5);
-    await expect(journey.locator('.broadcast-power')).toHaveCount(5);
+    await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
+    await expect(roster.locator('.card-strength')).toHaveCount(0);
+    await expect(journey.locator('.broadcast-power')).toHaveCount(0);
     await checkDimensions();
     expect(await saved(page)).toEqual(initial);
     await fitViewport(page);
@@ -281,7 +338,7 @@ for (const [scenario, initial] of [['champion', completed(461)], ['runner-up', c
     await expect(copyStatus).toBeEmpty();
     await expect(copyStatus).toHaveClass(/sr-only/);
     const copyStatusNode = (await copyStatus.elementHandle())!;
-    await page.getByRole('button', { name: 'Share Result', exact: true }).click();
+    await page.getByRole('button', { name: 'Copy Result', exact: true }).click();
     expect(await copyStatusNode.evaluate(node => node === document.querySelector('.copy-status'))).toBe(true);
     await expect(copyStatus).not.toBeEmpty();
     if (scenario === 'champion') await expect(page.getByRole('textbox', { name: 'Your result' })).toHaveValue(championShare);
@@ -295,7 +352,7 @@ for (const [scenario, initial] of [['champion', completed(461)], ['runner-up', c
 const revealDelay: Record<Stage, number> = { group: 150, qf: 150, sf: 600, final: 600 };
 
 test('journey expansion clears descendants and displays only the selected recorded map commentary', async ({ page }) => {
-  const initial = completed(461);
+  const initial = completed(144);
   await visit(page, initial);
   const journey = page.getByRole('region', { name: 'Tournament journey', exact: true });
   const toggle = journey.getByRole('button', { name: /Tournament journey/ });
@@ -354,7 +411,7 @@ test('journey expansion clears descendants and displays only the selected record
 });
 
 test('journey map cards fill each series width for two through five played maps with neutral legacy art', async ({ page }, info) => {
-  let initial = completed(6); // two, three and four played maps
+  let initial = completed(11); // two, three and four played maps; compatible legacy winners
   for (const series of initial.history) for (const map of series.maps) delete map.mapId;
   initial = legacyPresentation(initial);
   await visit(page, initial);
@@ -387,7 +444,7 @@ test('journey map cards fill each series width for two through five played maps 
     await fitViewport(page);
   };
   for (const count of [2, 3, 4]) await measure(initial, initial.history.findIndex(s => s.maps.length === count), count);
-  let five = completed(18);
+  let five = completed(33);
   for (const series of five.history) for (const map of series.maps) delete map.mapId;
   five = legacyPresentation(five);
   await page.evaluate(({ key, run }) => localStorage.setItem(key, JSON.stringify(run)), { key: SAVE_KEY, run: five });
@@ -398,7 +455,7 @@ test('journey map cards fill each series width for two through five played maps 
 });
 
 test('journey artwork uses persisted map assignments without changing saves', async ({ page }) => {
-  let initial = completed(6);
+  let initial = completed(11);
   Object.assign(initial.history[0].maps[0], { mapId: 'haven' });
   Object.assign(initial.history[0].maps[1], { mapId: 'unknown-legacy-map' });
   initial = legacyPresentation(initial);
@@ -511,7 +568,7 @@ test('failed map images leave neutral cards and the next map loads normally', as
   await fitViewport(page);
 });
 
-test('every series previews a saved opponent before Play and powers stay behind debug', async ({ page }) => {
+test('every series previews a saved opponent before Play without debug controls', async ({ page }) => {
   await pauseReveal(page);
   await visit(page, atStage(10, 'sf'));
   const play = page.getByRole('button', { name: 'Play', exact: true });
@@ -540,10 +597,9 @@ test('every series previews a saved opponent before Play and powers stay behind 
   await expect(page.getByRole('progressbar')).toHaveCount(0);
   await expect(page.locator('.tournament-record')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/\b(power|ratings?|PWR|band|probability)\b/i);
-  await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
-  await expect(page.locator('.broadcast-power')).toHaveCount(10);
-  await expect(page.locator('.band-label')).toHaveText('OPPONENT BAND 84.00–87.00');
-  await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).uncheck();
+  await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
+  await expect(page.locator('.broadcast-power')).toHaveCount(0);
+  await expect(page.locator('.band-label')).toHaveCount(0);
   expect((await saved(page)).currentSeries).toEqual(started.currentSeries);
   await fitViewport(page);
 });
@@ -588,7 +644,7 @@ test('continuous playback accumulates only current-map commentary and records be
 
 test('a group loss records immediately, survives recap reload and previews the next series', async ({ page }) => {
   await pauseReveal(page);
-  await visit(page, atStage(44, 'group'));
+  await visit(page, atStage(40, 'group'));
   await page.getByRole('button', { name: 'Play', exact: true }).evaluate(button => {
     (button as HTMLButtonElement).click();
     (button as HTMLButtonElement).click();
@@ -613,7 +669,7 @@ test('a group loss records immediately, survives recap reload and previews the n
   const preview = await saved(page);
   expect(preview.history).toEqual(recap.history);
   expect(preview.ordinal).toBe(1);
-  expect(preview.pendingOpponent!.opponent.id).toBe('44:2');
+  expect(preview.pendingOpponent!.opponent.id).toBe('40:2');
   await page.clock.runFor(5000);
   expect(await saved(page)).toEqual(preview);
   await fitViewport(page);
@@ -624,6 +680,7 @@ test('leaving playback or a recap cleans up timers and returning resumes the sav
   await visit(page, atStage(10, 'sf'));
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await revealRounds(page, 3, 'sf');
+  await openMenu(page);
   await page.getByRole('button', { name: 'How to play', exact: true }).click();
   const paused = await saved(page);
   await page.clock.runFor(5000);
@@ -633,6 +690,7 @@ test('leaving playback or a recap cleans up timers and returning resumes the sav
   await expect.poll(async () => (await saved(page)).revealed).toBe(4);
   await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await assertSeriesRecap(page, paused.currentSeries!);
+  await openMenu(page);
   await page.getByRole('button', { name: 'How to play', exact: true }).click();
   const recap = await saved(page);
   await page.clock.runFor(5000);
@@ -756,8 +814,10 @@ test('home, help, credits, and a fresh start fit the viewport and request only l
   await capture(page, info, 'home');
   await fitViewport(page);
 
+  await openMenu(page);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'How to play', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Roles are the rules.' })).toBeVisible();
+  await openMenu(page);
   await page.getByRole('button', { name: 'Credits', exact: true }).click();
   await expect(page.getByText(data.data_version, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to the game' }).first().click();
@@ -771,7 +831,7 @@ test('home, help, credits, and a fresh start fit the viewport and request only l
 });
 
 test('keyboard drafting locks two-role and Flex-only choices, filters the picker, and charges one reroll', async ({ page }, info) => {
-  const initial = createRun(14, data);
+  const initial = createRun(27616, data);
   const duelist = data.cardById.get('champions-2023:5248:26171')!;
   const flex = data.cardById.get('champions-2022:2359:8549')!;
   await visit(page, initial);
@@ -788,10 +848,8 @@ test('keyboard drafting locks two-role and Flex-only choices, filters the picker
   await expect(page.getByRole('radio')).toHaveCount(2);
   await expect(page.getByRole('radio', { name: 'Flex', exact: true })).not.toBeChecked();
   const duelistRadio = page.getByRole('radio', { name: 'Duelist', exact: true });
-  await expect(duelistRadio).not.toBeChecked();
-  await expect(page.getByRole('button', { name: `Lock ${duelist.handle}` })).toBeDisabled();
-  await duelistRadio.focus();
-  await page.keyboard.press('Space');
+  await expect(duelistRadio).toBeChecked();
+  await expect(page.getByRole('button', { name: `Lock ${duelist.handle}` })).toBeEnabled();
   await keyboardActivate(page, page.getByRole('button', { name: `Lock ${duelist.handle}` }));
   await expect(page.locator('.roster-slot.locked')).toHaveText(/Duelist.*Demon1/);
 
@@ -828,14 +886,39 @@ test('keyboard drafting locks two-role and Flex-only choices, filters the picker
   expect(new Set(roster.map(card => card.player_id)).size).toBe(5);
   await expect(page.locator('main')).not.toContainText(/\b(power|ratings?|OVR)\b/i);
   await expect(page.locator('.roster-table .player-line')).toHaveCount(5);
-  await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
-  await expect(page.locator('.card-strength')).toHaveCount(5);
-  await expect(page.locator('.team-strength')).toContainText(/Power \d+\.\d{2}/);
+  await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
+  await expect(page.locator('.card-strength')).toHaveCount(0);
+  await expect(page.locator('.team-strength')).toHaveCount(0);
   await fitViewport(page);
 });
 
+test('Flex-qualified players default to their main role and still allow a Flex override', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const initial = createRun(27616, data);
+  const card = data.cardById.get('champions-2023:5248:26171')!;
+  expect(getLegalSlots(card, initial.roster, data)).toEqual(['duelist', 'flex']);
+  await visit(page, initial);
+  await teamButton(page, card.team_version_id).click();
+  await playerButton(page, card.handle).click();
+  const main = page.getByRole('radio', { name: 'Duelist', exact: true });
+  const flex = page.getByRole('radio', { name: 'Flex', exact: true });
+  await expect(main).toBeChecked();
+  await flex.check();
+  await expect(main).not.toBeChecked();
+  await playerButton(page, 'Ethan').click();
+  await expect(page.getByRole('radio', { name: 'Initiator', exact: true })).toBeChecked();
+  await playerButton(page, card.handle).click();
+  await expect(main).toBeChecked();
+  await expect(flex).not.toBeChecked();
+  await flex.check();
+  await page.getByRole('button', { name: `Lock ${card.handle}`, exact: true }).click();
+  expect((await saved(page)).roster).toMatchObject({ duelist: null, flex: card.id });
+  await page.reload();
+  expect((await saved(page)).roster).toMatchObject({ duelist: null, flex: card.id });
+});
+
 test('team cards commit a permanent choice across refresh and navigation, filtering unavailable players', async ({ page }) => {
-  let initial = createRun(14, data);
+  let initial = createRun(27616, data);
   initial = apply(initial, { type: 'PICK', cardId: 'champions-2023:5248:26171', slot: 'duelist', pick: 0 });
   await visit(page, initial);
   const card = teamButton(page, 'champions-2023:11328');
@@ -852,6 +935,7 @@ test('team cards commit a permanent choice across refresh and navigation, filter
   await expect(page.locator('.picker-heading .pill')).toHaveText('LOCKED');
   await expect(page.locator('.team-grid')).toHaveCount(0);
   expect(await saved(page)).toEqual(chosen);
+  await openMenu(page);
   await page.getByRole('button', { name: 'How to play', exact: true }).click();
   await page.getByRole('button', { name: 'Back to the game', exact: true }).first().click();
   await expect(playerButton(page, 'AAAAY')).toBeVisible();
@@ -865,40 +949,55 @@ test('team cards commit a permanent choice across refresh and navigation, filter
   await expect(page.getByText('View eligible players')).toHaveCount(0);
 });
 
-test('debug values are opt-in, portraits appear in the picker, and rerolls reveal saved offers once', async ({ page }) => {
+test('debug checkbox is absent and player portraits appear without debug values', async ({ page }) => {
   const initial = createRun(14, data);
   await visit(page, initial);
   const debug = page.getByRole('checkbox', { name: 'Debug: show power and ratings' });
-  await expect(debug).not.toBeChecked();
+  await expect(debug).toHaveCount(0);
   await expect(page.locator('.card-strength')).toHaveCount(0);
-  await debug.check();
   await expect(page.locator('.team-offer')).toHaveCount(3);
   await fitViewport(page);
   const duelist = data.cardById.get('champions-2023:5248:26171')!;
   await teamButton(page, duelist.team_version_id).click();
   const player = playerButton(page, duelist.handle);
   await expect(player.getByRole('img', { name: `${duelist.handle} portrait` })).toBeVisible();
-  await expect(player.locator('.card-strength')).toContainText(`Power ${duelist.overall_rating!.toFixed(2)}`);
-  await expect(player.locator('.card-strength')).toContainText(`Event rating ${duelist.stats.rating!.toFixed(2)}`);
-  await debug.uncheck();
+  await expect(debug).toHaveCount(0);
   await expect(page.locator('.card-strength')).toHaveCount(0);
 });
 
 test('reroll animation blocks repeated rolls and preserves committed offers across reload', async ({ page }) => {
   await pauseReveal(page);
-  await visit(page, createRun(14, data));
+  const initial = createRun(14, data);
+  await visit(page, initial);
   await expect(page.getByRole('status', { name: 'Rolling teams' })).toBeVisible();
+  const skeletons = page.locator('.team-offer-skeleton');
+  await expect(skeletons).toHaveCount(initial.offers.length);
+  for (const [index, id] of initial.offers.entries()) {
+    await expect(skeletons.nth(index)).toHaveAttribute('aria-hidden', 'true');
+    await expect(skeletons.nth(index).locator('.preview-player')).toHaveCount(data.teamById.get(id)!.player_card_ids.length);
+    await expect(skeletons.nth(index).locator('button, [tabindex]')).toHaveCount(0);
+  }
+  await expect(page.getByRole('button', { name: /^Choose / })).toHaveCount(0);
+  await fitViewport(page);
+  await page.screenshot({ path: test.info().outputPath('draft-skeleton.png'), fullPage: true });
+  const skeletonSizes = await skeletons.evaluateAll(elements => elements.map(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })));
   await expect(page.getByRole('button', { name: /Reroll/ })).toBeDisabled();
   await expect(page.locator('.team-offer')).toHaveCount(0);
   await page.clock.runFor(1199);
   await expect(page.locator('.team-offer')).toHaveCount(0);
   await page.clock.runFor(1);
   await expect(page.locator('.team-offer')).toHaveCount(3);
+  for (const [index, size] of skeletonSizes.entries()) {
+    const revealed = (await page.locator('.team-offer').nth(index).boundingBox())!;
+    expect(revealed.width).toBeCloseTo(size.width, 0);
+    expect(Math.abs(revealed.height - size.height)).toBeLessThan(5);
+  }
   await expect(page.locator('.team-offer').first()).toBeFocused();
   await page.getByRole('button', { name: /Reroll/ }).click();
   await expect(page.getByRole('button', { name: /Reroll 2\/3/ })).toBeDisabled();
   const rolled = await saved(page);
   await page.reload();
+  await expect(page.getByRole('status', { name: 'Rolling teams' })).toBeVisible();
   await page.clock.runFor(1200);
   await expect(page.locator('.team-offer')).toHaveCount(3);
   expect(await saved(page)).toEqual(rolled);
@@ -909,10 +1008,131 @@ test('reroll animation blocks repeated rolls and preserves committed offers acro
   expect((await saved(page)).rerolls).toBe(1);
 });
 
+test('auto play starts from review and continues without a simulation checkbox', async ({ page }) => {
+  await pauseReveal(page);
+  await visit(page, review(144));
+  const control = page.getByRole('checkbox', { name: /Auto play/ });
+  await expect(control).toHaveCount(0);
+  expect((await saved(page)).autoPlay).toBe(false);
+  const startButton = page.getByRole('button', { name: 'Start Champions', exact: true });
+  const autoButton = page.getByRole('button', { name: 'Auto play', exact: true });
+  const startBox = (await startButton.boundingBox())!;
+  const autoBox = (await autoButton.boundingBox())!;
+  expect(autoBox.y).toBeCloseTo(startBox.y, 0);
+  expect(autoBox.x).toBeGreaterThanOrEqual(startBox.x + startBox.width);
+  await fitViewport(page);
+  await keyboardActivate(page, autoButton);
+  await expect(control).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+  await fitViewport(page);
+  await page.clock.runFor(1499);
+  expect((await saved(page)).currentSeries).toBeNull();
+  await page.clock.runFor(1);
+  await expect(page.getByRole('button', { name: 'Skip', exact: true })).toBeVisible();
+  await expect(control).toHaveCount(0);
+  const frozen = await saved(page);
+  await page.clock.runFor(revealDelay.group);
+  await expect.poll(async () => (await saved(page)).revealed).toBe(1);
+  await page.reload();
+  await expect(control).toHaveCount(0);
+  expect((await saved(page)).autoPlay).toBe(true);
+  expect((await saved(page)).currentSeries).toEqual(frozen.currentSeries);
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await assertSeriesRecap(page, frozen.currentSeries!);
+  await page.clock.runFor(1500);
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+  await expect(control).toHaveCount(0);
+  await page.clock.runFor(1500);
+  await expect(page.getByRole('button', { name: 'Skip', exact: true })).toBeVisible();
+  expect((await saved(page)).ordinal).toBe(2);
+});
+
+test('Start Champions starts manual play even when a saved review had auto play enabled', async ({ page }) => {
+  await pauseReveal(page);
+  await visit(page, { ...review(144), autoPlay: true });
+  await page.getByRole('button', { name: 'Start Champions', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+  await expect(page.getByRole('checkbox', { name: /Auto play/ })).toHaveCount(0);
+  expect((await saved(page)).autoPlay).toBe(false);
+  await page.clock.runFor(5000);
+  expect((await saved(page)).currentSeries).toBeNull();
+});
+
+test('auto play reveals every round and late commentary through to the champion screen', async ({ page }) => {
+  await pauseReveal(page);
+  const initial = { ...atStage(144, 'sf'), autoPlay: true };
+  await visit(page, initial);
+  const expected = completed(144);
+  for (const series of expected.history.filter(series => series.stage === 'sf' || series.stage === 'final')) {
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    await page.clock.runFor(1500);
+    await expect(page.getByRole('button', { name: 'Skip', exact: true })).toBeVisible();
+    const frozen = await saved(page);
+    expect(frozen.currentSeries).toEqual(series);
+    await assertGatedReveal(page, series);
+    const position = (await saved(page)).revealed;
+    for (let round = position + 1; round < totalRounds(series); round++) {
+      await page.clock.runFor(revealDelay[series.stage]);
+      await expect.poll(async () => (await saved(page)).revealed).toBe(round);
+    }
+    await page.clock.runFor(revealDelay[series.stage]);
+    await assertSeriesRecap(page, series);
+    await expect(page.locator('.mvp-badge')).toHaveCount(0);
+    await page.clock.runFor(1500);
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/WORLD.*CHAMPIONS/);
+  expect((await saved(page)).history).toEqual(expected.history);
+  expect((await saved(page)).mvpCardId).toBe(expected.mvpCardId);
+});
+
+for (const [scenario, seed] of [['championship', 144], ['runner-up', 10], ['elimination', 5]] as const) {
+  test(`auto play reaches ${scenario} results without series clicks and preserves replay`, async ({ page }) => {
+    await pauseReveal(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await visit(page, review(seed), true);
+    await page.getByRole('button', { name: 'Auto play', exact: true }).click();
+    const expected = completed(seed);
+    for (const [index, series] of expected.history.entries()) {
+      await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+      const preview = await saved(page);
+      expect(preview.pendingOpponent!.opponent).toEqual(series.opponent);
+      if (index === 0) {
+        await page.reload();
+        await expect(page.getByRole('checkbox', { name: /Auto play/ })).toHaveCount(0);
+        expect((await saved(page)).autoPlay).toBe(true);
+        expect((await saved(page)).pendingOpponent).toEqual(preview.pendingOpponent);
+      }
+      await page.clock.runFor(1500);
+      await assertSeriesRecap(page, series);
+      expect((await saved(page)).history.at(-1)).toEqual(series);
+      await expect(page.locator('.mvp-badge')).toHaveCount(0);
+      await page.clock.runFor(1500);
+    }
+    await expect(page.getByRole('button', { name: 'Play Again' })).toBeVisible();
+    const result = await saved(page);
+    expect(result.history).toEqual(expected.history);
+    expect(result.status).toBe(expected.status);
+    expect(result.rngState).toBe(expected.rngState);
+    expect(result.mvpCardId).toBe(expected.mvpCardId);
+    await expect(page.locator('.mvp-badge')).toHaveCount(expected.status === 'champion' ? 1 : 0);
+    await page.getByRole('button', { name: 'Copy Result' }).click();
+    const share = page.getByRole('textbox', { name: 'Your result' });
+    if (scenario === 'championship') await expect(share).toHaveValue(championShare);
+    else if (scenario === 'runner-up') await expect(share).toHaveValue(runnerUpShare);
+    else expect(await share.inputValue()).not.toContain('MVP:');
+    await page.clock.runFor(5000);
+    expect(await saved(page)).toEqual(result);
+    await fitViewport(page);
+    await page.getByRole('button', { name: 'Play Again' }).click();
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    expect((await saved(page)).autoPlay).toBe(false);
+  });
+}
+
 for (const stage of ['group', 'qf', 'sf', 'final'] as const) {
   test(`${stage} rounds reveal at broadcast pace without changing the frozen result`, async ({ page }) => {
     await pauseReveal(page);
-    await visit(page, atStage(6, stage));
+    await visit(page, atStage(10, stage));
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Skip', exact: true })).toBeVisible();
     const frozen = await saved(page);
@@ -927,7 +1147,7 @@ for (const stage of ['group', 'qf', 'sf', 'final'] as const) {
     if (stage === 'final') {
       const opponentBox = (await page.getByRole('region', { name: 'Opponent roster', exact: true }).boundingBox())!;
       const userBox = (await page.getByRole('region', { name: 'Your roster', exact: true }).boundingBox())!;
-      const liveBox = (await page.locator('.match-live').boundingBox())!;
+      const liveBox = (await page.locator(page.viewportSize()!.width > 760 ? '.match-live' : '.scoreboard').boundingBox())!;
       if (page.viewportSize()!.width > 760) {
         expect(userBox.y).toBeGreaterThan(opponentBox.y + opponentBox.height);
         await expect(page.locator('.broadcast-status')).toBeInViewport();
@@ -971,14 +1191,14 @@ test('group and quarterfinal progress preserves the frozen series through refres
           const card = data.cardById.get(roster[slot]!)!;
           await expect(table.getByText(card.handle, { exact: true })).toBeVisible();
           await expect(table.locator('.broadcast-provenance').filter({ hasText: String(card.year) })).not.toHaveCount(0);
-          await expect(table.getByRole('img', { name: card.team_name, exact: true }).first()).toBeVisible();
+          await expect(table.getByText(card.team_name, { exact: true }).first()).toBeVisible();
         }
       }
       expect(opponent).toHaveLength(5);
-      await expect(page.locator('.match-rosters .broadcast-provenance img')).toHaveCount(10);
+      await expect(page.locator('.match-rosters .player-team-watermark')).toHaveCount(10);
       const opponentBox = (await page.getByRole('region', { name: 'Opponent roster', exact: true }).boundingBox())!;
       const userBox = (await page.getByRole('region', { name: 'Your roster', exact: true }).boundingBox())!;
-      const liveBox = (await page.locator('.match-live').boundingBox())!;
+      const liveBox = (await page.locator(page.viewportSize()!.width > 760 ? '.match-live' : '.scoreboard').boundingBox())!;
       expect(opponentBox.y).toBeLessThan(userBox.y);
       if (page.viewportSize()!.width > 760) {
         expect(liveBox.x).toBeGreaterThanOrEqual(opponentBox.x + opponentBox.width);
@@ -988,11 +1208,8 @@ test('group and quarterfinal progress preserves the frozen series through refres
       await expect(page.locator('.match-rosters .broadcast-power')).toHaveCount(0);
 
       await expect(page.locator('.band-label')).toHaveCount(0);
-      await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
-      await expect(page.locator('.match-rosters .broadcast-power')).toHaveCount(10);
-      await expect(page.locator('.band-label')).toHaveText('OPPONENT BAND 76.00–80.00');
+      await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
       await fitViewport(page);
-      await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).uncheck();
     }
     await page.getByRole('button', { name: 'Skip', exact: true }).click();
     await assertSeriesRecap(page, series);
@@ -1011,7 +1228,7 @@ test('group and quarterfinal progress preserves the frozen series through refres
 
 test('late highlights appear in round order and championship reveals one MVP and the exact share', async ({ page }) => {
   await pauseReveal(page);
-  await visit(page, atStage(461, 'sf'), true);
+  await visit(page, atStage(144, 'sf'), true);
   for (const stage of ['sf', 'final'] as const) {
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Skip', exact: true })).toBeVisible();
@@ -1030,10 +1247,10 @@ test('late highlights appear in round order and championship reveals one MVP and
   }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/WORLD.*CHAMPIONS/);
   await expect(page.getByText('MVP', { exact: true })).toHaveCount(1);
-  await expect(page.locator('.roster-mvp>strong')).toHaveText('trent');
-  await expect(page.locator('.roster-strip .player-portrait img')).toHaveCount(5);
+  await expect(page.locator('.roster-mvp .player-card-footer>strong')).toHaveText('Less');
+  await expect(page.locator('.roster-strip .player-portrait-image')).toHaveCount(5);
   await page.screenshot({ path: test.info().outputPath('champion.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Share Result' }).click();
+  await page.getByRole('button', { name: 'Copy Result' }).click();
   const fallback = page.getByRole('textbox', { name: 'Your result' });
   await expect(fallback).toHaveValue(championShare);
   await expect(fallback).toBeFocused();
@@ -1055,7 +1272,7 @@ test('late highlights appear in round order and championship reveals one MVP and
 
 test('reduced motion reveals the same final, with no award in a runner-up result or share', async ({ page }) => {
   await pauseReveal(page);
-  const active = atStage(6, 'final');
+  const active = atStage(10, 'final');
   const expected = apply(active, { type: 'SIMULATE', ordinal: active.ordinal });
   expect(expected.currentSeries!.winner).toBe('opponent');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -1072,7 +1289,7 @@ test('reduced motion reveals the same final, with no award in a runner-up result
   expect((await saved(page)).rngState).toBe(expected.rngState);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/RUNNER-UP/);
   await expect(page.locator('.mvp-badge')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Share Result' }).click();
+  await page.getByRole('button', { name: 'Copy Result' }).click();
   await expect(page.getByRole('textbox', { name: 'Your result' })).toHaveValue(runnerUpShare);
   expect((await saved(page)).mvpCardId).toBeNull();
   await expect(page.locator('main')).not.toContainText(/\b(power|ratings?|OVR)\b/i);
@@ -1086,6 +1303,7 @@ test('confirmed restart clears a pending role choice and all prior draft state',
   await teamButton(page, card.team_version_id).click();
   await playerButton(page, card.handle).click();
   await expect(page.getByRole('radio')).toHaveCount(2);
+  await openMenu(page);
   await page.getByRole('button', { name: 'Restart', exact: true }).click();
   await page.getByRole('dialog', { name: 'Draft a new legacy?' }).getByRole('button', { name: 'Confirm new run' }).click();
   await expect(page.locator('.team-offer')).toHaveCount(3);
@@ -1124,7 +1342,7 @@ for (const engineVersion of ['v1.3', 'v1.4', 'v1.5']) test(`${engineVersion} sav
 
 test('v1.6 restore preserves frozen maps, retires its source after saving, and resumes without rerolls', async ({ page }) => {
   await pauseReveal(page);
-  const active = atStage(6, 'group');
+  const active = atStage(10, 'group');
   const frozen = apply(active, { type: 'SIMULATE', ordinal: active.ordinal });
   // Build a genuine pending legacy save, retaining the original seeded result.
   const old = { ...frozen, engineVersion: 'v1.6', mapPool: undefined };
@@ -1144,7 +1362,7 @@ test('v1.6 restore preserves frozen maps, retires its source after saving, and r
   expect(await page.evaluate(() => localStorage.getItem('champs-mayhem:v1.6'))).toBeNull();
   await page.reload();
   expect((await saved(page)).currentSeries).toEqual(upgraded.currentSeries);
-  await page.getByRole('checkbox', { name: 'Debug: show power and ratings' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Debug: show power and ratings' })).toHaveCount(0);
   expect((await saved(page)).mapPool).toEqual(upgraded.mapPool);
   await page.getByRole('button', { name: 'Skip', exact: true }).click();
   await assertSeriesRecap(page, upgraded.currentSeries!);
@@ -1185,27 +1403,43 @@ test('a malformed prepared data response stops boot until retry', async ({ page 
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
 });
 
-test('all player variants use one local 4:5 portrait and recover failed images without resizing', async ({ page }) => {
+test('all player variants use a full-width camera viewport and recover failed images without resizing', async ({ page }) => {
   await visit(page, review(12));
   const checkPortraits = async (selector: string) => {
-    const images = page.locator(`${selector} .player-portrait img`);
+    const images = page.locator(`${selector} .player-portrait-image`);
     await expect(images.first()).toBeVisible();
     for (const image of await images.all()) {
-      await expect(image).toHaveAttribute('src', '/portraits/player-placeholder.svg');
+      await expect(image).toHaveAttribute('src', /^\/portraits\/(player-card-placeholder\.svg|\d+\/\d+\/\d+\.webp)$/);
       await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       const box = (await image.locator('..').boundingBox())!;
-      expect(box.width / box.height).toBeCloseTo(0.8, 2);
+      expect(box.height).toBeGreaterThan(0);
+      expect(box.width).toBeGreaterThan(0);
     }
     const image = images.first();
     const before = (await image.locator('..').boundingBox())!;
     await image.evaluate(node => { (node as HTMLImageElement).src = '/portraits/missing-player.png'; });
-    await expect(image).toHaveAttribute('src', '/portraits/player-placeholder.svg');
+    await expect(image).toHaveAttribute('src', '/portraits/player-card-placeholder.svg');
     expect(await image.locator('..').boundingBox()).toEqual(before);
   };
   await checkPortraits('.roster-table');
   await page.getByRole('button', { name: 'Start Champions' }).click();
   await checkPortraits('.broadcast-player');
   await fitViewport(page);
+});
+
+test('available player portraits match the historical card and missing portraits keep the placeholder', async ({ page }) => {
+  const portraitPath = (card: PlayerCard) => `/portraits/${card.year}/${card.team_id}/${card.player_id}.webp`;
+  const hasPortrait = (card: PlayerCard) => existsSync(new URL(`../../public${portraitPath(card)}`, import.meta.url));
+  const run = createRun(1, data);
+  const cards = offeredCards(run);
+  const missing = cards[0];
+  await page.route(`**${portraitPath(missing)}`, route => route.fulfill({ status: 404, body: '' }));
+  await visit(page, run);
+  for (const card of cards) {
+    const image = page.locator('.team-offer').getByRole('img', { name: `${card.handle} portrait`, exact: true });
+    await expect(image).toHaveAttribute('src', card.id !== missing.id && hasPortrait(card) ? portraitPath(card) : '/portraits/player-card-placeholder.svg');
+    await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test('bundled portrait paths support real images, broken images and remote-path rejection', async ({ page }) => {
@@ -1223,14 +1457,177 @@ test('bundled portrait paths support real images, broken images and remote-path 
   page.on('request', request => { requests.push(request.url()); });
   await visit(page, createRun(14, loadDataset(fixture)));
   await expect(page.locator('.team-offer')).toHaveCount(3);
-  const portraits = page.locator('.team-offer .player-portrait img');
+  const portraits = page.locator('.team-offer .player-portrait-image');
   await expect.poll(() => portraits.count()).toBeGreaterThan(0);
   for (const image of await portraits.all()) {
     await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(80);
-    await expect(image).toHaveAttribute('src', /^\/portraits\/(test-player|player-placeholder)\.svg$/);
+    await expect(image).toHaveAttribute('src', /^\/portraits\/(test-player|player-card-placeholder)\.svg$/);
     const box = (await image.locator('..').boundingBox())!;
-    expect(box.width / box.height).toBeCloseTo(0.8, 2);
+    expect(box.height).toBeGreaterThan(0);
+      expect(box.width).toBeGreaterThan(0);
   }
   expect(requests.every(url => new URL(url).origin === 'http://127.0.0.1:4173')).toBe(true);
   await fitViewport(page);
+});
+
+// Opt-in visual evidence uses real seeded runs and the prepared dataset.
+test('player card visual evidence across contexts and viewports', async ({ page }, info) => {
+  test.skip(!process.env.CARD_VISUAL_PHASE || info.project.name !== 'desktop', 'Opt-in visual evidence.');
+  test.setTimeout(180000);
+  await pauseReveal(page);
+  let offers = createRun(1, data);
+  for (let seed = 2; !offers.offers.includes('champions-2021:682'); seed++) offers = createRun(seed, data);
+  const picker = apply(offers, { type: 'CHOOSE_TEAM', teamId: 'champions-2021:682' });
+  const card = data.teamById.get('champions-2021:682')!.player_card_ids.map(id => data.cardById.get(id)!).find(card => getLegalSlots(card, picker.roster, data).length)!;
+  const pick = { card, slot: getLegalSlots(card, picker.roster, data)[0] };
+  const partial = apply(picker, { type: 'PICK', cardId: pick.card.id, slot: pick.slot, pick: 0 });
+  let portraitChampion = completed(1);
+  for (let seed = 2; portraitChampion.status !== 'champion' || SLOTS.filter(slot => data.cardById.get(portraitChampion.roster[slot]!)!.year === 2021).length < 2; seed++) {
+    portraitChampion = completed(seed);
+  }
+  const simulation = atStage(portraitChampion.seed, 'final');
+  const live = apply(simulation, { type: 'SIMULATE', ordinal: simulation.ordinal });
+  live.revealed = 12;
+  const semifinal = atStage(portraitChampion.seed, 'sf');
+  const liveSemifinal = apply(semifinal, { type: 'SIMULATE', ordinal: semifinal.ordinal });
+  liveSemifinal.revealed = 12;
+  // Presentation fixture: real historical cards in a legal roster; no statistics edited.
+  const representative = review(1);
+  representative.roster = {
+    duelist: 'champions-2021:188:7873', initiator: 'champions-2021:427:4',
+    controller: 'champions-2021:682:457',
+    sentinel: data.cards.find(card => card.year > 2021 && card.primary_role === 'sentinel' && card.draft_eligible)!.id,
+    flex: data.cards.find(card => card.year > 2021 && card.primary_role !== 'sentinel' && getLegalSlots(card, {
+      duelist: 'champions-2021:188:7873', initiator: 'champions-2021:427:4', controller: 'champions-2021:682:457', sentinel: null, flex: null,
+    }, data).includes('flex'))!.id,
+  };
+  expect(restoreSave(JSON.stringify(representative), data).ok).toBe(true);
+  const scenarios: [string, RunState][] = [
+    ['team-overview', offers], ['draft-selection', picker], ['partial-roster', partial],
+    ['review-mixed', review(portraitChampion.seed)], ['review-placeholders', review(461)],
+    ['live-semifinal', liveSemifinal], ['live-final', live], ['champion', portraitChampion], ['journey', portraitChampion],
+    ['representative-roster', representative],
+  ];
+  await visit(page, offers);
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 720], [768, 1024], [360, 800]]) {
+    await page.setViewportSize({ width, height });
+    for (const [name, run] of scenarios) {
+      await page.evaluate(({ key, run }) => localStorage.setItem(key, JSON.stringify(run)), { key: SAVE_KEY, run });
+      await page.reload();
+      if (run.screen === 'draft' && !run.selectedTeamId) await page.clock.runFor(1300);
+      if (name === 'journey') {
+        if (await page.locator('.journey-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.journey-toggle').click();
+        await page.locator('.journey-heading').last().click();
+      }
+      await expect(page.locator('.player-portrait-image').first()).toBeVisible();
+      await page.locator('.player-portrait-image').evaluateAll(async nodes => {
+        // Full-page evidence includes offscreen browsing images. Explicitly load
+        // those here; production continues to lazy-load lists and journey cards.
+        await Promise.all(nodes.map(node => {
+          const image = node as HTMLImageElement;
+          image.loading = 'eager';
+          return image.decode().catch(() => {});
+        }));
+      });
+      await fitViewport(page);
+      if (process.env.CARD_VISUAL_PHASE === 'portrait-after') {
+        for (const card of await page.locator('.player-card:not([data-density="list"])').all()) {
+          const frame = (await card.boundingBox())!;
+          const header = (await card.locator('.player-card-header').boundingBox())!;
+          const stage = (await card.locator('.player-portrait-stage,.empty-portrait-stage').boundingBox())!;
+          const footer = (await card.locator('.player-card-footer').boundingBox())!;
+          expect(header.y).toBeCloseTo(frame.y + 1, 1);
+          expect(stage.y).toBeCloseTo(header.y + header.height, 1);
+          expect(stage.width).toBeCloseTo(frame.width - 2, 1);
+          expect(footer.y).toBeCloseTo(stage.y + stage.height, 1);
+          expect(footer.y + footer.height).toBeCloseTo(frame.y + frame.height - 1, 1);
+          await expect(card.locator('.player-card-footer img')).toHaveCount(0);
+          const id = await card.getAttribute('data-card-id');
+          const metadata = id ? portraitFraming[id] : undefined;
+          const portrait = card.locator('.player-portrait-image');
+          if (metadata && await card.locator('[data-placeholder="false"]').count()) {
+            const image = (await portrait.boundingBox())!;
+            const eyeY = (image.y + metadata.eyeCenter!.y * image.height - stage.y) / stage.height;
+            const faceHeight = metadata.faceSize!.height * image.height / stage.height;
+            expect(eyeY, `${id} eyes at ${width}px`).toBeGreaterThanOrEqual(.35);
+            expect(eyeY, `${id} eyes at ${width}px`).toBeLessThanOrEqual(.42);
+            expect(faceHeight, `${id} face at ${width}px`).toBeGreaterThan(.31);
+            expect(faceHeight, `${id} face at ${width}px`).toBeLessThan(.46);
+          }
+          for (const watermark of await card.locator('.player-team-watermark').all()) {
+            await expect(watermark).toHaveAttribute('aria-hidden', 'true');
+            await expect(watermark).toHaveCSS('pointer-events', 'none');
+            await expect(watermark).toHaveCSS('z-index', '0');
+            await expect(portrait).toHaveCSS('z-index', '1');
+          }
+        }
+        if (width >= 1100) {
+          for (const roster of await page.locator('.roster-strip,.roster-table,.broadcast-roster').all()) {
+            const cards = roster.locator(':scope > .player-card');
+            await expect(cards).toHaveCount(5);
+            const reference = (await cards.first().boundingBox())!;
+            for (const card of await cards.all()) {
+              const box = (await card.boundingBox())!;
+              expect(box.y).toBeCloseTo(reference.y, 1);
+              expect(box.width).toBeCloseTo(reference.width, 1);
+              expect(box.height).toBeCloseTo(reference.height, 1);
+            }
+          }
+        }
+      }
+      await page.screenshot({ path: `docs/qa/player-cards/${process.env.CARD_VISUAL_PHASE}/${name}-${width}.png`, fullPage: true, animations: 'disabled' });
+    }
+  }
+});
+
+test('portrait layers stay mounted while live rounds update and missing team logos disappear gracefully', async ({ page }) => {
+  await page.route('**/team-logos/*.webp', route => route.fulfill({ status: 404, body: '' }));
+  await pauseReveal(page);
+  await visit(page, atStage(10, 'sf'));
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  const portraits = page.locator('.match-rosters .player-portrait-image');
+  await expect(portraits).toHaveCount(10);
+  await expect(page.locator('.match-rosters .player-team-watermark')).toHaveCount(0);
+  const nodes = await portraits.elementHandles();
+  await revealRounds(page, 2, 'sf');
+  for (const [index, node] of nodes.entries()) {
+    expect(await node.evaluate((element, index) => element === document.querySelectorAll('.match-rosters .player-portrait-image')[index], index)).toBe(true);
+  }
+  await fitViewport(page);
+});
+
+test('portrait cards reserve space for failed images, empty slots and long handles', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let run = createRun(1, data);
+  for (let seed = 2; !run.offers.includes('champions-2021:682'); seed++) run = createRun(seed, data);
+  run = apply(run, { type: 'CHOOSE_TEAM', teamId: 'champions-2021:682' });
+  await page.route('**/portraits/2021/682/1428.webp', route => route.fulfill({ status: 404, body: '' }));
+  await visit(page, run);
+  const missing = playerButton(page, 'sheydos');
+  await expect(missing.locator('.player-portrait-image')).toHaveAttribute('src', '/portraits/player-card-placeholder.svg');
+  await expect(missing.locator('.player-portrait')).toHaveAttribute('data-placeholder', 'true');
+  const real = page.locator('.picker-player[data-card-id="champions-2021:682:1427"]');
+  await expect(real.locator('.player-portrait-image')).toHaveAttribute('src', '/portraits/2021/682/1427.webp');
+  expect(await missing.boundingBox()).toMatchObject({ width: (await real.boundingBox())!.width, height: (await real.boundingBox())!.height });
+  await expect(page.locator('.empty-slot .player-portrait')).toHaveCount(0);
+  await expect(page.locator('.empty-slot')).toHaveCount(5);
+  await real.locator('strong').evaluate(node => { node.textContent = 'LongPlayerHandleWithoutBreaksForLayoutCoverage'; });
+  const before = await real.boundingBox();
+  await real.focus();
+  await page.keyboard.press('Enter');
+  await expect(real).toHaveAttribute('aria-pressed', 'true');
+  expect(await real.boundingBox()).toEqual(before);
+  for (const card of await page.locator('.player-card--draft').all()) {
+    const frame = (await card.boundingBox())!;
+    const portrait = (await card.locator('.player-portrait').boundingBox())!;
+    const name = (await card.locator('strong').boundingBox())!;
+    expect(portrait.y + portrait.height).toBeLessThanOrEqual(name.y + .5);
+    expect(portrait.x).toBeGreaterThanOrEqual(frame.x);
+    expect(portrait.x + portrait.width).toBeLessThanOrEqual(frame.x + frame.width);
+    expect(portrait.height).toBeGreaterThanOrEqual(155);
+  }
+  await fitViewport(page);
+  await page.screenshot({ path: process.env.CARD_VISUAL_PHASE === 'after'
+    ? `docs/qa/player-cards/after/long-handle-and-failed-image-${info.project.name}.png`
+    : info.outputPath('long-handle-and-failed-image.png'), fullPage: true, animations: 'disabled' });
 });

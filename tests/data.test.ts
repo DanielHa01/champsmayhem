@@ -12,7 +12,7 @@ describe('runtime dataset', () => {
     expect(data.team_versions.length).toBeGreaterThan(0);
     expect(data.cardById.get('champions-2021:188:474'))
       .toMatchObject({ stats: { rating: 1.07 }, overall_rating: 84.85 });
-    expect(data.cards.some((card) => card.overall_rating === null && !card.draft_eligible)).toBe(true);
+    expect(data.cards.every((card) => card.draft_eligible && card.overall_rating !== null)).toBe(true);
   });
 
   it('fingerprints used fields and ignores legacy opponent metadata', () => {

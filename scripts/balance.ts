@@ -7,6 +7,7 @@ import { POWER_UNITS } from '../src/engine/power.ts';
 import { createRng, type Rng } from '../src/engine/random.ts';
 import { ledger, simulateSeries, validateSeries } from '../src/engine/simulation.ts';
 import { STAGE_SCALES, TRANSITION_RANGE, targetSeriesProbability, USER_ADVANTAGE } from '../src/engine/balance.ts';
+import { groupPowers, groupWinner, sampleGroup, type GroupPath } from '../src/engine/group.ts';
 import { consumeMaps } from '../src/engine/maps.ts';
 import { createRun, reduceRun } from '../src/engine/state.ts';
 import { SCORE_DISTRIBUTIONS } from '../src/engine/scores.ts';
@@ -143,6 +144,7 @@ function runTournaments(data: GameData, roster: CompleteRoster, firstSeed: numbe
     }, { type: 'START_TOURNAMENT' }, data);
     assert.equal(run.screen, 'tournament');
 
+    let groupPath: GroupPath | undefined;
     const attempted = byStage(() => 0);
     while (run.status === 'active') {
       const { stage } = run;
@@ -156,7 +158,12 @@ function runTournaments(data: GameData, roster: CompleteRoster, firstSeed: numbe
       }
       const ordinal = run.ordinal + 1;
       const rngSimulation = rng.state();
-      const series = simulateSeries(stage, roster, result.roster, data, rng);
+      if (stage === 'group' && !groupPath) {
+        const powers = groupPowers(data, userIds, result, rngSimulation);
+        groupPath = sampleGroup(user.power, powers, rngSimulation);
+      }
+      const winner = stage === 'group' && groupPath ? groupWinner(groupPath, run.history.length) : undefined;
+      const series = simulateSeries(stage, roster, result.roster, data, rng, undefined, winner);
       const assigned = consumeMaps(run.mapPool!, series.maps.length);
       series.maps.forEach((map, index) => { map.mapId = assigned.ids[index]; });
       run = { ...run, mapPool: assigned.pool };

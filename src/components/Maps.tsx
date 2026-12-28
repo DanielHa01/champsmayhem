@@ -35,7 +35,7 @@ export function MapScoreCard({ mapId, index, score, status, round, seriesComplet
   return <Tag className={`${live ? 'current-map' : 'map-row'} map-image-card`} aria-label={live ? 'Current map' : undefined} data-map-state={status}>
     <MapArtwork src={map?.thumbnail} />
     {live ? <div className="current-map-info">
-      <span className="tiny-label">{seriesComplete ? 'SERIES COMPLETE' : 'LIVE MAP'} / {name}</span>
+      <span className="tiny-label"><span className="map-status">{seriesComplete ? 'SERIES COMPLETE' : 'LIVE MAP'}</span> / {name}</span>
       <strong className="live-map-score">{score?.join(' : ') ?? '—'}</strong>
       <span className="round-label">ROUND {round}{round > 24 ? ' · OVERTIME' : ''}</span>
     </div> : <div className="map-score">
@@ -60,6 +60,7 @@ export function JourneyMapCard({ map, index, expanded, commentaryPanelId, onTogg
     <MapArtwork src={asset?.thumbnail} />
     <span className="journey-map-name">{name}</span>
     <strong className="journey-map-score">{map.score.join(' : ')}</strong>
+    <span className="journey-map-result">{result}</span>
     {onToggle && <span className="journey-map-chevron journey-chevron" aria-hidden="true">⌄</span>}
   </>;
   const className = `journey-map-card ${result}-text`;
