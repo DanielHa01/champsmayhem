@@ -15,15 +15,20 @@ const bundledPortraits = new Set(Object.keys(import.meta.glob(
   { eager: true, query: '?url', import: 'default' },
 )).map(path => path.replace('/public', '')));
 
+export function portraitSource(card: HistoricalCard, preview?: { source?: string }) {
+  const localPortrait = `/portraits/${card.year}/${card.team_id}/${card.player_id}.webp`;
+  const candidate = (import.meta.env.DEV ? preview?.source : undefined) ?? card.portrait_path ?? (bundledPortraits.has(localPortrait) ? localPortrait : PLAYER_PLACEHOLDER);
+  const source = (import.meta.env.DEV && candidate === preview?.source) || /^\/portraits\/[a-zA-Z0-9/_-]+\.(svg|webp|png|jpe?g|avif)$/.test(candidate) ? candidate : PLAYER_PLACEHOLDER;
+  return { localPortrait, source };
+}
+
 // A single fixed viewport for every context. Geometry uses measured visible
 // subjects, never the transparent source canvas or a full-image object-fit.
 export const PlayerPortrait = memo(function PlayerPortrait({ card, loading = 'lazy', watermark = true }: {
   card: HistoricalCard; loading?: 'eager' | 'lazy'; watermark?: boolean;
 }) {
   const preview = useContext(PortraitPreviewContext)[card.id];
-  const localPortrait = `/portraits/${card.year}/${card.team_id}/${card.player_id}.webp`;
-  const candidate = (import.meta.env.DEV ? preview?.source : undefined) ?? card.portrait_path ?? (bundledPortraits.has(localPortrait) ? localPortrait : PLAYER_PLACEHOLDER);
-  const source = (import.meta.env.DEV && candidate === preview?.source) || /^\/portraits\/[a-zA-Z0-9/_-]+\.(svg|webp|png|jpe?g|avif)$/.test(candidate) ? candidate : PLAYER_PLACEHOLDER;
+  const { localPortrait, source } = portraitSource(card, preview);
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
   const missing = source === PLAYER_PLACEHOLDER || failedSource === source;
@@ -130,7 +135,7 @@ export function PlayerDraftCard({ card, selected, onSelect }: { card: Historical
 
 export function PlayerListItem({ card, unavailable }: { card: HistoricalCard; unavailable?: string }) {
   return <div className={`player-card player-card--list preview-player ${unavailable ? 'unavailable' : ''}`} data-density="list" data-card-id={card.id}>
-    <PlayerPortrait card={card} loading="lazy" watermark={false} /><RoleIcon slot={card.primary_role === 'unknown' ? 'flex' : card.primary_role} />
+    <PlayerPortrait card={card} loading="eager" watermark={false} /><RoleIcon slot={card.primary_role === 'unknown' ? 'flex' : card.primary_role} />
     <span className="preview-identity"><strong title={card.handle}>{card.handle}</strong><span>{title(card.primary_role)}</span>
       {unavailable && <span className="unavailable-reason"><svg width="10" height="12" viewBox="0 0 12 14" fill="none" stroke="currentColor" aria-label="Locked"><rect x="1" y="6" width="10" height="7" /><path d="M3 6V4a3 3 0 0 1 6 0v2" /></svg>{unavailable}</span>}
     </span><FlexBadge card={card} /><CardStrength card={card} />

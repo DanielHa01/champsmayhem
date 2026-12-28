@@ -7,7 +7,7 @@ import { commitRun, createRun, pickCount, prepareOpponentAction, prepareSeriesAc
 import { SAVE_KEY } from './engine/save.ts';
 import { teamPower } from './engine/power.ts';
 import { BANDS } from './engine/opponent.ts';
-import { DebugContext, PlayerDraftCard, PlayerListItem, PlayerRosterCard, PlayerSlotCard, RoleIcon, TeamStrength } from './components/Players.tsx';
+import { DebugContext, portraitSource, PLAYER_PLACEHOLDER, PlayerDraftCard, PlayerListItem, PlayerRosterCard, PlayerSlotCard, RoleIcon, TeamStrength } from './components/Players.tsx';
 import { JourneyMapCard, MapPreview, MapScoreCard } from './components/Maps.tsx';
 import teamLogos from '../public/team-logos/team-logos.json';
 import { DEFAULT_SETTINGS, ExperienceContext, parseSettings, SETTINGS_KEY, speedDelay, type Settings } from './features/settings.ts';
@@ -103,9 +103,33 @@ function Draft({ run, data, dispatch }: { run: RunState; data: GameData; dispatc
   useEffect(() => { if (teamId) pickerRef.current?.focus(); }, [teamId]);
   useEffect(() => {
     if (!isRolling) return;
-    const timer = setTimeout(() => setRolling(false), 1200);
-    return () => clearTimeout(timer);
-  }, [isRolling]);
+    let cancelled = false;
+    const sources = new Set([PLAYER_PLACEHOLDER]);
+    for (const team of run.offers) {
+      for (const id of data.teamById.get(team)!.player_card_ids) {
+        sources.add(portraitSource(data.cardById.get(id)!).source);
+      }
+    }
+    const portraits = Array.from(sources, source => {
+      const image = new Image();
+      image.src = source;
+      return image.decode();
+    });
+    const reveal = () => {
+      if (!cancelled) setRolling(false);
+    };
+    let minimumTimer: number;
+    const minimum = new Promise<void>(resolve => {
+      minimumTimer = window.setTimeout(resolve, 1200);
+    });
+    const deadline = window.setTimeout(reveal, 6000);
+    void Promise.all([minimum, Promise.allSettled(portraits)]).then(reveal);
+    return () => {
+      cancelled = true;
+      clearTimeout(minimumTimer);
+      clearTimeout(deadline);
+    };
+  }, [isRolling, data, run.offers]);
   useEffect(() => {
     if (!isRolling && !teamId) offersRef.current?.querySelector<HTMLElement>('[role="button"]')?.focus();
   }, [isRolling, teamId]);
