@@ -61,8 +61,20 @@ export function portraitEditorPlugin():Plugin {
         let raw='';for await(const part of req){raw+=part;if(raw.length>8000000)throw Error('Request too large');}
         const body=JSON.parse(raw) as Record<string,unknown>;
         if(replacingAsset)throw Error('Asset replacement is in progress; retry when it finishes');
-        if(url.pathname==='/save'){send(store.save(body));return;}
-        if(url.pathname==='/undo'){send(store.undo(String(body.cardId),String(body.revision)));return;}
+        if (url.pathname === '/save' || url.pathname === '/undo') {
+          const card = store.card(body.cardId);
+          if (body.revision !== store.collection().revision) throw Error('Collection changed; reload first');
+          // Camera-only edits reuse existing pixels. Repair missing or stale
+          // derivatives before publishing the corresponding metadata change.
+          replacingAsset = true;
+          try {
+            await python('variants', card.id);
+            send(url.pathname === '/save' ? store.save(body) : store.undo(card.id, String(body.revision)));
+          } finally {
+            replacingAsset = false;
+          }
+          return;
+        }
         if(url.pathname==='/report'){
           const state=store.collection(),year=Number(body.year??2022);if(!state.cards.some(c=>c.year===year))throw Error('Unknown edition');const path=`portrait-reports/quality-report-${year}.md`;writeFileSync(join(root,path),qualityReport(state,year));send({path});return;
         }

@@ -1,12 +1,13 @@
+import { mapUrls } from '../images.ts';
 import maps from '../../public/maps/maps.json';
 import type { SimMap } from '../engine/types.ts';
 
 type MapAsset = { name: string; banner?: string; thumbnail?: string };
 const mapAssets: Partial<Record<string, MapAsset>> = maps;
 
-function MapArtwork({ src }: { src?: string }) {
+function MapArtwork({ src, loading = 'eager' }: { src?: string; loading?: 'lazy' | 'eager' }) {
   return <span className="map-artwork" aria-hidden="true">
-    {src && <img key={src} src={src} alt="" onError={event => { event.currentTarget.hidden = true; }} />}
+    {src && <img loading={loading} decoding="async" key={src} src={mapUrls[src]} alt="" onError={event => { event.currentTarget.hidden = true; }} />}
   </span>;
 }
 
@@ -57,7 +58,7 @@ export function JourneyMapCard({ map, index, expanded, commentaryPanelId, onTogg
   const name = asset?.name ?? `Map ${index + 1}`;
   const result = map.winner === 'user' ? 'win' : 'loss';
   const content = <>
-    <MapArtwork src={asset?.thumbnail} />
+    <MapArtwork loading="lazy" src={asset?.thumbnail} />
     <span className="journey-map-name">{name}</span>
     <strong className="journey-map-score">{map.score.join(' : ')}</strong>
     <span className="journey-map-result">{result}</span>

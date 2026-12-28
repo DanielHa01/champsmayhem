@@ -1,22 +1,11 @@
 import { useImperativeHandle, useRef, type Ref } from 'react';
 import { PLAYER_PLACEHOLDER } from '../components/Players.tsx';
 import { framePortrait, portraitFraming, portraitPresentation, watermarkTreatment } from '../components/portrait-presentation.ts';
-import teamLogos from '../../public/team-logos/team-logos.json';
+import { teamLogos, portraitSource, loadImage } from '../images.ts';
 import { SLOTS, type GameData, type RunState } from '../engine/types.ts';
 import { websiteUrl } from '../engine/share.ts';
 
 export const EXPORT_WIDTH = 1200, EXPORT_HEIGHT = 675;
-const localPaths = new Set(Object.keys(import.meta.glob('/public/portraits/**/*.{svg,webp,png,jpg,jpeg,avif}', { eager: true, query: '?url', import: 'default' })).map(p => p.replace('/public', '')));
-async function loadImage(path: string): Promise<HTMLImageElement | null> {
-  return new Promise(resolve => {
-    const image = new Image();
-    const timer = setTimeout(() => { image.src = ''; resolve(null); }, 8000);
-    image.onload = () => { clearTimeout(timer); void image.decode().catch(() => {}).then(() => resolve(image)); };
-    image.onerror = () => { clearTimeout(timer); resolve(null); };
-    image.src = path;
-  });
-}
-// Static export counterparts of the Barlow theme; canvas cannot resolve CSS variables.
 const canvasFonts: Record<string, string> = {
   '400': '"Barlow",Arial,sans-serif',
   '700': '"Barlow Condensed","Arial Narrow",Arial,sans-serif',
@@ -41,9 +30,7 @@ export async function renderResultImage(canvas: HTMLCanvasElement, run: RunState
   if (!ctx) throw new Error('Image export is unavailable in this browser.');
   const assets = await Promise.all(SLOTS.map(async slot => {
     const card = data.cardById.get(run.roster[slot]!)!;
-    const standard = `/portraits/${card.year}/${card.team_id}/${card.player_id}.webp`;
-    const candidate = card.portrait_path ?? (localPaths.has(standard) ? standard : PLAYER_PLACEHOLDER);
-    const path = /^\/portraits\/[a-zA-Z0-9/_-]+\.(svg|webp|png|jpe?g|avif)$/.test(candidate) ? candidate : PLAYER_PLACEHOLDER;
+    const {source: path} = portraitSource(card, 'large');
     const portrait = await loadImage(path);
     const logoPath = (teamLogos as Record<string, string>)[card.team_version_id];
     return { slot, card, portrait: portrait ?? await loadImage(PLAYER_PLACEHOLDER), missing: !portrait || path === PLAYER_PLACEHOLDER, logo: logoPath ? await loadImage(logoPath) : null };

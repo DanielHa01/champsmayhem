@@ -167,7 +167,7 @@ function Overview({entries,days,streak}: {entries:ArchivedRun[],days:number,stre
 
 function Player({card,open,meta=false}: {card:PlayerCard,open:Open,meta?:boolean}) {
   return <button className="stat-player" aria-haspopup="dialog" onClick={event => open(card.id,event.currentTarget)}>
-    <span className="stat-face"><PlayerPortrait card={card} loading="lazy" watermark={false}/></span>
+    <span className="stat-face"><PlayerPortrait card={card} size="thumbnail" loading="lazy" watermark={false}/></span>
     <span>{card.handle}{meta && <small>{card.team_name} · {card.year}</small>}</span>
   </button>;
 }

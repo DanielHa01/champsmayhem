@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { rosterImages, speculate } from '../images.ts';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { PlayerPortrait, PlayerSlotCard, TeamStrength } from '../components/Players.tsx';
 import { SLOTS, type GameData, type RunState, type Stage } from '../engine/types.ts';
 import { usePlayerDetails } from './Progression.tsx';
@@ -45,7 +46,7 @@ function Summary({ entry, data }: { entry: ArchivedRun; data: GameData }) {
       const mvp = champion && card && run.mvpCardId === card.id;
       const info = card ? `${card.team_name} · Champions ${card.year} · ${slot[0].toUpperCase() + slot.slice(1)}` : slot;
       return <span key={slot} className={mvp ? 'player-card run-tile awarded' : 'player-card run-tile'} title={info}>
-        {card && <PlayerPortrait card={card} loading="lazy" />}
+        {card && <PlayerPortrait card={card} size="thumbnail" loading="lazy" />}
         <b>{card?.handle ?? '—'}</b>
         {mvp && <small>MVP</small>}
         <span className="sr-only">{info}</span>
@@ -129,6 +130,8 @@ export function RunArchive({ store, data, progress, onBack, journey, onRun, onIm
   const last = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(last, page);
   const offset = (current - 1) * pageSize;
+  useEffect(() => speculate(filtered.slice(offset + pageSize, offset + 2 * pageSize)
+    .flatMap(entry => rosterImages(entry.run.roster, data, 'thumbnail'))), [filtered, offset, data]);
   const groups = new Map<string, ArchivedRun[]>();
   for (const entry of filtered.slice(offset, offset + pageSize)) {
     const day = (entry.dateEstimated ? 'Recorded ' : '') + dateLabel.format(new Date(entry.completedAt));

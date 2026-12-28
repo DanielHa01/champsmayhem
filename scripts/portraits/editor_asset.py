@@ -228,17 +228,21 @@ def stage_mask(card, body):
     return dict(path=str(path.relative_to(ROOT)),source_sha256=digest(source),objects=object_previews(image,document))
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['inspect','preview','resolve','accept','undo','mask-state','stage-mask']);p.add_argument('card');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['variants','inspect','preview','resolve','accept','undo','mask-state','stage-mask']);p.add_argument('card');args=p.parse_args()
     card=selected_card(args.card)
     import sys
     body=sys.stdin.read() if args.action in ['inspect','preview','resolve','mask-state','stage-mask'] and not sys.stdin.isatty() else ''
     processing=json.loads(body) if body.strip() else {}
-    if args.action=='inspect':result=inspect(card,processing)
+    if args.action=='variants':result={}
+    elif args.action=='inspect':result=inspect(card,processing)
     elif args.action=='resolve':result=resolve_info(card,processing)
     elif args.action=='preview':result=preview(card,processing)
     elif args.action=='mask-state':result=mask_state(card,processing)
     elif args.action=='stage-mask':result=stage_mask(card,processing)
     elif args.action=='accept':result=accept(card)
     else:result=undo(card)
+    if args.action in ('variants', 'accept', 'undo'):
+        from variants import build
+        build(player=card['id'], changed=True)
     print(json.dumps(result))
 if __name__=='__main__':main()

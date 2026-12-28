@@ -1,3 +1,4 @@
+import manifest from '../../src/image-assets.json' with { type: 'json' };
 import { test, expect } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { loadDataset } from '../../src/engine/data.ts';
@@ -31,10 +32,10 @@ test('eligible 2023 cards use historical portraits through draft and reload', as
     await page.locator('.picker-player').first().waitFor();
     for (const card of await page.locator('.picker-player').all()) {
       const id = (await card.getAttribute('data-card-id'))!;
-      const historical = data.cardById.get(id)!;
-      const path = `/portraits/2023/${historical.team_id}/${historical.player_id}.webp`;
+      const path = manifest.portraits[id as keyof typeof manifest.portraits][page.viewportSize()!.width < 480 ? 'thumbnail' : 'standard'].url;
       const available = existsSync(`public${path}`);
       const image = card.locator('.player-portrait-image');
+      await expect(image).toHaveAttribute('src', /.+/);
       await image.evaluate(async node => { const image = node as HTMLImageElement; image.loading = 'eager'; await image.decode(); });
       await expect(image).toHaveAttribute('src', available ? path : '/portraits/player-card-placeholder.svg');
       await expect(card.locator('.player-portrait-stage')).toHaveAttribute('data-placeholder', String(!available));

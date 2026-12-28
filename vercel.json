@@ -4,21 +4,9 @@
   "framework": "vite",
   "headers": [
     {
-      "source": "/team-logos/:logo.webp",
+      "source": "/:folder(portraits|maps|team-logos)/v/:hash([a-f0-9]{64}).webp",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=2592000" }
-      ]
-    },
-    {
-      "source": "/maps/:image.webp",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
-    },
-    {
-      "source": "/portraits/:year/:team/:player.webp",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]

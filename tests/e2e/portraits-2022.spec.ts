@@ -6,7 +6,8 @@ import { createRun, reduceRun, type RunAction } from '../../src/engine/state.ts'
 import { SAVE_KEY, restoreSave } from '../../src/engine/save.ts';
 import { SLOTS, type Roster, type RunState } from '../../src/engine/types.ts';
 import { portraitFraming, framePortrait } from '../../src/components/portrait-presentation.ts';
-import teamLogos from '../../public/team-logos/team-logos.json' with { type: 'json' };
+import manifest from '../../src/image-assets.json' with { type: 'json' };
+const teamLogos = manifest.logos;
 
 const data = loadDataset(JSON.parse(readFileSync(new URL('../../data/champions.json', import.meta.url), 'utf8')));
 const output = 'portrait-reports/2022/application';
@@ -33,6 +34,10 @@ async function show(page: Page, run: RunState) {
   await page.reload();
   if (run.screen === 'draft' && !run.selectedTeamId) await page.clock.runFor(1500);
   await page.locator('.player-portrait-image').first().waitFor();
+  for (const image of await page.locator('.player-portrait-image').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('src', /.+/);
+  }
   await page.locator('.player-portrait-image').evaluateAll(async images => {
     await Promise.all(images.map(async node => { const image = node as HTMLImageElement; image.loading = 'eager'; await image.decode(); }));
   });
@@ -45,7 +50,7 @@ async function checkPortraits(page: Page) {
     const historical = data.cardById.get(id)!;
     if (historical.year !== 2022) continue;
     const image = card.locator('.player-portrait-image');
-    await expect(image).toHaveAttribute('src', `/portraits/2022/${historical.team_id}/${historical.player_id}.webp`);
+    await expect(image).toHaveAttribute('src', manifest.portraits[id as keyof typeof manifest.portraits][await card.evaluate(el => el.classList.contains('player-card--list')) || page.viewportSize()!.width < 480 ? 'thumbnail' : 'standard'].url);
     await expect(card.locator('.player-portrait-stage')).toHaveAttribute('data-placeholder', 'false');
     const metadata = portraitFraming[id];
     expect(metadata?.sha256).toBeTruthy();
@@ -139,7 +144,7 @@ test('Champions 2022 portraits persist across live opponents, results, journey a
   const partial = { ...mixed.roster, flex: null };
   mixed.roster.flex = data.cards.find(card => card.year >= 2023 && getLegalSlots(card, partial, data).includes('flex'))!.id;
   const missing = data.cardById.get(mixed.roster.flex!)!;
-  await page.route(`**/portraits/${missing.year}/${missing.team_id}/${missing.player_id}.webp`, route => route.fulfill({ status: 404, body: '' }));
+  await page.route('**' + manifest.portraits[missing.id as keyof typeof manifest.portraits][page.viewportSize()!.width < 480 ? 'thumbnail' : 'standard'].url, route => route.fulfill({ status: 404, body: '' }));
   await show(page, mixed); await checkPortraits(page);
   await expect(page.locator('.roster-table .player-portrait-stage[data-placeholder="true"]')).toHaveCount(1);
   await page.screenshot({ path: `${output}/mixed-year-${info.project.name}.png`, fullPage: true });

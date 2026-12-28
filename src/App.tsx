@@ -7,9 +7,9 @@ import { commitRun, createRun, pickCount, prepareOpponentAction, prepareSeriesAc
 import { SAVE_KEY } from './engine/save.ts';
 import { teamPower } from './engine/power.ts';
 import { BANDS } from './engine/opponent.ts';
-import { DebugContext, portraitSource, PLAYER_PLACEHOLDER, PlayerDraftCard, PlayerListItem, PlayerRosterCard, PlayerSlotCard, RoleIcon, TeamStrength } from './components/Players.tsx';
+import { DebugContext, portraitSource, PlayerDraftCard, PlayerListItem, PlayerRosterCard, PlayerSlotCard, RoleIcon, TeamStrength } from './components/Players.tsx';
 import { JourneyMapCard, MapPreview, MapScoreCard } from './components/Maps.tsx';
-import teamLogos from '../public/team-logos/team-logos.json';
+import { teamLogos, artwork, rosterImages, prepare, speculate, whenReady } from './images.ts';
 import { DEFAULT_SETTINGS, ExperienceContext, parseSettings, SETTINGS_KEY, speedDelay, type Settings } from './features/settings.ts';
 import { SettingsPanel, SpeedControl, Tutorial } from './features/Experience.tsx';
 import { audio } from './features/audio.ts';
@@ -91,6 +91,13 @@ function TeamOfferSkeleton({ id, data }: { id: string; data: GameData }) {
     </div>)}</div>
   </article>;
 }
+function offerImages(offers: string[], data: GameData) {
+  return offers.flatMap(id => [
+    teamLogos[id],
+    ...data.teamById.get(id)!.player_card_ids.map(key => portraitSource(data.cardById.get(key)!, 'thumbnail').source),
+  ]);
+}
+
 function Draft({ run, data, dispatch }: { run: RunState; data: GameData; dispatch: (action: RunAction) => void }) {
   const teamId = run.selectedTeamId ?? null;
   const reducedMotion = useReducedMotion();
@@ -102,38 +109,28 @@ function Draft({ run, data, dispatch }: { run: RunState; data: GameData; dispatc
   const offersRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (teamId) pickerRef.current?.focus(); }, [teamId]);
   useEffect(() => {
-    if (!isRolling) return;
-    let cancelled = false;
-    const sources = new Set([PLAYER_PLACEHOLDER]);
-    for (const team of run.offers) {
-      for (const id of data.teamById.get(team)!.player_card_ids) {
-        sources.add(portraitSource(data.cardById.get(id)!).source);
-      }
+    const sources = offerImages(run.offers, data);
+    if (!isRolling) {
+      if (!teamId) void prepare(sources, 'critical');
+      return;
     }
-    const portraits = Array.from(sources, source => {
-      const image = new Image();
-      image.src = source;
-      return image.decode();
-    });
-    const reveal = () => {
-      if (!cancelled) setRolling(false);
-    };
-    let minimumTimer: number;
-    const minimum = new Promise<void>(resolve => {
-      minimumTimer = window.setTimeout(resolve, 1200);
-    });
-    const deadline = window.setTimeout(reveal, 6000);
-    void Promise.all([minimum, Promise.allSettled(portraits)]).then(reveal);
-    return () => {
-      cancelled = true;
-      clearTimeout(minimumTimer);
-      clearTimeout(deadline);
-    };
-  }, [isRolling, data, run.offers]);
+    return whenReady(sources, () => setRolling(false));
+  }, [isRolling, data, run.offers, teamId]);
+  useEffect(() => {
+    if (isRolling) return;
+    const teams = teamId ? [teamId] : run.offers;
+    const selectable = teams.flatMap(id => data.teamById.get(id)!.player_card_ids)
+      .map(key => data.cardById.get(key)!)
+      .filter(card => getLegalSlots(card, run.roster, data).length)
+      .map(card => portraitSource(card).source);
+    if (teamId) void prepare(selectable, 'critical');
+    else return speculate(selectable);
+  }, [isRolling, teamId, data, run.offers, run.roster]);
   useEffect(() => {
     if (!isRolling && !teamId) offersRef.current?.querySelector<HTMLElement>('[role="button"]')?.focus();
   }, [isRolling, teamId]);
   const chooseCard = (card: PlayerCard) => {
+    void prepare([portraitSource(card).source, teamLogos[card.team_version_id]], 'critical');
     setSelected(card.id);
     const slots = getLegalSlots(card, run.roster, data);
     setSelectedSlot(slots[0] ?? null);
@@ -187,10 +184,10 @@ function TournamentProgress({ run, stage }: { run: RunState; stage: Stage }) {
     </div>;
   })}</nav>;
 }
-function MatchRoster({ roster, data, opponent, power }: { roster: CompleteRoster; data: GameData; opponent?: boolean; power: number }) {
+function MatchRoster({ roster, data, opponent, power, waiting }: { roster: CompleteRoster; data: GameData; opponent?: boolean; power: number; waiting?: boolean }) {
   const debug = useContext(DebugContext);
   const [expanded, setExpanded] = useState(true);
-  return <div className={opponent ? 'opponent-roster' : 'user-roster'}><h3><span>{opponent ? 'Opponent' : 'Your Team'}</span>{debug && <b>{power.toFixed(2)} PWR</b>}</h3><button className="roster-collapse text-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Collapse roster' : 'Show roster'}</button><div className={`roster-disclosure ${expanded ? 'expanded' : ''}`}><BroadcastRoster roster={roster} data={data} label={opponent ? 'Opponent roster' : 'Your roster'} /></div></div>;
+  return <div className={opponent ? 'opponent-roster' : 'user-roster'}><h3><span>{opponent ? 'Opponent' : 'Your Team'}</span>{debug && <b>{power.toFixed(2)} PWR</b>}</h3><button className="roster-collapse text-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Collapse roster' : 'Show roster'}</button><div style={waiting ? { visibility: 'hidden' } : undefined} className={`roster-disclosure ${expanded ? 'expanded' : ''}`}><BroadcastRoster roster={roster} data={data} label={opponent ? 'Opponent roster' : 'Your roster'} /></div></div>;
 }
 function Tournament({ run, data, dispatch, onSimulate }: { run: RunState; data: GameData; dispatch: (action: RunAction) => void; onSimulate: () => void }) {
   const reducedMotion = useReducedMotion();
@@ -202,11 +199,40 @@ function Tournament({ run, data, dispatch, onSimulate }: { run: RunState; data: 
   const revealed = run.recap && current ? totalRounds(current) : run.revealed;
   const complete = current ? revealed === totalRounds(current) : false;
   const ordinal = run.ordinal;
+  const instant = reducedMotion || settings.speed === 'instant';
+  const opponent = current?.opponent ?? run.pendingOpponent?.opponent;
+  const series = run.currentSeries;
+  const critical = useMemo(() => {
+    const opponent = run.currentSeries?.opponent ?? run.pendingOpponent?.opponent;
+    const pool = run.mapPool;
+    const mapId = run.currentSeries ? run.currentSeries.maps[0]?.mapId : pool?.ids[pool.position];
+    return [
+      ...rosterImages(run.roster, data),
+      ...(opponent ? rosterImages(opponent.roster, data) : []),
+      ...(!instant && !run.recap ? artwork(mapId) : []),
+    ];
+  }, [run.roster, data, run.pendingOpponent, instant, run.recap, run.currentSeries, run.mapPool]);
+  const [readyPreview, setReadyPreview] = useState<RunState['pendingOpponent']>();
+  const readySeries = useRef<number | null>(null);
+  const pending = run.pendingOpponent;
+  useEffect(() => {
+    if (pending && !instant) {
+      return whenReady(critical, () => setReadyPreview(pending));
+    }
+    void prepare(critical, 'critical');
+  }, [critical, pending, instant]);
+  useEffect(() => {
+    if (!series || instant) return;
+    return speculate(series.maps.slice(1).flatMap(map => artwork(map.mapId)));
+  }, [series, instant]);
   useEffect(() => {
     if (!run.autoPlay || run.status !== 'active' || run.error || !run.pendingOpponent || run.currentSeries || run.recap) return;
-    const timer = setTimeout(onSimulate, 1500);
+    const timer = setTimeout(() => {
+      readySeries.current = ordinal + 1;
+      onSimulate();
+    }, 1500);
     return () => clearTimeout(timer);
-  }, [run.autoPlay, run.status, run.error, run.pendingOpponent, run.currentSeries, run.recap, onSimulate]);
+  }, [run.autoPlay, run.status, run.error, run.pendingOpponent, run.currentSeries, run.recap, onSimulate, ordinal]);
   useEffect(() => {
     if (run.pendingOpponent) playRef.current?.focus();
   }, [run.pendingOpponent]);
@@ -214,9 +240,15 @@ function Tournament({ run, data, dispatch, onSimulate }: { run: RunState; data: 
     if (!run.currentSeries) return;
     if (complete) { dispatch({ type: 'COMPLETE_SERIES', ordinal }); return; }
     if (reducedMotion || settings.speed === 'instant') { dispatch({ type: 'SKIP' }); return; }
-    const timer = setTimeout(() => dispatch({ type: 'REVEAL', ordinal }), speedDelay(playbackDelay(run.currentSeries.stage), settings.speed));
-    return () => clearTimeout(timer);
-  }, [run.currentSeries, complete, reducedMotion, ordinal, revealed, dispatch, settings.speed]);
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      timer = setTimeout(() => dispatch({ type: 'REVEAL', ordinal }), speedDelay(playbackDelay(run.currentSeries!.stage), settings.speed));
+    };
+    // Save the series immediately. Gate only its first playback timer.
+    const cancel = !revealed && readySeries.current !== ordinal ? whenReady(critical, start) : undefined;
+    if (!cancel) start();
+    return () => { cancel?.(); clearTimeout(timer); };
+  }, [critical, run.currentSeries, complete, reducedMotion, ordinal, revealed, dispatch, settings.speed]);
   useEffect(() => {
     if (!run.recap) return;
     const timer = setTimeout(() => dispatch({ type: 'ADVANCE', ordinal }), 1500);
@@ -233,10 +265,10 @@ function Tournament({ run, data, dispatch, onSimulate }: { run: RunState; data: 
     if (feed) feed.scrollTop = feed.scrollHeight;
   }, [activeMap?.index, lastMoment]);
   const power = teamPower(SLOTS.map(slot => data.cardById.get(run.roster[slot]!)!.overall_rating!)).power;
-  const opponent = current?.opponent ?? run.pendingOpponent?.opponent;
   const stage = current?.stage ?? run.stage;
   const band = opponent?.band ?? BANDS[stage];
-  const opponentRoster = opponent && <MatchRoster roster={opponent.roster} data={data} opponent power={opponent.power} />;
+  const previewPending = !!pending && !instant && readyPreview !== pending;
+  const opponentRoster = opponent && <MatchRoster roster={opponent.roster} data={data} opponent power={opponent.power} waiting={previewPending} />;
   const userRoster = <MatchRoster roster={run.roster as CompleteRoster} data={data} power={power} />;
   return <div className="broadcast-dashboard">
     <div className="section-heading broadcast-heading"><div><h1>Champions</h1></div></div>
@@ -279,6 +311,10 @@ function MatchHistory({ history, data }: { history: PlayedSeries[]; data: GameDa
       const commentaryPanelId = `journey-commentary-${expandedMapId}`;
       return <article className="journey-series" key={seriesId}>
         <h3><button type="button" className="journey-heading" aria-expanded={expanded} aria-controls={expanded ? panelId : undefined} onClick={() => {
+          if (!expanded) {
+            void prepare([...rosterImages(series.opponent.roster, data),
+              ...series.maps.map(map => artwork(map.mapId)[1])]);
+          }
           setExpandedSeriesId(expanded ? null : seriesId); setExpandedMapId(null);
         }}><span className={series.winner === 'user' ? 'history-win' : 'history-loss'}>{series.winner === 'user' ? 'Win' : 'Loss'}</span><span className="journey-stage">{seriesLabel}</span><strong className="journey-score">{series.score.join('–')}</strong><span className="journey-chevron" aria-hidden="true">⌄</span></button></h3>
         {expanded && <div id={panelId} className="journey-content">
@@ -432,6 +468,15 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
     if (run) {
       const next = reduceRun(run, action, data);
       if (next !== run) {
+        if (next.offers !== run.offers && next.screen === 'draft') {
+          void prepare(offerImages(next.offers, data), 'critical');
+        }
+        if (next.pendingOpponent && next.pendingOpponent !== run.pendingOpponent) {
+          void prepare(rosterImages(next.pendingOpponent.opponent.roster, data), 'critical');
+        }
+        if (next.screen === 'results' && run.screen !== 'results') {
+          void prepare(rosterImages(next.roster, data), 'critical');
+        }
         const key = `${run.seed}:${run.rngState}:${action.type}:${run.ordinal}`;
         if (action.type === 'PICK') audio.play(next.screen === 'review' ? 'draft' : 'select', key);
         if (action.type === 'REROLL') audio.play('reroll', key);
@@ -457,9 +502,10 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
   const preparedFor = useRef<RunState | null>(null);
   useEffect(() => {
     if (!run || page !== 'game' || run.screen !== 'tournament' || run.status !== 'active' || run.currentSeries || run.pendingOpponent || run.recap || run.error || preparedFor.current === run) return;
+    if (run.mapPool && settings.speed !== 'instant') void prepare(artwork(run.mapPool.ids[run.mapPool.position]), 'critical');
     preparedFor.current = run;
     dispatch(prepareOpponentAction(run, data));
-  }, [run, page, data, dispatch]);
+  }, [run, page, data, dispatch, settings.speed]);
   useEffect(() => {
     if (!run) return;
     try {
@@ -522,7 +568,9 @@ export function App({ data, initial, initialSaveError, initialStorageWarning, in
       }
     } catch { setStorageWarning('Local saving is unavailable in this browser. Keep this tab open to finish your run.'); }
     audio.stop(); setNewAwards([]);
-    baseDispatch({ base: run, next: createRun(crypto.getRandomValues(new Uint32Array(1))[0], data) });
+    const next = createRun(crypto.getRandomValues(new Uint32Array(1))[0], data);
+    void prepare(offerImages(next.offers, data), 'critical');
+    baseDispatch({ base: run, next });
     setRunEpoch(value => value + 1); setViewedRun(null); setPage('game'); if (!settings.tutorialDone) setTutorial(true); setSaveError(null); setConfirmRestart(false);
   };
   const navigate = (next: Page) => { setReturnPage(page === 'game' || page === 'home' ? page : returnPage); setViewedRun(null); setNewAwards([]); setPage(next); setMenuOpen(false); };

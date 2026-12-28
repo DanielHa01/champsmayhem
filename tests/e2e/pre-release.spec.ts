@@ -238,7 +238,7 @@ test('every screen fits release viewports, with mobile keyboard menu and compact
 
 test('missing portraits and logos export fallback imagery without changing completed results', async ({ page }) => {
   await page.route('**/portraits/**/*.webp', route => route.fulfill({ status: 404, body: '' }));
-  await page.route('**/team-logos/*.webp', route => route.fulfill({ status: 404, body: '' }));
+  await page.route('**/team-logos/v/*.webp', route => route.fulfill({ status: 404, body: '' }));
   const run = completed(); await init(page, run);
   await expect(page.locator('.result-roster [data-placeholder=true]')).toHaveCount(5);
   await expect(page.locator('.player-team-watermark')).toHaveCount(0);

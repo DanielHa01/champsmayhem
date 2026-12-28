@@ -1,3 +1,4 @@
+import { portraitSource, speculate, prepare } from '../images.ts';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { eligibleSlots } from '../engine/draft.ts';
 import { PlayerCard } from '../components/Players.tsx';
@@ -84,9 +85,9 @@ function AwardIcon({ level }: { level: string }) {
   </svg>;
 }
 
-function collectible(item: GameData['cards'][number], level: CardLevel, copies: number) {
+function collectible(item: GameData['cards'][number], level: CardLevel, copies: number, detail = false) {
   return <div className="album-print" data-award={level}>
-    <PlayerCard card={item} slot={item.primary_role === 'unknown' ? 'flex' : item.primary_role} variant="journey" />
+    <PlayerCard card={item} slot={item.primary_role === 'unknown' ? 'flex' : item.primary_role} variant="journey" loading="eager" size={detail ? "large" : "standard"} />
     <AwardIcon level={level} />
     {copies > 0 && <span className="copy-count">×{copies}</span>}
   </div>;
@@ -139,7 +140,7 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
       }}>
       <button className="dialog-close outline" aria-label="Close player details" onClick={() => detail.current?.close()}>×</button>
       {card && selection && <>
-        <div className="album-hero">{collectible(card, selection.level, selectedCount)}</div>
+        <div className="album-hero">{collectible(card, selection.level, selectedCount, true)}</div>
         <div className="album-info">
           <h2 id="card-detail-title">{card.handle} · {card.year}</h2>
           <p>{card.team_name} · {card.primary_role}{eligibleSlots(card).includes('flex') ? ' · Flex eligible' : ' · Not Flex eligible'}</p>
@@ -158,6 +159,8 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
   );
   function openCard(id: string, trigger: HTMLButtonElement) {
     const level = ownedEditions(progress.collection[id])[0]?.[0] ?? 'Undiscovered';
+    const item = data.cardById.get(id);
+    if (item) void prepare([portraitSource(item, 'large').source], 'critical');
     setSelection({ id, level, origin: trigger.getBoundingClientRect(), trigger });
   }
   return { selection, setSelection, detail, dialog, openCard };
@@ -257,13 +260,9 @@ export function HallOfFame({ data, progress, runs, onRun }: { data: GameData; pr
   });
 
   useEffect(() => {
-    for (const offset of [start - size, start + size]) {
-      if (offset < 0) continue;
-      for (const item of cards.slice(offset * perPage, (offset + size) * perPage)) {
-        const portrait = new Image();
-        portrait.src = item.portrait_path ?? '/portraits/' + item.year + '/' + item.team_id + '/' + item.player_id + '.webp';
-      }
-    }
+    const nearby = [start - size, start + size].filter(offset => offset >= 0)
+      .flatMap(offset => cards.slice(offset * perPage, (offset + size) * perPage));
+    return speculate(nearby.map(item => portraitSource(item).source));
   }, [cards, size, start, perPage]);
 
   // Mark only awards actually shown on a settled spread as seen.
@@ -303,6 +302,7 @@ export function HallOfFame({ data, progress, runs, onRun }: { data: GameData; pr
 
         function openEdition(level: CardLevel, button: HTMLButtonElement) {
           if (target !== null) return;
+          void prepare([portraitSource(item, 'large').source], 'critical');
           setSelection({ id: item.id, level, origin: button.getBoundingClientRect(), trigger: button });
         }
 

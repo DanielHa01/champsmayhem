@@ -309,6 +309,11 @@ def main():
             persist() # committed per card: interruption cannot discard a completed batch
             print(f'[{i}/{len(targets)}] {card["year"]} {card["team_name"]} / {card["handle"]}: {row["status"]}'+(' (reused)' if row.get('reused') else '')+(f' — {row["error"]}' if row['error'] else ''),flush=True)
     subset=[by_id[c['id']] for c in targets]
+    if args.output.resolve() == ROOT/'public/portraits' and any(
+        row.get('exported') and not row.get('reused') for row in subset
+    ) and not args.audit_only and not args.sheets_only:
+        from variants import build
+        build(changed=True)
     if args.contact_sheets or args.sheets_only:generate(subset,args.reports)
     summary=dict(pipeline_version=VERSION,selected=len(subset),statuses=dict(Counter(r['status'] for r in subset)),exported=sum(r['exported'] for r in subset),reused=sum(r.get('reused',False) for r in subset),source_files=len(sources),source_statuses=dict(Counter(s['status'] for s in sources)),providers=models.backends)
     atomic_json(args.reports/'last-run.json',summary)
