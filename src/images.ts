@@ -148,18 +148,24 @@ export function speculate(urls: Sources) {
 }
 
 // The display deadline never cancels a transfer or changes a saved series.
-export function whenReady(urls: Sources, show: () => void, wait = imageLimits.wait) {
+export function whenReady(urls: Sources, show: () => void, wait = imageLimits.wait, minimum = 0) {
   let active = true;
+  let ready = false;
+  let minimumElapsed = minimum <= 0;
   const finish = () => {
-    if (!active) return;
+    if (!active || !ready || !minimumElapsed) return;
     active = false;
     clearTimeout(timer);
+    clearTimeout(minimumTimer);
     show();
   };
-  const timer = setTimeout(finish, wait);
-  void prepare(urls, 'critical').then(finish);
+  const markReady = () => { ready = true; finish(); };
+  const timer = setTimeout(markReady, wait);
+  const minimumTimer = setTimeout(() => { minimumElapsed = true; finish(); }, minimum);
+  void prepare(urls, 'critical').then(markReady);
   return () => {
     active = false;
     clearTimeout(timer);
+    clearTimeout(minimumTimer);
   };
 }

@@ -100,9 +100,8 @@ function offerImages(offers: string[], data: GameData) {
 
 function Draft({ run, data, dispatch }: { run: RunState; data: GameData; dispatch: (action: RunAction) => void }) {
   const teamId = run.selectedTeamId ?? null;
-  const reducedMotion = useReducedMotion();
-  const [rolling, setRolling] = useState(!teamId && !reducedMotion);
-  const isRolling = rolling && !reducedMotion;
+  const [rolling, setRolling] = useState(!teamId);
+  const isRolling = rolling;
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const pickerRef = useRef<HTMLHeadingElement>(null);
@@ -114,7 +113,7 @@ function Draft({ run, data, dispatch }: { run: RunState; data: GameData; dispatc
       if (!teamId) void prepare(sources, 'critical');
       return;
     }
-    return whenReady(sources, () => setRolling(false));
+    return whenReady(sources, () => setRolling(false), undefined, 1200);
   }, [isRolling, data, run.offers, teamId]);
   useEffect(() => {
     if (isRolling) return;
