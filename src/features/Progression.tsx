@@ -5,6 +5,7 @@ import { PlayerCard } from '../components/Players.tsx';
 import { SLOTS, type GameData } from '../engine/types.ts';
 import { ACHIEVEMENTS, categories, type Category } from './achievements.ts';
 import { type ArchivedRun, type Progress } from './progression.ts';
+import type { CardCopies, Inventory } from './gacha.ts';
 
 function date(value: string | undefined) { return value ? new Date(value).toLocaleDateString() : '—'; }
 export function Achievements({ progress }: { progress: Progress }) {
@@ -65,7 +66,8 @@ function readAlbum() {
 type Edition = 'Discovered' | 'Champion' | 'MVP';
 type CardLevel = Edition | 'Undiscovered';
 
-function ownedEditions(entry?: Progress['collection'][string]) {
+function ownedEditions(entry?: Progress['collection'][string], owned?: CardCopies) {
+  if (owned) return ([['MVP', owned.mvp], ['Champion', owned.champions], ['Discovered', owned.discover]] as [Edition, number][]).filter(([, count]) => count > 0);
   if (!entry) return [];
   // Each completed draft awards only the highest finish for this player-year.
   const copies: [Edition, number][] = [
@@ -85,7 +87,7 @@ function AwardIcon({ level }: { level: string }) {
   </svg>;
 }
 
-function collectible(item: GameData['cards'][number], level: CardLevel, copies: number, detail = false) {
+export function collectible(item: GameData['cards'][number], level: CardLevel, copies: number, detail = false) {
   return <div className="album-print" data-award={level}>
     <PlayerCard card={item} slot={item.primary_role === 'unknown' ? 'flex' : item.primary_role} variant="journey" loading="eager" size={detail ? "large" : "standard"} />
     <AwardIcon level={level} />
@@ -93,11 +95,12 @@ function collectible(item: GameData['cards'][number], level: CardLevel, copies: 
   </div>;
 }
 
-export function usePlayerDetails({ data, progress, runs, onRun }: {
+export function usePlayerDetails({ data, progress, runs, onRun, inventory }: {
   data: GameData
   progress: Progress
   runs: ArchivedRun[]
   onRun: (entry: ArchivedRun) => void
+  inventory?: Inventory
 }, onDismiss?: (id: string) => void) {
   const detail = useRef<HTMLDialogElement>(null);
   const [selection, setSelection] = useState<{
@@ -127,7 +130,7 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
   }, [origin]);
   const card = selected ? data.cardById.get(selected) : undefined;
   const stats = selected ? progress.collection[selected] : undefined;
-  const versions = ownedEditions(stats).reverse();
+  const versions = ownedEditions(stats, selected ? inventory?.[selected] : undefined).reverse();
   const selectedCount = versions.find(([level]) => level === selection?.level)?.[1] ?? 0;
 
   const dialog = (
@@ -144,7 +147,7 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
         <div className="album-info">
           <h2 id="card-detail-title">{card.handle} · {card.year}</h2>
           <p>{card.team_name} · {card.primary_role}{eligibleSlots(card).includes('flex') ? ' · Flex eligible' : ' · Not Flex eligible'}</p>
-          {stats && <div className="edition-picker" role="group" aria-label="Collected versions">
+          {versions.length > 0 && <div className="edition-picker" role="group" aria-label="Collected versions">
             {versions.map(([level, copies]) =>
               <button key={level} data-edition={level} aria-pressed={selection.level === level}
                 onClick={() => setSelection({ ...selection, level })}>
@@ -158,7 +161,7 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
     </dialog>
   );
   function openCard(id: string, trigger: HTMLButtonElement) {
-    const level = ownedEditions(progress.collection[id])[0]?.[0] ?? 'Undiscovered';
+    const level = ownedEditions(progress.collection[id], inventory?.[id])[0]?.[0] ?? 'Undiscovered';
     const item = data.cardById.get(id);
     if (item) void prepare([portraitSource(item, 'large').source], 'critical');
     setSelection({ id, level, origin: trigger.getBoundingClientRect(), trigger });
@@ -166,21 +169,27 @@ export function usePlayerDetails({ data, progress, runs, onRun }: {
   return { selection, setSelection, detail, dialog, openCard };
 }
 
-export function HallOfFame({ data, progress, runs, onRun }: { data: GameData; progress: Progress; runs: ArchivedRun[]; onRun: (entry: ArchivedRun) => void }) {
+export function HallOfFame({ data, progress, runs, onRun, inventory }: { data: GameData; progress: Progress; runs: ArchivedRun[]; onRun: (entry: ArchivedRun) => void; inventory?: Inventory }) {
   const [view, setView] = useState(readAlbum);
   const { year, team, role, status, search, sort } = view;
   const [spreadId, setSpreadId] = useState<string | null>(null);
-  const { selection, setSelection, detail, dialog } = usePlayerDetails({ data, progress, runs, onRun }, setSpreadId);
+  const { selection, setSelection, detail, dialog } = usePlayerDetails({ data, progress, runs, onRun, inventory }, setSpreadId);
   const [single, setSingle] = useState(() => matchMedia('(max-width: 900px)').matches);
   const [target, setTarget] = useState<number | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const binder = useRef<HTMLDivElement>(null);
   const eligible = useMemo(() => data.cards.filter(card => eligibleSlots(card).length), [data]);
   const organizations = useMemo(() => [...new Map(eligible.map(card => [card.team_id, card.team_name])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [eligible]);
-  const counts = [Object.values(progress.collection).filter(c => c.drafts).length, Object.values(progress.collection).filter(c => c.wins).length, Object.values(progress.collection).filter(c => c.mvps).length];
+  const counts = inventory
+    ? [Object.values(inventory).filter(c => c.discover + c.champions + c.mvp > 0).length, Object.values(inventory).filter(c => c.champions + c.mvp > 0).length, Object.values(inventory).filter(c => c.mvp > 0).length]
+    : [Object.values(progress.collection).filter(c => c.drafts).length, Object.values(progress.collection).filter(c => c.wins).length, Object.values(progress.collection).filter(c => c.mvps).length];
   const cards = useMemo(() => eligible.filter(card => {
     const stats = progress.collection[card.id];
-    return (!year || String(card.year) === year) && (!team || card.team_id === team) && (!role || eligibleSlots(card).includes(role as typeof SLOTS[number])) && card.handle.toLowerCase().includes(search.toLowerCase()) && (!status || (status === 'undiscovered' ? !stats : status === 'discovered' ? !!stats?.drafts : status === 'champion' ? !!stats?.wins : !!stats?.mvps));
+    const copies = inventory?.[card.id];
+    const discovered = copies ? copies.discover + copies.champions + copies.mvp > 0 : !!stats?.drafts;
+    const champion = copies ? copies.champions + copies.mvp > 0 : !!stats?.wins;
+    const mvp = copies ? copies.mvp > 0 : !!stats?.mvps;
+    return (!year || String(card.year) === year) && (!team || card.team_id === team) && (!role || eligibleSlots(card).includes(role as typeof SLOTS[number])) && card.handle.toLowerCase().includes(search.toLowerCase()) && (!status || (status === 'undiscovered' ? !discovered : status === 'discovered' ? discovered : status === 'champion' ? champion : mvp));
   }).sort((a, b) => {
     const left = progress.collection[a.id], right = progress.collection[b.id];
     const difference = sort === 'team' ? a.team_name.localeCompare(b.team_name) || a.year - b.year
@@ -189,7 +198,7 @@ export function HallOfFame({ data, progress, runs, onRun }: { data: GameData; pr
       : sort === 'wins' ? (right?.wins ?? 0) - (left?.wins ?? 0)
       : sort === 'mvps' ? (right?.mvps ?? 0) - (left?.mvps ?? 0) : 0;
     return difference || a.handle.localeCompare(b.handle) || a.year - b.year || a.id.localeCompare(b.id);
-  }), [eligible, progress.collection, year, team, role, status, search, sort]);
+  }), [eligible, progress.collection, inventory, year, team, role, status, search, sort]);
   const size = single ? 1 : 2;
   const perPage = single ? 6 : 9;
   const capacity = perPage * size;
@@ -293,7 +302,7 @@ export function HallOfFame({ data, progress, runs, onRun }: { data: GameData; pr
       {Array.from({ length: perPage }, (_, index) => {
         const item = cards[number * perPage + index];
         if (!item) return <div className="sleeve vacant" key={index} />;
-        const editions = ownedEditions(progress.collection[item.id]);
+        const editions = ownedEditions(progress.collection[item.id], inventory?.[item.id]);
         const [best, count] = editions[0] ?? ['Undiscovered', 0];
         const expanded = (selection?.id ?? spreadId) === item.id && target === null;
         const name = `${item.handle} ${item.team_name} ${item.year}`;
